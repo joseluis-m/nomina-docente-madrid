@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi nómina de profesor, euro a euro</title>
-<meta name="description" content="La nómina de un profesor de Secundaria interino en Madrid, concepto a concepto, con lo que cuesta el puesto, lo que se paga en impuestos y cotizaciones y las horas de trabajo.">
+<meta name="description" content="La nómina de un profesor de Secundaria interino en Madrid, concepto a concepto, con lo que cuesta el puesto, lo que se paga en impuestos y cotizaciones, las horas de trabajo y todos los complementos que puede cobrar un docente.">
 <meta name="color-scheme" content="light dark">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Mi nómina de profesor, euro a euro">
-<meta property="og:description" content="Lo que cobra un profesor de Secundaria interino en Madrid, lo que cuesta su puesto, a dónde va cada euro y cuántas horas trabaja.">
+<meta property="og:description" content="Lo que cobra un profesor de Secundaria interino en Madrid, lo que cuesta su puesto, a dónde va cada euro, cuántas horas trabaja y qué complementos existen.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf1f0">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1314">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c5cab'/%3E%3Ctext x='16' y='23.5' font-size='21' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%E2%82%AC%3C/text%3E%3C/svg%3E">
@@ -134,7 +135,7 @@ button { font: inherit; color: inherit; }
 .linea:hover { background: color-mix(in srgb, var(--band) 55%, transparent); }
 .linea[aria-expanded="true"] { background: color-mix(in srgb, var(--band) 55%, transparent); }
 .linea small { color: var(--ink-2); font-size: .85rem; margin-left: .35rem; white-space: nowrap; }
-.linea small.etq, .recibo .etq { display: inline-block; margin-left: .45rem; padding: 0 .35rem; border: 1px solid var(--muted); border-radius: 3px; font-size: .74rem; line-height: 1.45; color: var(--ink-2); white-space: nowrap; vertical-align: 1px; text-indent: 0; }
+.linea small.etq, .recibo .etq, .tabla .etq { display: inline-block; margin-left: .45rem; padding: 0 .35rem; border: 1px solid var(--muted); border-radius: 3px; font-size: .74rem; font-weight: 400; line-height: 1.45; color: var(--ink-2); white-space: nowrap; vertical-align: 1px; text-indent: 0; }
 .chev { align-self: center; width: .5rem; height: .5rem; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-2px) rotate(45deg); }
 .linea[aria-expanded="true"] .chev { transform: translateY(2px) rotate(-135deg); }
 .detalle { padding: .15rem 1.1rem .9rem; font-size: .95rem; color: var(--ink-2); background: color-mix(in srgb, var(--band) 55%, transparent); }
@@ -234,6 +235,23 @@ tr.total td { font-weight: 700; border-top: 2px solid var(--ink); border-bottom:
 .atajos button[aria-pressed="true"] { background: var(--on-bg); border-color: var(--on-bg); color: var(--on-ink); }
 .resumen { margin: 1rem 0 0; }
 
+/* Complementos */
+.tabla td small.det { display: block; font-size: .84rem; font-weight: 400; color: var(--ink-2); }
+.tabla.estrecha { max-width: 28rem; }
+.tabla.media { max-width: 36rem; }
+table.cuerpos th:first-child, table.cuerpos td:first-child { min-width: 7.5rem; }
+table.agrupada tr.grupo-fila th { padding-top: 1.15rem; color: var(--ink); font-weight: 700; }
+table.agrupada tbody:first-of-type tr.grupo-fila th { padding-top: .5rem; }
+#complementos .controles { margin-top: .4rem; }
+details.mas { max-width: 42rem; margin: .4rem 0 1.4rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+details.mas > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .65rem 1rem; font-weight: 600; border-radius: 6px; }
+details.mas > summary::-webkit-details-marker { display: none; }
+details.mas > summary::after { content: ''; flex: none; width: .5rem; height: .5rem; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-2px) rotate(45deg); }
+details.mas[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+details.mas > summary:hover { background: color-mix(in srgb, var(--band) 55%, transparent); }
+details.mas[open] > summary { border-radius: 6px 6px 0 0; }
+details.mas > .tabla { padding: .2rem 1rem .9rem; border-top: 1px solid var(--line); }
+
 #tip { position: fixed; z-index: 10; pointer-events: none; background: var(--tip-bg); color: var(--tip-ink); padding: .45rem .65rem; border-radius: 5px; font-size: .88rem; line-height: 1.35; max-width: 17rem; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
 #tip b { display: block; font-size: 1rem; }
 ul.sobrio { padding-left: 1.1rem; max-width: 68ch; }
@@ -242,7 +260,7 @@ footer { padding-top: 3rem; font-size: .9rem; color: var(--ink-2); }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .fila .barra { transition: width .25s ease; }
-  .chev { transition: transform .15s ease; }
+  .chev, details.mas > summary::after { transition: transform .15s ease; }
 }
 /* En pantallas táctiles, objetivos de al menos 44 px */
 @media (pointer: coarse) {
@@ -262,6 +280,8 @@ footer { padding-top: 3rem; font-size: .9rem; color: var(--ink-2); }
 }
 @media print {
   .indice, .saltar, .ancla, .periodo, .ver-tabla, .controles, .atajos, .chev { display: none; }
+  details.mas { border: 0; }
+  details.mas > summary::after { display: none; }
   body { background: #fff; }
   .detalle[hidden] { display: block; }
 }
@@ -278,6 +298,7 @@ footer { padding-top: 3rem; font-size: .9rem; color: var(--ink-2); }
     <a href="#horas">Horas</a>
     <a href="#irpf">IRPF por comunidad</a>
     <a href="#bruto">Sueldo por comunidad</a>
+    <a href="#complementos">Complementos</a>
     <a href="#limites">Lo que no dicen</a>
     <a href="#fuentes">Fuentes</a>
     <a href="#porque">Por qué</a>
@@ -288,7 +309,7 @@ footer { padding-top: 3rem; font-size: .9rem; color: var(--ink-2); }
 
 <header>
   <h1>Mi nómina de profesor, euro a euro</h1>
-  <p class="entrada">Soy profesor de Secundaria interino en un instituto público de la Comunidad de Madrid y doy clase en Formación Profesional. Mi sueldo se paga con dinero público, así que aquí está entero, con cada concepto explicado y con las horas que trabajo.</p>
+  <p class="entrada">Soy profesor de Secundaria interino en un instituto público de la Comunidad de Madrid y doy clase en Formación Profesional. Mi sueldo se paga con dinero público, así que aquí está entero, con cada concepto explicado y con las horas que trabajo. Más abajo están también todos los complementos que puede cobrar un docente en Madrid.</p>
 </header>
 
 <noscript><p>Esta página necesita JavaScript para mostrar las cifras y los gráficos.</p></noscript>
@@ -323,7 +344,7 @@ footer { padding-top: 3rem; font-size: .9rem; color: var(--ink-2); }
 
   <p id="reparto-frase" aria-live="polite"></p>
   <p>Con esas cotizaciones se pagan las pensiones, el desempleo y las bajas de hoy, y a cambio genero el derecho a las mías. Y como soy empleado público, todo el coste se paga con dinero público, que sale sobre todo de los impuestos, también de los míos.</p>
-  <p class="nota">Datos de mis nóminas de septiembre y octubre de 2026, que son idénticas. No hay datos personales ni mi retención de IRPF. Cifras contrastadas con la normativa vigente el 16 de noviembre de 2026.</p>
+  <p class="nota">Datos de mis nóminas de septiembre a noviembre de 2026. Un mes normal es como el de noviembre sin los atrasos de la tutoría. No hay datos personales ni mi retención de IRPF. Cifras contrastadas con la normativa vigente el 28 de noviembre de 2026.</p>
 </section>
 
 <section id="nomina" aria-labelledby="t-nomina">
@@ -431,11 +452,11 @@ footer { padding-top: 3rem; font-size: .9rem; color: var(--ink-2); }
 
   <div class="controles">
     <label for="sueldo">Sueldo bruto al año</label>
-    <input type="range" id="sueldo" min="24000" max="60000" step="250" value="39750" aria-describedby="t-irpf">
+    <input type="range" id="sueldo" min="24000" max="60000" step="250" value="40500" aria-describedby="t-irpf">
     <output for="sueldo" id="sueldo-out" class="num"></output>
   </div>
   <div class="atajos" role="group" aria-label="Sueldos de referencia">
-    <button type="button" data-v="39744.68">Este sueldo</button>
+    <button type="button" data-v="40595.96" id="este-sueldo">Este sueldo</button>
     <button type="button" data-v="30000">30.000&nbsp;€</button>
     <button type="button" data-v="45000">45.000&nbsp;€</button>
     <button type="button" data-v="55000">55.000&nbsp;€</button>
@@ -462,7 +483,7 @@ footer { padding-top: 3rem; font-size: .9rem; color: var(--ink-2); }
 
 <section id="bruto" aria-labelledby="t-bruto">
   <h2 id="t-bruto">Y el sueldo también cambia</h2>
-  <p>El IRPF es solo una parte de la comparación. El sueldo bruto de un profesor de Secundaria tampoco es igual en todas partes, porque cada comunidad fija su complemento específico. Estos son los datos que publicó UGT para 2025, para un profesor sin antigüedad. Son anteriores a las subidas del 2,5&nbsp;% y del 1,5&nbsp;% que el Estado aprobó en diciembre de 2025, y no he encontrado una comparativa de 2026 que pueda contrastar con los boletines oficiales. En Madrid, ese mismo sueldo es hoy de 2.914,79&nbsp;€.</p>
+  <p>El IRPF es solo una parte de la comparación. El sueldo bruto de un profesor de Secundaria tampoco es igual en todas partes, porque cada comunidad fija su complemento específico. Estos son los datos que publicó UGT para 2025, para un profesor sin antigüedad. Son anteriores a las subidas del 2,5&nbsp;% y del 1,5&nbsp;% que el Estado aprobó en diciembre de 2025, y no he encontrado una comparativa de 2026 que pueda contrastar con los boletines oficiales. En Madrid, ese mismo sueldo, sin complementos, es hoy de 2.914,79&nbsp;€.</p>
 
   <figure class="figura" id="fig-bruto">
     <h3>Sueldo bruto mensual de un profesor de Secundaria sin antigüedad</h3>
@@ -475,8 +496,301 @@ footer { padding-top: 3rem; font-size: .9rem; color: var(--ink-2); }
     </div>
   </figure>
 
-  <p>Madrid queda en la parte media baja de la tabla, con trece filas por encima y seis por debajo. Dos ejemplos para comparar las dos cosas a la vez. En Andalucía el sueldo de 2025 era 80&nbsp;€ al mes más alto que en Madrid, y el IRPF de un sueldo como el mío es unos 465&nbsp;€ más alto al año. En Cataluña el sueldo era 75&nbsp;€ al mes más bajo, y el IRPF es unos 717&nbsp;€ más alto.</p>
+  <p>Madrid queda en la parte media baja de la tabla, con trece filas por encima y seis por debajo. Dos ejemplos para comparar las dos cosas a la vez. En Andalucía el sueldo de 2025 era 80&nbsp;€ al mes más alto que en Madrid, y el IRPF de un sueldo como el mío es unos <span id="dif-and">484</span>&nbsp;€ más alto al año. En Cataluña el sueldo era 75&nbsp;€ al mes más bajo, y el IRPF es unos <span id="dif-cat">742</span>&nbsp;€ más alto.</p>
   <p>El País Vasco y Navarra tienen además un sistema de financiación distinto al de las otras quince comunidades. Recaudan sus propios impuestos y pagan al Estado una cantidad por las competencias que este conserva, el cupo vasco y la aportación navarra, así que sus presupuestos no se rigen por las mismas reglas.</p>
+</section>
+
+<section id="complementos" aria-labelledby="t-complementos">
+  <h2 id="t-complementos">Todo lo que puede cobrar un docente en Madrid</h2>
+  <p>Mi nómina tiene cuatro conceptos, pero la de un docente de la enseñanza pública madrileña puede llevar bastantes más. Aquí están todos los que he encontrado en la normativa de 2026, con su importe bruto al mes.</p>
+  <p>De todo esto cobro el sueldo, el complemento de destino y el específico de Secundaria y, desde este curso, la productividad por tutoría. No tengo trienios, sexenios ni ningún cargo.</p>
+
+  <h3>Lo que cobra cada cuerpo</h3>
+  <p>Es la parte fija. La cobra igual todo el que pertenece a un cuerpo, sea funcionario de carrera o interino.</p>
+  <div class="tabla" role="region" aria-label="Retribuciones de cada cuerpo docente" tabindex="0">
+    <table class="cuerpos">
+      <caption class="vh">Retribuciones mensuales de cada cuerpo docente sin antigüedad en 2026</caption>
+      <thead><tr><th scope="col">Cuerpo</th><th scope="col" class="num">Sueldo</th><th scope="col" class="num">Destino</th><th scope="col" class="num">Específico</th><th scope="col" class="num">Total al mes</th></tr></thead>
+      <tbody>
+        <tr><td>Maestros<small class="det">A2, nivel 21</small></td><td class="num">1.199,52&nbsp;€</td><td class="num">592,11&nbsp;€</td><td class="num">781,84&nbsp;€</td><td class="num">2.573,47&nbsp;€</td></tr>
+        <tr><td>Profesores técnicos y especialistas de FP<small class="det">A2, nivel 24, también maestros de taller</small></td><td class="num">1.199,52&nbsp;€</td><td class="num">729,14&nbsp;€</td><td class="num">798,41&nbsp;€</td><td class="num">2.727,07&nbsp;€</td></tr>
+        <tr class="destacada"><td>Profesores de Secundaria <small class="etq">el mío</small><small class="det">A1, nivel 24, también régimen especial</small></td><td class="num">1.387,24&nbsp;€</td><td class="num">729,14&nbsp;€</td><td class="num">798,41&nbsp;€</td><td class="num">2.914,79&nbsp;€</td></tr>
+        <tr><td>Catedráticos<small class="det">A1, nivel 26</small></td><td class="num">1.387,24&nbsp;€</td><td class="num">873,38&nbsp;€</td><td class="num">858,87&nbsp;€</td><td class="num">3.119,49&nbsp;€</td></tr>
+        <tr><td>Inspección educativa<small class="det">A1, nivel 26</small></td><td class="num">1.387,24&nbsp;€</td><td class="num">873,38&nbsp;€</td><td class="num">892,77&nbsp;€</td><td class="num">3.153,39&nbsp;€</td></tr>
+      </tbody>
+    </table>
+    <p class="nota">El régimen especial son las escuelas de idiomas y las enseñanzas artísticas, y los catedráticos son los de Secundaria y de esas enseñanzas. Las pagas extra de junio y diciembre suman el sueldo de paga extra, que es de 856,05&nbsp;€ en el grupo A1 y de 874,83&nbsp;€ en el A2, el complemento de destino y el específico.</p>
+  </div>
+
+  <h3>Con los años y la formación</h3>
+  <p>Los trienios se cobran por cada tres años de servicio en cualquier Administración pública. Son 53,39&nbsp;€ al mes en el grupo A1 y 43,54&nbsp;€ en el A2, más 32,96&nbsp;€ y 31,74&nbsp;€ en cada paga extra. Al personal interino no se le suman solos, tiene que pedirlos.</p>
+  <p>Los sexenios se cobran por cada seis años de servicio con formación acreditada, y son iguales en todos los cuerpos. Al personal interino tampoco se le reconocen de oficio, pero sí si los solicita.</p>
+  <div class="tabla estrecha">
+    <table>
+      <caption class="vh">Importe mensual de los sexenios en 2026</caption>
+      <thead><tr><th scope="col">Sexenio</th><th scope="col" class="num">Al mes</th><th scope="col" class="num">Acumulado</th></tr></thead>
+      <tbody>
+        <tr><td>Primero</td><td class="num">93,28&nbsp;€</td><td class="num">93,28&nbsp;€</td></tr>
+        <tr><td>Segundo</td><td class="num">117,70&nbsp;€</td><td class="num">210,98&nbsp;€</td></tr>
+        <tr><td>Tercero</td><td class="num">156,82&nbsp;€</td><td class="num">367,80&nbsp;€</td></tr>
+        <tr><td>Cuarto</td><td class="num">214,64&nbsp;€</td><td class="num">582,44&nbsp;€</td></tr>
+        <tr><td>Quinto</td><td class="num">63,20&nbsp;€</td><td class="num">645,64&nbsp;€</td></tr>
+      </tbody>
+    </table>
+    <p class="nota">Con 18 años de servicio y la formación necesaria, un profesor de Secundaria tendría seis trienios y tres sexenios, que suman 688,14&nbsp;€ al mes.</p>
+  </div>
+
+  <h3>Por cargos</h3>
+  <p>En un instituto, la dirección cobra un complemento fijo de 653,57&nbsp;€ al mes más 0,63&nbsp;€ por cada alumno matriculado. La jefatura de estudios, la secretaría y la vicedirección cobran el 60&nbsp;% de lo que cobre la dirección. Mueve el número de alumnos para verlo.</p>
+  <div class="controles">
+    <label for="alumnos">Alumnos del instituto</label>
+    <input type="range" id="alumnos" min="200" max="2400" step="50" value="1000">
+    <output for="alumnos" id="alumnos-out" class="num"></output>
+  </div>
+  <div class="tabla">
+    <table id="tabla-direccion">
+      <caption class="vh">Complemento de los cargos de un instituto según su número de alumnos</caption>
+      <thead><tr><th scope="col">Cargo</th><th scope="col" class="num">Complemento al mes</th><th scope="col" class="num">Sueldo de Secundaria con el cargo</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="nota" id="direccion-nota"></p>
+  </div>
+  <p class="vh" id="direccion-anuncio" aria-live="polite"></p>
+
+  <div class="tabla">
+    <table>
+      <caption class="vh">Otros cargos y puestos en los centros y su complemento mensual</caption>
+      <thead><tr><th scope="col">Otros cargos y puestos en los centros</th><th scope="col" class="num">Al mes</th></tr></thead>
+      <tbody>
+        <tr><td>Jefatura de departamento con 1 o 2 miembros</td><td class="num">80,30&nbsp;€</td></tr>
+        <tr><td>Jefatura de departamento con 3 a 6 miembros</td><td class="num">100,09&nbsp;€</td></tr>
+        <tr><td>Jefatura de departamento con 7 a 10 miembros</td><td class="num">143,86&nbsp;€</td></tr>
+        <tr><td>Jefatura de departamento con más de 10 miembros</td><td class="num">187,65&nbsp;€</td></tr>
+        <tr><td>Secretaría y jefatura de estudios de una sección de Secundaria</td><td class="num">582,28&nbsp;€</td></tr>
+        <tr><td>Dirección de un centro integrado de FP</td><td class="num">1.188,28&nbsp;€ más 0,63&nbsp;€ por alumno</td></tr>
+        <tr><td>Dirección de un centro de Bachillerato de excelencia</td><td class="num">1.544,75&nbsp;€</td></tr>
+        <tr><td>Jefatura de estudios y secretaría de un centro de Bachillerato de excelencia</td><td class="num">926,86&nbsp;€</td></tr>
+        <tr><td>Dirección de un colegio de Infantil y Primaria</td><td class="num">653,57&nbsp;€ más 0,63&nbsp;€ por alumno</td></tr>
+        <tr><td>Jefatura de estudios y secretaría de un colegio</td><td class="num">54&nbsp;% de la dirección</td></tr>
+        <tr><td>Maestros con destino en 1.º y 2.º de ESO</td><td class="num">133,97&nbsp;€</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details class="mas">
+    <summary>Puestos fuera de los centros</summary>
+    <div class="tabla">
+      <table>
+        <caption class="vh">Complemento mensual de otros puestos de la Administración educativa</caption>
+        <thead><tr><th scope="col">Puesto</th><th scope="col" class="num">Al mes</th></tr></thead>
+        <tbody>
+          <tr><td>Inspector de Educación</td><td class="num">1.238,73&nbsp;€</td></tr>
+          <tr><td>Inspector jefe de distrito</td><td class="num">1.511,39&nbsp;€</td></tr>
+          <tr><td>Asesor técnico docente, tipo A</td><td class="num">661,64&nbsp;€</td></tr>
+          <tr><td>Asesor técnico docente, tipo B</td><td class="num">412,39&nbsp;€</td></tr>
+          <tr><td>Dirección de un centro territorial de innovación y formación</td><td class="num">787,57&nbsp;€</td></tr>
+          <tr><td>Secretaría de un centro territorial de innovación y formación</td><td class="num">316,58&nbsp;€</td></tr>
+          <tr><td>Dirección de un equipo de orientación, con menos de 12 profesionales</td><td class="num">143,86&nbsp;€</td></tr>
+          <tr><td>Dirección de un equipo de orientación, con 12 o más</td><td class="num">187,65&nbsp;€</td></tr>
+        </tbody>
+      </table>
+      <p class="nota">En los colegios, la gestión del comedor se paga además por día, de 16,39 a 18,57&nbsp;€ la dirección según los comensales, de 14,49 a 15,73&nbsp;€ la secretaría y la jefatura de estudios, y 14,23&nbsp;€ el profesorado de apoyo.</p>
+    </div>
+  </details>
+
+  <h3>Por funciones y programas</h3>
+  <p>Son complementos de productividad. Se cobran solo mientras se hace la función, casi todos de septiembre a junio, y varios, como la tutoría, se pagan dobles en septiembre y en junio. Cada docente puede cobrar como mucho dos.</p>
+  <div class="tabla">
+    <table class="agrupada">
+      <caption class="vh">Productividades de 2026 y su importe mensual</caption>
+      <thead><tr><th scope="col">Función o programa</th><th scope="col" class="num">Al mes</th></tr></thead>
+      <tbody>
+        <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Tutoría</th></tr>
+        <tr class="destacada"><td>Tutoría de un grupo de Secundaria, Bachillerato o FP <small class="etq">la mía</small></td><td class="num">70,94&nbsp;€</td></tr>
+        <tr><td>Tutoría en Infantil, Primaria, adultos o Educación Especial</td><td class="num">44,15&nbsp;€</td></tr>
+        <tr><td>Tutoría de docentes en prácticas, por cada uno</td><td class="num">55,19 o 69,92&nbsp;€</td></tr>
+      </tbody>
+      <tbody>
+        <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Formación Profesional</th></tr>
+        <tr><td>Clases en FP intensiva, según horas a la semana</td><td class="num">de 68,62 a 270,13&nbsp;€</td></tr>
+        <tr><td>Clases en grado medio con ampliación de la formación en empresa</td><td class="num">de 68,62 a 270,13&nbsp;€</td></tr>
+        <tr><td>Clases en ciclos bilingües de FP, según horas a la semana</td><td class="num">de 51,49 a 205,84&nbsp;€</td></tr>
+        <tr><td>Responsable del aula profesional de emprendimiento</td><td class="num">68,62&nbsp;€</td></tr>
+      </tbody>
+      <tbody>
+        <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Coordinaciones</th></tr>
+        <tr><td>Coordinación TIC en institutos, según las unidades del centro</td><td class="num">de 133,86 a 275,20&nbsp;€</td></tr>
+        <tr><td>Coordinación TIC en colegios, según las unidades del centro</td><td class="num">de 26,54 a 212,26&nbsp;€</td></tr>
+        <tr><td>Orientación académica y profesional del programa Brújula</td><td class="num">202,78 o 266,21&nbsp;€</td></tr>
+        <tr><td>Coordinación del programa PROA+</td><td class="num">212,26 o 246,68&nbsp;€</td></tr>
+        <tr><td>Biblioteca escolar</td><td class="num">212,26 o 270,13&nbsp;€</td></tr>
+        <tr><td>Préstamo de libros y material</td><td class="num">de 163,93 a 264,79&nbsp;€</td></tr>
+      </tbody>
+      <tbody>
+        <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Apoyo, salud y deporte</th></tr>
+        <tr><td>Programa REFUERZA en institutos, según grupos</td><td class="num">de 102,90 a 270,13&nbsp;€</td></tr>
+        <tr><td>Acompañamiento escolar en colegios, según grupos</td><td class="num">de 128,64 a 212,26&nbsp;€</td></tr>
+        <tr><td>Programa de Salud Integral SI!</td><td class="num">167,23&nbsp;€</td></tr>
+        <tr><td>Coordinación deportiva y programa de institutos deportivos</td><td class="num">270,13&nbsp;€</td></tr>
+        <tr><td>Profesorado de fomento del deporte</td><td class="num">212,26&nbsp;€</td></tr>
+      </tbody>
+      <tbody>
+        <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Bachillerato, idiomas e innovación</th></tr>
+        <tr><td>Excelencia en Bachillerato, según horas a la semana</td><td class="num">de 68,62 a 270,13&nbsp;€</td></tr>
+        <tr><td>Bachillerato Internacional, según horas a la semana</td><td class="num">de 68,62 a 270,13&nbsp;€</td></tr>
+        <tr><td>Coordinación del PAI, o del PAI y el Bachillerato Internacional</td><td class="num">266,21 o 312,68&nbsp;€</td></tr>
+        <tr><td>Coordinación bilingüe en institutos</td><td class="num">270,13 o 385,49&nbsp;€</td></tr>
+        <tr><td>Coordinación bilingüe en colegios</td><td class="num">de 128,64 a 212,26&nbsp;€</td></tr>
+        <tr><td>Clases de otras materias en inglés, según horas a la semana</td><td class="num">de 40,22 a 160,82&nbsp;€</td></tr>
+        <tr><td>Inglés avanzado u otras materias en otro idioma, según horas</td><td class="num">de 51,49 a 205,84&nbsp;€</td></tr>
+        <tr><td>Institutos de Innovación Tecnológica, según horas o coordinación</td><td class="num">de 51,49 a 270,13&nbsp;€</td></tr>
+      </tbody>
+      <tbody>
+        <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Educación Infantil</th></tr>
+        <tr><td>Primer ciclo de Infantil, según el calendario del centro</td><td class="num">85,31 o 406,29&nbsp;€</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details class="mas">
+    <summary>Todos los tramos</summary>
+    <div class="tabla">
+      <table class="agrupada">
+        <caption class="vh">Tramos de cada productividad en 2026</caption>
+        <thead><tr><th scope="col">Tramo</th><th scope="col" class="num">Al mes</th></tr></thead>
+        <tbody>
+          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">FP intensiva y grado medio con ampliación de la formación en empresa, por horas a la semana</th></tr>
+          <tr><td>Más de 15</td><td class="num">270,13&nbsp;€</td></tr>
+          <tr><td>De 10 a 15</td><td class="num">205,84&nbsp;€</td></tr>
+          <tr><td>De 6 a 9</td><td class="num">154,40&nbsp;€</td></tr>
+          <tr><td>De 3 a 5</td><td class="num">102,90&nbsp;€</td></tr>
+          <tr><td>Menos de 3</td><td class="num">68,62&nbsp;€</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Ciclos bilingües de FP, inglés avanzado y otras materias en otro idioma, por horas a la semana</th></tr>
+          <tr><td>Más de 10</td><td class="num">205,84&nbsp;€</td></tr>
+          <tr><td>De 7 a 10</td><td class="num">154,40&nbsp;€</td></tr>
+          <tr><td>De 4 a 6</td><td class="num">102,90&nbsp;€</td></tr>
+          <tr><td>De 1 a 3</td><td class="num">51,49&nbsp;€</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Clases de otras materias en inglés, por horas a la semana</th></tr>
+          <tr><td>Más de 15</td><td class="num">160,82&nbsp;€</td></tr>
+          <tr><td>De 11 a 15</td><td class="num">120,63&nbsp;€</td></tr>
+          <tr><td>De 6 a 10</td><td class="num">80,42&nbsp;€</td></tr>
+          <tr><td>De 1 a 5</td><td class="num">40,22&nbsp;€</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Coordinación TIC en institutos, por unidades del centro</th></tr>
+          <tr><td>Más de 45</td><td class="num">275,20&nbsp;€</td></tr>
+          <tr><td>De 26 a 45</td><td class="num">175,13&nbsp;€</td></tr>
+          <tr><td>Menos de 26</td><td class="num">133,86&nbsp;€</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Coordinación TIC en colegios, por unidades del centro</th></tr>
+          <tr><td>Más de 45</td><td class="num">212,26&nbsp;€</td></tr>
+          <tr><td>De 26 a 45</td><td class="num">132,67&nbsp;€</td></tr>
+          <tr><td>De 12 a 25</td><td class="num">106,16&nbsp;€</td></tr>
+          <tr><td>De 7 a 11</td><td class="num">79,61&nbsp;€</td></tr>
+          <tr><td>De 4 a 6</td><td class="num">53,08&nbsp;€</td></tr>
+          <tr><td>Menos de 4</td><td class="num">26,54&nbsp;€</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Excelencia en Bachillerato, por horas a la semana</th></tr>
+          <tr><td>Más de 15</td><td class="num">270,13&nbsp;€</td></tr>
+          <tr><td>De 10 a 15</td><td class="num">205,84&nbsp;€</td></tr>
+          <tr><td>De 6 a 9</td><td class="num">154,40&nbsp;€</td></tr>
+          <tr><td>De 3 a 5</td><td class="num">102,90&nbsp;€</td></tr>
+          <tr><td>Menos de 3</td><td class="num">68,62&nbsp;€</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Bachillerato Internacional</th></tr>
+          <tr><td>Coordinación, o más de 15 horas supervisando monografías</td><td class="num">270,13&nbsp;€</td></tr>
+          <tr><td>De 10 a 15 horas supervisando monografías</td><td class="num">205,84&nbsp;€</td></tr>
+          <tr><td>De 6 a 9 horas supervisando monografías</td><td class="num">154,40&nbsp;€</td></tr>
+          <tr><td>Menos de 6 horas supervisando monografías</td><td class="num">102,90&nbsp;€</td></tr>
+          <tr><td>Sin supervisar monografías</td><td class="num">68,62&nbsp;€</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Institutos de Innovación Tecnológica</th></tr>
+          <tr><td>Coordinación</td><td class="num">270,13&nbsp;€</td></tr>
+          <tr><td>Más de 10 horas a la semana</td><td class="num">205,84&nbsp;€</td></tr>
+          <tr><td>De 6 a 10 horas</td><td class="num">154,40&nbsp;€</td></tr>
+          <tr><td>5 horas</td><td class="num">85,77&nbsp;€</td></tr>
+          <tr><td>4 horas</td><td class="num">68,62&nbsp;€</td></tr>
+          <tr><td>3 horas</td><td class="num">51,49&nbsp;€</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Coordinación bilingüe</th></tr>
+          <tr><td>Coordinación en institutos con 5 o más grupos bilingües</td><td class="num">385,49&nbsp;€</td></tr>
+          <tr><td>Coordinación en institutos con menos de 5 grupos</td><td class="num">270,13&nbsp;€</td></tr>
+          <tr><td>Colegios con 9 unidades de Infantil y 18 de Primaria o más</td><td class="num">212,26&nbsp;€</td></tr>
+          <tr><td>Colegios con 6 de Infantil y 12 de Primaria o más</td><td class="num">167,23&nbsp;€</td></tr>
+          <tr><td>Colegios con 3 de Infantil y 6 de Primaria o más</td><td class="num">128,64&nbsp;€</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Coordinaciones con dos tramos</th></tr>
+          <tr><td>Brújula, centros con más de 500 alumnos de ESO</td><td class="num">266,21&nbsp;€</td></tr>
+          <tr><td>Brújula, centros con 500 o menos</td><td class="num">202,78&nbsp;€</td></tr>
+          <tr><td>PROA+, centros con tres o más actividades palanca</td><td class="num">246,68&nbsp;€</td></tr>
+          <tr><td>PROA+, centros con menos de tres</td><td class="num">212,26&nbsp;€</td></tr>
+          <tr><td>Biblioteca escolar en institutos, con al menos 4 horas semanales fuera del horario lectivo</td><td class="num">270,13&nbsp;€</td></tr>
+          <tr><td>Biblioteca escolar en colegios, con las mismas horas</td><td class="num">212,26&nbsp;€</td></tr>
+          <tr><td>Préstamo de libros, profesorado, centros con más de 500 alumnos</td><td class="num">264,79&nbsp;€</td></tr>
+          <tr><td>Préstamo de libros, profesorado, 500 alumnos o menos</td><td class="num">201,76&nbsp;€</td></tr>
+          <tr><td>Préstamo de libros, maestros, más de 500 alumnos</td><td class="num">208,05&nbsp;€</td></tr>
+          <tr><td>Préstamo de libros, maestros, 500 alumnos o menos</td><td class="num">163,93&nbsp;€</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Programas por grupos</th></tr>
+          <tr><td>REFUERZA, 6 grupos o más</td><td class="num">270,13&nbsp;€</td></tr>
+          <tr><td>REFUERZA, de 3 a 5 grupos</td><td class="num">154,40&nbsp;€</td></tr>
+          <tr><td>REFUERZA, 1 o 2 grupos</td><td class="num">102,90&nbsp;€</td></tr>
+          <tr><td>Acompañamiento escolar, 3 grupos o más</td><td class="num">212,26&nbsp;€</td></tr>
+          <tr><td>Acompañamiento escolar, 2 grupos</td><td class="num">167,23&nbsp;€</td></tr>
+          <tr><td>Acompañamiento escolar, 1 grupo</td><td class="num">128,64&nbsp;€</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Tutoría de docentes en prácticas</th></tr>
+          <tr><td>Profesorado, por cada docente en prácticas, hasta cuatro</td><td class="num">69,92&nbsp;€</td></tr>
+          <tr><td>Maestros, por cada docente en prácticas, hasta cuatro</td><td class="num">55,19&nbsp;€</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Primer ciclo de Infantil</th></tr>
+          <tr><td>Calendario normal, diez mensualidades</td><td class="num">85,31&nbsp;€</td></tr>
+          <tr><td>Calendario ampliado, once mensualidades</td><td class="num">406,29&nbsp;€</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <h3>Otros pagos</h3>
+  <ul class="sobrio">
+    <li><strong>Ayuda para el transporte.</strong> Cada curso, la Comunidad paga de oficio en la nómina hasta 100&nbsp;€ a quien haya trabajado el curso completo, o la parte proporcional. Quien tenga abono de transporte puede pedir además, en junio, que le paguen hasta diez abonos entre su casa y el centro, con el límite de la zona C2. Incluye al personal interino.</li>
+    <li><strong>Acreditación de competencias.</strong> El profesorado de FP puede asesorar y evaluar a personas que acreditan su experiencia laboral. Hace falta haber dado clase cuatro años en módulos de la familia profesional, o dos años y tener otros dos de experiencia en el sector. Se paga por persona, 30&nbsp;€ por estudiar su documentación y 40&nbsp;€ por cada unidad de competencia asesorada o 50&nbsp;€ por cada una evaluada.</li>
+    <li><strong>Tribunales de oposiciones.</strong> Los forman funcionarios de carrera, y se cobra una asistencia por cada día de sesiones, hasta el máximo que fija la Consejería. En los de Secundaria son 86,04&nbsp;€ para la presidencia y la secretaría y 64,25&nbsp;€ para cada vocal, y en los de Maestros, 80,31&nbsp;€ y 59,67&nbsp;€. Son las cuantías de una orden de 2022 que sigue aplicándose en las oposiciones de 2026.</li>
+    <li><strong>Viajes y desplazamientos.</strong> Las comisiones de servicio y los desplazamientos por trabajo se indemnizan aparte, con dietas y kilometraje. No son sueldo.</li>
+  </ul>
+
+  <h3>En negociación</h3>
+  <p>En noviembre de 2026 la Consejería de Educación propuso una carrera profesional con un complemento nuevo de seis grados, para funcionarios de carrera, interinos y profesorado de religión. El grado inicial dependería de la antigüedad, y para subir haría falta superar una evaluación. En 2027 se cobraría la mitad y, desde 2028, el importe entero en doce mensualidades. El 28 de noviembre aún no había acuerdo con los sindicatos, así que estas cifras pueden cambiar.</p>
+  <div class="tabla media">
+    <table>
+      <caption class="vh">Complemento de la carrera profesional propuesta, por grados</caption>
+      <thead><tr><th scope="col">Grado</th><th scope="col" class="num">Profesores, al año</th><th scope="col" class="num">Al mes</th><th scope="col" class="num">Maestros, al año</th><th scope="col" class="num">Al mes</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="num">684&nbsp;€</td><td class="num">57&nbsp;€</td><td class="num">600&nbsp;€</td><td class="num">50&nbsp;€</td></tr>
+        <tr><td>2</td><td class="num">1.164&nbsp;€</td><td class="num">97&nbsp;€</td><td class="num">1.020&nbsp;€</td><td class="num">85&nbsp;€</td></tr>
+        <tr><td>3</td><td class="num">1.644&nbsp;€</td><td class="num">137&nbsp;€</td><td class="num">1.440&nbsp;€</td><td class="num">120&nbsp;€</td></tr>
+        <tr><td>4</td><td class="num">2.124&nbsp;€</td><td class="num">177&nbsp;€</td><td class="num">1.860&nbsp;€</td><td class="num">155&nbsp;€</td></tr>
+        <tr><td>5</td><td class="num">3.432&nbsp;€</td><td class="num">286&nbsp;€</td><td class="num">3.000&nbsp;€</td><td class="num">250&nbsp;€</td></tr>
+        <tr><td>6</td><td class="num">4.800&nbsp;€</td><td class="num">400&nbsp;€</td><td class="num">4.200&nbsp;€</td><td class="num">350&nbsp;€</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Lo que ya no se cobra</h3>
+  <p>En 2024 desaparecieron las productividades por actividades de convivencia, la del responsable de competencia digital, llamada ComDigEdu, y la de horas lectivas por encima del estándar. Si alguna información antigua las menciona, ya no existen.</p>
 </section>
 
 <section id="limites" aria-labelledby="t-limites">
@@ -485,7 +799,7 @@ footer { padding-top: 3rem; font-size: .9rem; color: var(--ink-2); }
     <li>El IRPF real de cada persona depende de su situación y de las deducciones de su comunidad, que este cálculo no incluye. Tampoco la retención de cada nómina tiene por qué ser la del caso tipo. El caso tipo sirve para comparar, no para saber lo que paga nadie en concreto.</li>
     <li>El coste de la vida no está aquí. La vivienda, por ejemplo, cuesta muy distinto en Madrid que en otras comunidades.</li>
     <li>Menos impuestos autonómicos son también menos ingresos para la comunidad. Si compensa o no es una cuestión de opinión, y cada uno tendrá la suya.</li>
-    <li>Con los años se cobran trienios, de 53,39&nbsp;€ al mes cada uno, y sexenios. En esta nómina no hay ninguno.</li>
+    <li>Con los años se cobran trienios y sexenios, y hay complementos por cargos y por programas. En esta nómina no hay trienios, sexenios ni cargos. Todos están en la sección <a href="#complementos">Todo lo que puede cobrar un docente en Madrid</a>.</li>
     <li>Las 7&nbsp;h 30&nbsp;min semanales fuera del centro son las que fija la norma para preparar clases, corregir y otras tareas. Lo que cada docente dedica de verdad cambia mucho de una persona a otra y de una época del curso a otra.</li>
   </ul>
 </section>
@@ -493,7 +807,7 @@ footer { padding-top: 3rem; font-size: .9rem; color: var(--ink-2); }
 <section id="fuentes" aria-labelledby="t-fuentes">
   <h2 id="t-fuentes">Fuentes y método</h2>
   <ul class="sobrio">
-    <li><strong>Sueldo.</strong> Mi nómina de septiembre de 2026, que no publico porque contiene datos personales. Sus cuantías coinciden con la <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2026/02/09/BOCM-20260209-6.PDF">Orden de 3 de febrero de 2026</a> de la Comunidad de Madrid sobre nóminas (BOCM del 9 de febrero) y con las tablas de <a href="https://documentos.anpemadrid.es/retribuciones_26.pdf">ANPE Madrid</a> y de <a href="https://stemstes.org/wp-content/uploads/2026/02/RETRIBUCIONES-BASICAS-2026.pdf">STEM</a>. Las subidas de 2025 y 2026 están en el <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-24445">Real Decreto-ley 14/2025</a>, y la estructura del sueldo en los artículos 22 a 25 del <a href="https://papelea.com/es/leyes/estatuto-basico-del-empleado-publico-ebep/titulo-iii_capitulo-iii">Estatuto Básico del Empleado Público</a>.</li>
+    <li><strong>Sueldo.</strong> Mis nóminas de septiembre a noviembre de 2026, que no publico porque contienen datos personales. Sus cuantías, también la de la tutoría, coinciden con la <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2026/02/09/BOCM-20260209-6.PDF">Orden de 3 de febrero de 2026</a> de la Comunidad de Madrid sobre nóminas (BOCM del 9 de febrero) y con las tablas de <a href="https://documentos.anpemadrid.es/retribuciones_26.pdf">ANPE Madrid</a> y de <a href="https://stemstes.org/wp-content/uploads/2026/02/RETRIBUCIONES-BASICAS-2026.pdf">STEM</a>. Las subidas de 2025 y 2026 están en el <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-24445">Real Decreto-ley 14/2025</a>, y la estructura del sueldo en los artículos 22 a 25 del <a href="https://papelea.com/es/leyes/estatuto-basico-del-empleado-publico-ebep/titulo-iii_capitulo-iii">Estatuto Básico del Empleado Público</a>.</li>
     <li><strong>Cotizaciones.</strong> <a href="https://www.boe.es/eli/es/o/2026/03/30/pjc297">Orden PJC/297/2026</a>, que fija los tipos y las bases de cotización a la Seguridad Social de 2026.</li>
     <li><strong>Retención de IRPF.</strong> <a href="https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/Algoritmo%20Retenciones-2026_10sept.pdf">Algoritmo de cálculo del tipo de retención de 2026</a> y <a href="https://sede.agenciatributaria.gob.es/static_files/common/internet/dep/aplicaciones/modelos/rw/retenciones2026.pdf">cuadro de tipos de retención de 2026</a>, de la Agencia Tributaria.</li>
     <li><strong>IRPF.</strong> Escalas y mínimos del <a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c15-calculo-impuesto-determinacion-cuotas-integras/gravamen-base-liquidable-general/gravamen-autonomico.html">Manual práctico de Renta 2025</a> de la Agencia Tributaria, actualizados con el informe <a href="https://www.hacienda.gob.es/sgfal/financiacionterritorial/autonomica/capitulo-i-tributacion-autonomica-2026.pdf">Tributación autonómica. Medidas 2026</a> del Ministerio de Hacienda y con dos leyes posteriores que rebajan la escala de 2026, la <a href="https://www.boe.es/eli/es-vc/l/2026/07/31/5">Ley 5/2026</a> de la Comunitat Valenciana y la <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-17839">Ley 2/2026</a> de Extremadura.</li>
@@ -502,11 +816,16 @@ footer { padding-top: 3rem; font-size: .9rem; color: var(--ink-2); }
     <li><strong>Sueldo por comunidades.</strong> <a href="https://ugt-sp.es/wp-content/uploads/boletin-retribuciones-docentes-2025-web.pdf">Retribuciones docentes en la enseñanza pública 2025</a>, de UGT.</li>
     <li><strong>Rebajas en tramitación.</strong> <a href="https://www.xunta.gal/documents/35297/43087/161026+REFERENCIA.pdf?version=1.0">Referencia del Consello de la Xunta</a> del 16 de octubre de 2026, <a href="https://www.juntadeandalucia.es/presidencia/portavoz/economiayempleo/220050/JuntadeAndalucia/ConsejodeGobierno">nota de la Junta de Andalucía</a> del 30 de octubre, y las informaciones de <a href="https://www.atlanticohoy.com/economia/canarias-proyecta-nuevas-rebajas-impuestos-pese-advertencia-airef-sobre-sus-cuentas_1569743_102.html">Atlántico Hoy</a> sobre Canarias, de <a href="https://www.vozpopuli.com/espana/madrid/ayuso-cumple-su-promesa-y-aprueba-una-nueva-rebaja-fiscal-bajara-medio-punto-el-irpf-a-los-madrilenos-en-2027.html">Vozpópuli</a> sobre Madrid y del <a href="https://guiafiscal.es/actualidad/rebajas-irpf-2027-comunidades/">seguimiento de guiafiscal.es</a>.</li>
     <li><strong>Horario.</strong> Mi horario de este curso en Raíces. La jornada de 37&nbsp;h 30&nbsp;min y las 30&nbsp;h de permanencia en el centro están en el <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2025/05/08/BOCM-20250508-3.PDF">Acuerdo de 23 de abril de 2025</a> (BOCM del 8 de mayo), que también fija la bajada a 18 periodos. Los 19 periodos lectivos, los 30 del horario fijo, su duración de 55 minutos, las tareas complementarias y el uso de las horas que deja libres la formación en empresa están en las <a href="https://www.comunidad.madrid/docs/2026-07/instrucciones-inicio-de-curso-2026-2027.pdf?VersionId=_c5Q9Tfeyrrw4858fl2O5svnHcAVLidV">instrucciones de inicio del curso 2026-2027</a> (apartados 6.1.3, 7.6 y 7.7). Las 27 clases de la privada son las de los cinco centros en los que trabajé. Las referencias de los convenios están en el <a href="https://www.boe.es/boe/dias/2024/07/26/pdfs/BOE-A-2024-15501.pdf">XII Convenio colectivo nacional de centros de enseñanza privada de régimen general</a> (artículo 28) y en el <a href="https://www.boe.es/boe/dias/2021/09/27/pdfs/BOE-A-2021-15665.pdf">VII Convenio de la enseñanza concertada</a> (artículo 27).</li>
+    <li><strong>Complementos.</strong> Las cuantías de 2026 de cada cuerpo, los sexenios, los cargos, las productividades y el comedor están en los anexos de la <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2026/02/09/BOCM-20260209-6.PDF">Orden de 3 de febrero de 2026</a>, donde las he comprobado una a una, y coinciden con las tablas de <a href="https://documentos.anpemadrid.es/retribuciones_26.pdf">ANPE Madrid</a>, de <a href="https://stemstes.org/wp-content/uploads/2026/02/RETRIBUCIONES-BASICAS-2026.pdf">STEM</a> y de <a href="https://www.csit.es/CSIT/DescargarAdjunto?cdContenido=29399&amp;dsNombreAdjunto=4527934_2026_docentesMadrid.pdf&amp;cdTipoAdjunto=1">CSIT Unión Profesional</a>. El complemento de los maestros de 1.º y 2.º de ESO aparece en la orden sin el nombre del puesto al lado, y lo atribuyo a ese puesto porque así lo recogen las tres tablas sindicales. Las condiciones de las productividades están en la <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2022/03/07/BOCM-20220307-3.PDF">Orden de 18 de febrero de 2022</a> y en su <a href="https://bocm.es/boletin/CM_Orden_BOCM/2024/11/28/BOCM-20241128-4.PDF">modificación de 21 de noviembre de 2024</a>, que suprimió las de convivencia, ComDigEdu y horas por encima del estándar. El límite de dos productividades por docente está en el apartado 3.5 de las instrucciones de inicio de curso.</li>
+    <li><strong>Trienios y sexenios del personal interino.</strong> El trámite de <a href="https://sede.comunidad.madrid/autorizaciones-licencias-permisos-carnes/trienios-funcionarios-interinos-no-univ">reconocimiento de trienios</a> de la Comunidad de Madrid y la <a href="https://anpemadrid.es/web/51/reconocimientos+trienios+y+sexenios+interinos">información de ANPE Madrid</a> sobre sexenios.</li>
+    <li><strong>Otros pagos.</strong> La <a href="https://sede.comunidad.madrid/ayudas-becas-subvenciones/ayudas-gastos-desplazamiento-2026">convocatoria de ayudas al desplazamiento</a> del curso 2025-2026, la <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2020/04/27/BOCM-20200427-2.PDF">Orden de 9 de abril de 2020</a> sobre las compensaciones de la acreditación de competencias y la <a href="https://comunidad.madrid/sites/default/files/06062024_ficha_informativa_habilitacion_aye.pdf">ficha de habilitación</a> de asesores y evaluadores, y la <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2022/03/31/BOCM-20220331-7.PDF">Orden de 16 de marzo de 2022</a> sobre las asistencias a tribunales, que las <a href="https://bocm.es/boletin/CM_Orden_BOCM/2026/06/04/BOCM-20260604-9.PDF">resoluciones de los tribunales de 2026</a> siguen aplicando.</li>
+    <li><strong>Carrera profesional.</strong> La propuesta tal como la publicó <a href="https://www.eldiariodemadrid.es/sociedad/educacion/madrid-sueldo-docentes-carrera-profesional/20261125135832147948.html">El Diario de Madrid</a> el 25 de noviembre de 2026, y la reunión del 27 de noviembre a la que no acudieron los sindicatos, según <a href="https://www.madridiario.es/sindicatos-mesa-sectorial-educacion-no-acuden-reunion-zarzalejo">Madridiario</a>.</li>
   </ul>
-  <p class="nota">La retención del caso tipo sigue el algoritmo de la Agencia Tributaria. Al sueldo bruto del año se le restan las cotizaciones del trabajador y 2.000&nbsp;€ de gastos, se aplica la escala de retenciones, que va del 19&nbsp;% al 47&nbsp;%, y se descuenta el mínimo personal de 5.550&nbsp;€. El resultado se divide entre el sueldo y se trunca a dos decimales, lo que da el 19,27&nbsp;%. Esa escala es la misma en las quince comunidades de régimen común, así que la de cada comunidad solo se nota en la declaración. La única excepción es la isla de La Palma, cuyos residentes tienen desde septiembre de 2026 una rebaja estatal en la retención.</p>
+  <p class="nota">La retención del caso tipo sigue el algoritmo de la Agencia Tributaria. Al sueldo bruto del año se le restan las cotizaciones del trabajador y 2.000&nbsp;€ de gastos, se aplica la escala de retenciones, que va del 19&nbsp;% al 47&nbsp;%, y se descuenta el mínimo personal de 5.550&nbsp;€. El resultado se divide entre el sueldo y se trunca a dos decimales, lo que da el <span id="nota-tipo">19,58&nbsp;%</span>. Esa escala es la misma en las quince comunidades de régimen común, así que la de cada comunidad solo se nota en la declaración. La única excepción es la isla de La Palma, cuyos residentes tienen desde septiembre de 2026 una rebaja estatal en la retención.</p>
   <p class="nota">El IRPF del año se calcula restando al sueldo bruto las cotizaciones del trabajador (6,5&nbsp;%) y 2.000&nbsp;€ de gastos, aplicando la escala estatal y la autonómica y descontando el mínimo personal. En las trece comunidades que no han cambiado su escala durante 2026, el resultado coincide al céntimo con el informe de los economistas para 30.000 y 45.000&nbsp;€ y con la comparativa de visorfiscal para 30.000&nbsp;€.</p>
   <p class="nota">En el País Vasco no hay mínimo personal ni gastos de 2.000&nbsp;€. Se resta del sueldo una bonificación del trabajo, que es de 3.000&nbsp;€ a partir de 23.000&nbsp;€, y de la cuota una minoración de 1.615&nbsp;€. Con esas reglas se obtienen las mismas cifras que da el informe de los economistas para 30.000 y 45.000&nbsp;€. Las de Navarra son las del informe y no las he recalculado. Una <a href="https://www.fiscal-impuestos.com/navarra-ley-foral-17-2025-modificaciones-tributarias">ley foral de diciembre de 2025</a> mejoró allí las deducciones de las rentas de hasta 32.000&nbsp;€, así que su cifra para 30.000&nbsp;€ podría ser algo menor.</p>
-  <p class="nota">El año completo son doce nóminas y dos pagas extra. Cada paga extra suma el sueldo reducido que fija la norma para esas pagas (856,05&nbsp;€), el complemento de destino y el complemento específico. Las cuantías cambiarán en 2027.</p>
+  <p class="nota">El año completo son doce nóminas y dos pagas extra. Cada paga extra suma el sueldo reducido que fija la norma para esas pagas (856,05&nbsp;€), el complemento de destino y el complemento específico. La productividad por tutoría no entra en las pagas extra. En el año completo la cuento como si fuera tutor todo el año, con septiembre y junio dobles y sin julio ni agosto, y las cotizaciones y la retención se calculan mes a mes. Las cuantías cambiarán en 2027.</p>
+  <p class="nota">Las cuantías de la sección de complementos salen de los anexos de la misma orden de nóminas de 2026. Las he buscado una a una en su texto y las he contrastado con las tablas de ANPE Madrid, STEM y CSIT. Donde alguna tabla sindical no coincide con la orden, uso la cifra de la orden. Las condiciones de cada productividad están en la orden que las regula y pueden tener matices que aquí no caben.</p>
 </section>
 
 <section id="porque" aria-labelledby="t-porque">
@@ -516,7 +835,7 @@ footer { padding-top: 3rem; font-size: .9rem; color: var(--ink-2); }
 </section>
 
 <footer>
-  <p>Puedes reutilizar estos datos citando la fuente (licencia CC BY 4.0).</p>
+  <p>Los textos, las tablas, los gráficos y el código de esta página tienen licencia <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. Puedes reutilizarlos, también con fines comerciales, si citas la fuente, enlazas la licencia e indicas si has hecho cambios. Las normas y documentos oficiales que cito tienen sus propias condiciones.</p>
 </footer>
 </main>
 
@@ -687,31 +1006,51 @@ footer { padding-top: 3rem; font-size: .9rem; color: var(--ink-2); }
   var COBRO = [
     ['Sueldo', '', 1387.24, 'La parte básica. Depende del grupo de clasificación, y el profesorado de Secundaria está en el A1, el más alto de la función pública. La fija el Estado cada año y es la misma para cualquier funcionario A1 de España. La de 2026 incluye las subidas del 2,5' + NB + '% y del 1,5' + NB + '% aprobadas en diciembre de 2025.'],
     ['Complemento de destino', '', 729.14, 'Depende del nivel del puesto, que en Secundaria es el 24. Su cuantía la publica cada año la Comunidad de Madrid en su orden de nóminas.'],
-    ['Complemento específico general docente', '', 798.41, 'Paga las características propias del puesto docente. Lo fija cada comunidad autónoma, y por eso es la parte que más cambia de una región a otra.']
+    ['Complemento específico general docente', '', 798.41, 'Paga las características propias del puesto docente. Lo fija cada comunidad autónoma, y por eso es la parte que más cambia de una región a otra.'],
+    ['Productividad por tutoría', '', 70.94, 'La cobro por ser tutor de 1.º de ASIR. Es un complemento de productividad, así que solo se cobra mientras se ejerce la tutoría. Se paga de septiembre a junio, doble en septiembre y en junio, y en julio y agosto no hay. Este curso empezó a llegar en noviembre, con los atrasos de septiembre y octubre.']
   ];
   var SUELDO_EXTRA = 856.05;
-  var SS_MIA = [
-    ['Contingencias comunes', '4,70' + NB + '%', 155.67, 'Financia las pensiones, las bajas por enfermedad común y otras prestaciones. Como todas las cotizaciones, se calcula sobre la base de cotización, que es de 3.312,06' + NB + '€ al mes porque suma al sueldo mensual la parte proporcional de las pagas extra.'],
-    ['Desempleo', '1,55' + NB + '%', 51.34, 'Financia la prestación por desempleo. La pago porque soy interino. Los funcionarios de carrera no cotizan por desempleo.'],
-    ['Formación profesional', '0,10' + NB + '%', 3.31, 'Financia la formación para el empleo.'],
-    ['Mecanismo de Equidad Intergeneracional', '0,15' + NB + '%', 4.97, 'Alimenta el Fondo de Reserva de la Seguridad Social, la llamada hucha de las pensiones.']
+  var TUTORIA = COBRO[3][2];
+  var fijoMes = r2(COBRO[0][2] + COBRO[1][2] + COBRO[2][2]);
+  var pagaExtra = r2(SUELDO_EXTRA + COBRO[1][2] + COBRO[2][2]);
+  var prorrata = r2(pagaExtra * 2 / 12);
+  // Veces que se cobra la tutoría cada mes, de enero a diciembre: doble en junio y septiembre, nada en julio y agosto
+  var MESES_TUT = [1, 1, 1, 1, 1, 2, 0, 0, 2, 1, 1, 1];
+  // La base de cotización suma al mes la parte proporcional de las pagas extra
+  function baseMes(veces) { return r2(fijoMes + veces * TUTORIA + prorrata); }
+  // Cotización redondeada al céntimo, con aritmética de céntimos enteros
+  function cotiza(base, pct) { return Math.round(Math.round(base * 100) * Math.round(pct * 100) / 10000) / 100; }
+  var TIPOS_MIA = [
+    ['Contingencias comunes', 4.70, 'Financia las pensiones, las bajas por enfermedad común y otras prestaciones. Como todas las cotizaciones, se calcula sobre la base de cotización, que en un mes normal es de ' + eur(baseMes(1), 2) + ' porque suma al sueldo mensual la parte proporcional de las pagas extra.'],
+    ['Desempleo', 1.55, 'Financia la prestación por desempleo. La pago porque soy interino. Los funcionarios de carrera no cotizan por desempleo.'],
+    ['Formación profesional', 0.10, 'Financia la formación para el empleo.'],
+    ['Mecanismo de Equidad Intergeneracional', 0.15, 'Alimenta el Fondo de Reserva de la Seguridad Social, la llamada hucha de las pensiones.']
   ];
-  var SS_ADMIN = [
-    ['Contingencias comunes', '23,60' + NB + '%', 781.65, 'La parte de la Administración para pensiones y bajas. Es cinco veces la mía.'],
-    ['Desempleo', '5,50' + NB + '%', 182.16, 'La parte de la Administración para la prestación por desempleo.'],
-    ['Accidentes de trabajo y enfermedades profesionales', '1,50' + NB + '%', 49.68, 'Cubre los accidentes laborales y las enfermedades profesionales. El tipo depende de la actividad y lo paga solo el empleador.'],
-    ['Formación profesional', '0,60' + NB + '%', 19.87, 'La parte de la Administración para la formación para el empleo.'],
-    ['Mecanismo de Equidad Intergeneracional', '0,75' + NB + '%', 24.84, 'La parte de la Administración para el Fondo de Reserva de la Seguridad Social.']
+  var TIPOS_ADMIN = [
+    ['Contingencias comunes', 23.60, 'La parte de la Administración para pensiones y bajas. Es cinco veces la mía.'],
+    ['Desempleo', 5.50, 'La parte de la Administración para la prestación por desempleo.'],
+    ['Accidentes de trabajo y enfermedades profesionales', 1.50, 'Cubre los accidentes laborales y las enfermedades profesionales. El tipo depende de la actividad y lo paga solo el empleador.'],
+    ['Formación profesional', 0.60, 'La parte de la Administración para la formación para el empleo.'],
+    ['Mecanismo de Equidad Intergeneracional', 0.75, 'La parte de la Administración para el Fondo de Reserva de la Seguridad Social.']
   ];
+  // Cotizaciones sumadas en los meses indicados, calculadas mes a mes como en la nómina
+  function cotizaciones(tipos, meses) {
+    return tipos.map(function (t) {
+      var v = r2(meses.reduce(function (a, veces) { return a + cotiza(baseMes(veces), t[1]); }, 0));
+      return [t[0], fmt(t[1], 2) + NB + '%', v, t[2]];
+    });
+  }
+  var SS_MIA = cotizaciones(TIPOS_MIA, [1]), SS_ADMIN = cotizaciones(TIPOS_ADMIN, [1]);
+  var SS_MIA_ANIO = cotizaciones(TIPOS_MIA, MESES_TUT), SS_ADMIN_ANIO = cotizaciones(TIPOS_ADMIN, MESES_TUT);
   function suma(lista) { return r2(lista.reduce(function (t, l) { return t + l[2]; }, 0)); }
   var brutoMes = suma(COBRO);
-  var pagaExtra = r2(SUELDO_EXTRA + COBRO[1][2] + COBRO[2][2]);
-  var brutoAnio = r2(brutoMes * 12 + pagaExtra * 2);
+  var tutAnio = r2(MESES_TUT.reduce(function (a, v) { return a + v; }, 0) * TUTORIA);
+  var brutoAnio = r2(fijoMes * 12 + tutAnio + pagaExtra * 2);
   var ssMes = suma(SS_MIA), ssAdminMes = suma(SS_ADMIN);
-  var ssAnio = r2(ssMes * 12), ssAdminAnio = r2(ssAdminMes * 12);
+  var ssAnio = suma(SS_MIA_ANIO), ssAdminAnio = suma(SS_ADMIN_ANIO);
   var RET = retencion(brutoAnio, ssAnio);
   var retMes = r2(brutoMes * RET.tipo / 100), retExtra = r2(pagaExtra * RET.tipo / 100);
-  var retAnio = r2(retMes * 12 + retExtra * 2);
+  var retAnio = r2(MESES_TUT.reduce(function (a, veces) { return a + r2((fijoMes + veces * TUTORIA) * RET.tipo / 100); }, 0) + retExtra * 2);
   var netoMes = r2(brutoMes - ssMes - retMes), netoExtra = r2(pagaExtra - retExtra);
   var netoNominas = r2(brutoAnio - ssAnio - retAnio);
   var irpfAnio = r2(irpf(brutoAnio, MADRID));
@@ -722,6 +1061,14 @@ footer { padding-top: 3rem; font-size: .9rem; color: var(--ink-2); }
     mes: { neto: netoMes, irpf: retMes, ss: ssMes, bruto: brutoMes, ssAdmin: ssAdminMes, coste: r2(brutoMes + ssAdminMes) },
     anio: { neto: netoAnio, irpf: irpfAnio, ss: ssAnio, bruto: brutoAnio, ssAdmin: ssAdminAnio, coste: r2(brutoAnio + ssAdminAnio) }
   };
+  // Cifras del texto que dependen del cálculo
+  document.getElementById('nota-tipo').textContent = TIPO_RET;
+  (function () {
+    var mad = irpf(brutoAnio, MADRID), por = {};
+    CCAA.forEach(function (c) { por[c.n] = irpf(brutoAnio, c); });
+    document.getElementById('dif-and').textContent = fmt(por['Andalucía'] - mad);
+    document.getElementById('dif-cat').textContent = fmt(por['Cataluña'] - mad);
+  })();
 
   // ---------- selector de periodo, compartido por el reparto y la nómina ----------
   var periodo = 'mes', alCambiar = [];
@@ -773,7 +1120,7 @@ footer { padding-top: 3rem; font-size: .9rem; color: var(--ink-2); }
       cuerpo.appendChild(fila('total', null, 'Total que paga la Comunidad de Madrid', '', t, t));
       total.textContent = eur(t, 2);
       unidad.textContent = anio ? 'al año' : 'al mes';
-      sub.textContent = anio ? 'Un año completo, con las cuantías de 2026' : 'Un mes normal de 2026, sin paga extra';
+      sub.textContent = anio ? 'Un año completo como tutor, con las cuantías de 2026' : 'Un mes normal del curso, con la tutoría y sin paga extra';
       nota.textContent = 'El IRPF no es el mío, que no publico porque depende de mi situación personal. Es el de un caso tipo, una persona soltera, sin hijos y menor de 65 años.';
       var a = Math.round(d.neto / t * 100);
       frase.textContent = (anio ? 'En un año completo' : 'En un mes normal') + ', de cada 100' + NB + '€ que paga la Comunidad de Madrid por mi puesto llegarían ' + a + ' a mi cuenta. Los otros ' + (100 - a) + ' son IRPF y cotizaciones a la Seguridad Social, ' + eur(resto) + (anio ? ' al año' : ' al mes') + ' entre mi parte y la de la Administración.' +
@@ -827,23 +1174,25 @@ footer { padding-top: 3rem; font-size: .9rem; color: var(--ink-2); }
       return r;
     }
     function pintar(p) {
-      var anio = p === 'anio', d = P[p], f = anio ? 12 : 1, k = p + '-';
+      var anio = p === 'anio', d = P[p], k = p + '-';
       doc.textContent = '';
       var cab = el('div', 'nomina-cab');
       var s1 = el('span'); s1.appendChild(el('strong', null, 'Profesores de Enseñanza Secundaria')); cab.appendChild(s1);
       cab.appendChild(el('span', null, 'Grupo A1, nivel 24'));
       cab.appendChild(el('span', null, 'Funcionario interino'));
+      cab.appendChild(el('span', null, 'Tutor de 1.º de ASIR'));
       cab.appendChild(el('span', null, anio ? 'Año 2026 completo' : 'Un mes normal de 2026'));
       doc.appendChild(cab);
 
       var cobro = anio ? [
-        { n: 'Doce mensualidades', v: r2(brutoMes * 12), txt: 'Las doce nóminas del año, de ' + eur(brutoMes, 2) + ' cada una. Suman ' + eur(COBRO[0][2] * 12, 2) + ' de sueldo, ' + eur(COBRO[1][2] * 12, 2) + ' de complemento de destino y ' + eur(COBRO[2][2] * 12, 2) + ' de complemento específico.' },
+        { n: 'Doce mensualidades', v: r2(fijoMes * 12), txt: 'Las doce nóminas del año sin la tutoría, de ' + eur(fijoMes, 2) + ' cada una. Suman ' + eur(COBRO[0][2] * 12, 2) + ' de sueldo, ' + eur(COBRO[1][2] * 12, 2) + ' de complemento de destino y ' + eur(COBRO[2][2] * 12, 2) + ' de complemento específico.' },
+        { n: 'Productividad por tutoría', v: tutAnio, txt: 'Un año entero como tutor. Se cobra de septiembre a junio, con septiembre y junio dobles, así que son doce veces ' + eur(TUTORIA, 2) + '. En julio y agosto no hay, y no entra en las pagas extra. Yo la cobro desde este curso.' },
         { n: 'Paga extra de junio', v: pagaExtra, txt: 'Suma el sueldo que la norma fija para las pagas extra, que es más bajo que el mensual (' + eur(SUELDO_EXTRA, 2) + '), el complemento de destino (' + eur(COBRO[1][2], 2) + ') y el complemento específico (' + eur(COBRO[2][2], 2) + '). No lleva cotizaciones porque ya se pagan repartidas entre las doce mensualidades.' },
         { n: 'Paga extra de diciembre', v: pagaExtra, txt: 'Igual que la de junio.' }
       ] : lineas(COBRO, 1);
-      var desc = lineas(SS_MIA, f);
+      var desc = lineas(anio ? SS_MIA_ANIO : SS_MIA, 1);
       desc.push(anio
-        ? { n: 'IRPF', pct: TIPO_RET, etq: 'caso tipo', v: retAnio, txt: 'La misma retención del ' + TIPO_RET + ' en las catorce pagas del año. Son doce de ' + eur(retMes, 2) + ' y dos de ' + eur(retExtra, 2) + ', las de las pagas extra.' }
+        ? { n: 'IRPF', pct: TIPO_RET, etq: 'caso tipo', v: retAnio, txt: 'La misma retención del ' + TIPO_RET + ' en las catorce pagas del año. En un mes normal son ' + eur(retMes, 2) + ', algo más en septiembre y junio por la tutoría doble y algo menos en julio y agosto, y ' + eur(retExtra, 2) + ' en cada paga extra.' }
         : { n: 'IRPF', pct: TIPO_RET, etq: 'caso tipo', v: retMes, txt: 'No publico mi retención, que depende de mi situación personal. Esta es la que tendría un caso tipo, una persona soltera, sin hijos y menor de 65 años que cobrara este sueldo todo el año. Sale del algoritmo oficial de la Agencia Tributaria para 2026 y es el ' + TIPO_RET + ' del bruto. Es la misma en las quince comunidades de régimen común, porque la retención no tiene en cuenta la escala de cada comunidad. Esa diferencia se ajusta después, en la declaración.' });
 
       var cols = el('div', 'cols');
@@ -861,12 +1210,12 @@ footer { padding-top: 3rem; font-size: .9rem; color: var(--ink-2); }
       } else {
         doc.appendChild(resultado('neto', 's1', 'Neto que llegaría a mi cuenta', netoMes));
       }
-      doc.appendChild(bloque('bloque', 'Lo que paga además la Administración', lineas(SS_ADMIN, f), 'Cotizaciones de la Administración', d.ssAdmin, k + 'admin'));
+      doc.appendChild(bloque('bloque', 'Lo que paga además la Administración', lineas(anio ? SS_ADMIN_ANIO : SS_ADMIN, 1), 'Cotizaciones de la Administración', d.ssAdmin, k + 'admin'));
       doc.appendChild(resultado(null, null, anio ? 'Lo que cuesta mi puesto al año' : 'Lo que cuesta mi puesto al mes', d.coste));
 
       nota.textContent = anio
         ? 'La declaración se presenta al año siguiente, así que la devolución llega más tarde que las nóminas. Repartido entre doce meses, el neto del año equivale a ' + eur(netoAnio / 12, 2) + ' al mes.'
-        : 'En junio y diciembre se cobra además una paga extra de ' + eur(pagaExtra, 2) + ' brutos, que con la misma retención son ' + eur(netoExtra, 2) + ' netos. Antes de IRPF, el sueldo del mes se queda en ' + eur(brutoMes - ssMes, 2) + '.';
+        : 'En junio y diciembre se cobra además una paga extra de ' + eur(pagaExtra, 2) + ' brutos, que con la misma retención son ' + eur(netoExtra, 2) + ' netos. La tutoría se cobra doble en septiembre y junio, y en julio y agosto no se cobra. Antes de IRPF, el sueldo del mes se queda en ' + eur(brutoMes - ssMes, 2) + '.';
       sincronizar();
     }
     abrirTodo.addEventListener('click', function () {
@@ -914,6 +1263,9 @@ footer { padding-top: 3rem; font-size: .9rem; color: var(--ink-2); }
     var resumen = document.getElementById('irpf-resumen'), sub = document.getElementById('irpf-sub');
     var atajos = document.querySelectorAll('.atajos button'), foral = document.getElementById('foral'), enNomina = document.getElementById('irpf-nomina');
     var bruto = brutoAnio, filasActuales = [];
+    // El atajo y la posición inicial del control salen del sueldo calculado
+    document.getElementById('este-sueldo').dataset.v = String(brutoAnio);
+    rango.value = String(Math.round(brutoAnio / 250) * 250);
     function fraseDeclaracion(dec) {
       if (Math.abs(dec) < 1) return 'la declaración saldría casi a cero';
       return dec < 0 ? 'recuperaría ' + eur(-dec) : 'tendría que pagar ' + eur(dec) + ' más';
@@ -1025,6 +1377,48 @@ footer { padding-top: 3rem; font-size: .9rem; color: var(--ink-2); }
       }));
     });
   })();
+
+  // ---------- complementos: los cargos de un instituto según sus alumnos ----------
+  (function () {
+    var rango = document.getElementById('alumnos'), out = document.getElementById('alumnos-out');
+    var cuerpo = document.querySelector('#tabla-direccion tbody');
+    var nota = document.getElementById('direccion-nota'), anuncio = document.getElementById('direccion-anuncio');
+    // Orden de nóminas de 2026: módulo fijo, módulo por alumno, tope del sistema y jefatura de estudios adjunta
+    var FIJO = 653.57, POR_ALUMNO = 0.63, TOPE = 1923.22, ADJUNTA = 385.49;
+    var alTope = Math.ceil((TOPE - FIJO) / POR_ALUMNO - 1e-9);
+    function cargos(n) { var dir = Math.min(r2(FIJO + POR_ALUMNO * n), TOPE); return { dir: dir, equipo: r2(dir * 0.6) }; }
+    function fila(nombre, v, etiqueta) {
+      var tr = el('tr'), td = el('td', null, nombre);
+      if (etiqueta) td.appendChild(el('small', 'etq', etiqueta));
+      tr.appendChild(td);
+      tr.appendChild(el('td', 'num', eur(v, 2)));
+      tr.appendChild(el('td', 'num', eur(r2(fijoMes + v), 2)));
+      return tr;
+    }
+    function pintar() {
+      var n = parseInt(rango.value, 10), c = cargos(n);
+      out.textContent = fmt(n) + NB + 'alumnos';
+      rango.setAttribute('aria-valuetext', fmt(n) + ' alumnos');
+      cuerpo.textContent = '';
+      cuerpo.appendChild(fila('Dirección', c.dir, c.dir >= TOPE ? 'en el tope' : ''));
+      cuerpo.appendChild(fila('Jefatura de estudios, secretaría y vicedirección', c.equipo));
+      cuerpo.appendChild(fila('Jefatura de estudios adjunta', ADJUNTA, 'fijo'));
+    }
+    // El resumen se lee en voz alta al soltar el control, no en cada paso
+    function anunciar() {
+      var n = parseInt(rango.value, 10), c = cargos(n);
+      anuncio.textContent = 'Con ' + fmt(n) + ' alumnos, la dirección cobra ' + eur(c.dir, 2) + ' al mes de complemento, y la jefatura de estudios, la secretaría y la vicedirección, ' + eur(c.equipo, 2) + '.';
+    }
+    nota.textContent = 'La última columna suma el complemento al sueldo de un profesor de Secundaria sin antigüedad, ' + eur(fijoMes, 2) + ' al mes. La jefatura de estudios adjunta tiene un importe fijo. La orden pone un tope de ' + eur(TOPE, 2) + ' al mes a lo que se cobra por este sistema, y la dirección lo alcanza a partir de ' + fmt(alTope) + ' alumnos.';
+    rango.addEventListener('input', pintar);
+    rango.addEventListener('change', anunciar);
+    pintar();
+  })();
+
+  // Al imprimir, se abren las tablas plegadas
+  window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('details').forEach(function (d) { d.open = true; });
+  });
 
   // ---------- enlace a cada sección, al pasar el ratón por el título ----------
   document.querySelectorAll('main section[id] > h2').forEach(function (h) {
