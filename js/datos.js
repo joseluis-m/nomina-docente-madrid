@@ -9,8 +9,8 @@
   Licencia: CC BY 4.0 (las normas citadas tienen sus propias condiciones).
 */
 window.DATOS = {
-  comprobado: '2026-12-18',
-  comprobadoTexto: '18 de diciembre de 2026',
+  comprobado: '2026-12-19',
+  comprobadoTexto: '19 de diciembre de 2026',
   nominasTexto: 'septiembre a noviembre de 2026',
 
   // ---------------------------------------------------------------
@@ -103,11 +103,23 @@ window.DATOS = {
   },
 
   // ---------------------------------------------------------------
-  // Sueldo bruto mensual de un profesor de Secundaria sin antigüedad
-  // ni pagas extra. UGT, «Retribuciones docentes en la enseñanza
-  // pública 2025». Cuantías vigentes en 2025 antes de la subida del
-  // 2,5 % aprobada en diciembre de 2025.
+  // Sueldo bruto mensual de un profesor de Secundaria en cada comunidad,
+  // sin pagas extra (sueldo, destino, específico, trienios y formación).
   // ---------------------------------------------------------------
+  // Con 10 años de servicio, cuantías de 2026. UGT Servicios Públicos, informe
+  // de mayo de 2026, según Aprendemas (19/5/2026). La cifra de Madrid coincide
+  // con la que sale de la orden de nóminas: 3 trienios y 1 sexenio, 3.168,24 €.
+  sueldoCcaa2026: [
+    ['País Vasco', 3728], ['Illes Balears', 3502], ['Canarias', 3387], ['Castilla y León', 3385],
+    ['Región de Murcia', 3385], ['Asturias', 3369], ['Cantabria', 3334], ['La Rioja', 3314],
+    ['Castilla-La Mancha', 3272], ['Navarra', 3266], ['Andalucía', 3243], ['Galicia', 3211],
+    ['Madrid', 3168], ['Comunitat Valenciana', 3146], ['Aragón', 3129], ['Cataluña', 3126],
+    ['Extremadura', 3079], ['Ceuta y Melilla', 4144]
+  ],
+  aniosCcaa2026: 10,
+  // Sin antigüedad, cuantías vigentes en 2025 antes de la subida del 2,5 %
+  // aprobada en diciembre de 2025. UGT, «Retribuciones docentes en la
+  // enseñanza pública 2025».
   sueldoCcaa2025: [
     ['Ceuta y Melilla', 3538.78], ['País Vasco', 3309.09], ['Canarias (islas no capitalinas)', 3304.67],
     ['Illes Balears (otras islas)', 2998.91], ['Illes Balears (Mallorca)', 2987.05], ['Cantabria', 2946.63],
@@ -194,26 +206,43 @@ window.DATOS = {
   // Contexto
   // ---------------------------------------------------------------
   contexto: {
-    // INE, Encuesta Anual de Estructura Salarial 2024 (28/5/2026)
-    ine2024: { medianaEspana: 24497.17, mediaEspana: 29540.26, mediaMadrid: 34410.01 },
-    // OCDE, Education at a Glance 2026, tabla D3.1 (2025, USD convertidos con PPA)
+    // INE, Encuesta Anual de Estructura Salarial 2024 (28/5/2026). Ganancia media
+    // anual por trabajador; incluye el tiempo parcial.
+    ine2024: {
+      medianaEspana: 24497.17, mediaEspana: 29540.26, mediaMadrid: 34410.01,
+      educacion: 32210.11,           // sección P de actividad, pública y privada, todos los puestos
+      administracion: 37517.88,      // sección O: Administración Pública y defensa; Seguridad Social obligatoria
+      saludEnsenanza: 40554.53,      // ocupación B: profesionales científicos e intelectuales de la salud y la enseñanza
+      otrosProfesionales: 45513.91   // ocupación C: otros técnicos y profesionales científicos e intelectuales
+    },
+    // Subidas estatales de 2025 y 2026 (RDL 14/2025): con ellas paso mi sueldo
+    // de 2026 a euros de 2024 para compararlo con el INE
+    subidasDesde2024: [2.5, 1.5],
+    // OCDE, Education at a Glance 2026, tabla D3.1 (2025, USD convertidos con PPA),
+    // profesorado de secundaria superior general
     ocdeSueldos: [
       { nombre: 'Al empezar', espana: 66772, ocde: 51155, ue: 50091 },
       { nombre: 'A los 15 años', espana: 77440, ocde: 68928, ue: 66962 },
       { nombre: 'Al máximo de la escala', espana: 95292, ocde: 82451, ue: 81614 }
     ],
+    aniosHastaMaximo: 39, // España, según UGT a partir de Eurydice
     // OCDE, Education at a Glance 2026, tabla D4.1 (curso 2024-2025)
     ocdeHoras: [
       { nombre: 'Primaria', espana: 828, ocde: 770, ue: 694 },
       { nombre: 'Secundaria inferior', espana: 642, ocde: 710, ue: 629 },
       { nombre: 'Secundaria superior', espana: 642, ocde: 678, ue: 617 }
     ],
-    semanasLectivas: 37,
-    // OCDE, Taxing Wages 2026 (2025, soltero sin hijos con el salario medio)
-    cuna: [
-      { nombre: 'España, salario medio', irpf: 13.1, ssTrabajador: 5.0, ssEmpleador: 23.4, total: 41.4 },
-      { nombre: 'Media de la OCDE', irpf: 13.4, ssTrabajador: 8.1, ssEmpleador: 13.5, total: 35.1 }
-    ],
+    // OCDE, PIAAC 2023, recogido en la nota de España de Education at a Glance 2026:
+    // horas semanales que dicen trabajar los docentes a tiempo completo (primaria,
+    // secundaria y FP) y otros trabajadores a tiempo completo con grado o máster
+    piaac: { espanaDocentes: 38, espanaTitulados: 40.4, ocdeDocentes: 40.8, ocdeTitulados: 41.5 },
+    // OCDE, Taxing Wages 2026: cuña fiscal de un soltero sin hijos en 2025, en %
+    // del coste laboral, según su sueldo en % del salario medio del país
+    cuna: {
+      salarioMedioEspana: 32678,
+      espana: [[67, 37.9], [100, 41.4], [167, 46.2]],
+      ocde: [[67, 31.3], [100, 35.1], [167, 39.4]]
+    },
     // Concertada de Madrid (tabla de UGT, mayo de 2026) y privada sin concierto
     // (XII Convenio, anexo III, tabla de 2026, ciclos de grado superior)
     concertada: { salario: 2190.89, autonomico: 648.00, tutoria: 70.94, horasSemana: 25, horasAnuales: 850 },
@@ -221,14 +250,28 @@ window.DATOS = {
   },
 
   // ---------------------------------------------------------------
+  // Poder adquisitivo
+  // ---------------------------------------------------------------
+  poderAdquisitivo: {
+    // STEs-i, 9/4/2025: 2010-2024, media estatal de los cuerpos A1 y A2
+    stes: { desde: 2010, hasta: 2024, precios: 36.4, sueldos: 14.5, perdidaDeclarada: 21.9 },
+    // Secundaria en Madrid, sueldo + destino + específico al mes, según las
+    // órdenes de nóminas (recogidas por ANPE Madrid, diciembre de 2025)
+    madrid: { 2015: 2250.84, 2024: 2801.66, 2026: 2914.79 },
+    ipcMadrid2015a2024: '29-30' // ANPE Madrid, con datos del INE
+  },
+
+  // ---------------------------------------------------------------
   // Huelga indefinida de la enseñanza pública madrileña
   // ---------------------------------------------------------------
   huelga: {
     subidaMensual: 600,       // tabla reivindicativa: complemento específico general docente
-    docentes: 69000,          // «casi 69.000», según la Comunidad
-    costeComunidad: 665,      // millones de euros al año, según la Comunidad
-    profesoresPara17: 13600,  // según la Comunidad
-    perdidaPoderAdquisitivo: 21.9, // estimación sindical, 2010-2024
-    diferenciaPaisVasco: 507  // convocantes: Secundaria, € al mes
+    docentes: 68899,          // maestros y profesores de la pública en 2026-2027, Comunidad de Madrid (11/9/2026)
+    costeComunidad: 665,      // millones de euros al año, según la consejera
+    empleoComunidad: 13600,   // contrataciones para bajar a 17 periodos, según la consejera
+    perdidaPoderAdquisitivo: 21.9, // STEs-i, 2010-2024 (resta de porcentajes)
+    diferenciaPaisVasco: 507, // convocantes: Secundaria sin antigüedad, cuantías de 2025, € al mes
+    diferenciaPaisVascoFP: 636,
+    ratios: { fp: 15, eso: 20, bachillerato: 23 } // lo que piden los convocantes
   }
 };

@@ -2,6 +2,42 @@
 
 Corrijo la página cuando encuentro un error o cambia la normativa. Aquí queda cada revisión, de la más reciente a la más antigua.
 
+## 19 de diciembre de 2026
+
+La web se divide en ocho páginas, con un resumen visual en la portada, y se revisan todas las comparaciones para que cada una compare lo mismo con lo mismo: el mismo año, las mismas unidades y el mismo nivel de sueldo a los dos lados.
+
+### Corregido
+
+- **Comparación con los salarios del INE.** Comparaba mi sueldo de 2026 con salarios de 2024, lo que lo hacía parecer un 4 % más alto. Ahora uso mis cuantías de 2024, 39.021 € al año: un 32 % más que el salario medio de España y un 13 % más que el de Madrid, no un 37 % y un 18 %. Añado los profesionales de la salud y la enseñanza (40.555 €, un 4 % más que mi sueldo), los otros profesionales científicos e intelectuales (45.514 €), el sector de la educación y la Administración pública.
+- **Comparación entre comunidades.** Poner «428 € menos de IRPF al año» frente a «507 € menos de sueldo al mes» mezclaba unidades y periodos. Ahora el sueldo y el IRPF se comparan a la vez, en euros al año, con 10 años de servicio y los sueldos de UGT de 2026: Madrid cobra 1.951 € brutos menos que la media de otras quince comunidades y, después de cotizaciones e IRPF, 761 € netos menos. Es la 14.ª de 18 en bruto y la 12.ª de 16 en neto. Un gráfico desglosa de dónde sale la diferencia.
+- **Cuña fiscal.** Comparaba mi 43,0 % con el 41,4 % del salario medio de España. Como la cuña sube con el sueldo, ahora se compara al mismo nivel: en España, con un sueldo un 24 % mayor que el medio, ronda el 43,1 %.
+- **Horas de clase frente a la OCDE.** Quito la comparación de mis horas anuales con la media de la OCDE, porque los días lectivos se cuentan de forma distinta en cada fuente. Ahora se comparan las horas de España con la OCDE y con la UE: en secundaria, menos que la OCDE y más que la UE; en primaria, más que las dos.
+- **Coste de la subida de 600 €.** Se comparaba el bruto con los 665 millones de la Consejería, que incluyen cotizaciones. Con cotizaciones y 68.899 docentes salen 655 millones en 12 pagas y 764 en 14.
+- **Poder adquisitivo.** El 21,9 % es la resta de dos subidas (precios +36,4 %, sueldos +14,5 %, según STEs-i). Calculado como cociente, el sueldo compra un 16,1 % menos que en 2010. En Madrid, desde 2015, la pérdida ronda el 4 %, según los sueldos de las órdenes de nóminas y los precios que cita ANPE Madrid.
+- **Frases de cada parte en la huelga.** Iban entre comillas aunque eran resúmenes. Ahora van sin comillas, con una nota que lo aclara.
+- **Declaración en Cataluña.** Con mi sueldo, la página usa ahora lo retenido de verdad en las catorce nóminas: el caso tipo tendría que pagar 196 € más, no 197 €.
+
+### Quitado
+
+- Una valoración personal sobre los periodos complementarios. La sustituye una descripción de cómo cambia su carga de una semana a otra. Mi opinión queda solo en «Por qué publico esto».
+
+### Añadido
+
+- **Ocho páginas:** Resumen, Nómina, Impuestos, Jornada, Comparaciones, Huelga, Simulador y Fuentes, con pestañas, índice de cada página y enlaces a la anterior y la siguiente.
+- **Notas «Para comparar bien»** junto a cada comparación, con lo que puede llevar a error.
+- **Horas declaradas** por los docentes en la encuesta PIAAC de la OCDE: 38 a la semana en España, frente a 40,4 de otros trabajadores con grado o máster.
+- **La huelga en las mismas unidades:** euros al mes y al año, y número de pagas, para cada propuesta; detalles de la carrera profesional (nada con menos de seis años de servicio, 12 pagas) y cronología hasta el 19 de diciembre.
+- **Gráficos nuevos:** del coste al neto en cascada, los catorce cobros del año en columnas, la OCDE en puntos y la cuña fiscal y la carrera en líneas.
+- **Descarga** del sueldo neto estimado por comunidad en CSV.
+
+### Cambiado
+
+- Los enlaces antiguos (`?sueldo=`, `?sim=` y anclas como `#huelga` o `#irpf`) llevan a la página nueva.
+- `js/app.js` se sustituye por `js/comun.js` y un archivo por página.
+- La página de error enlaza a las ocho páginas.
+- Accesibilidad: cada elemento de los gráficos se describe a los lectores de pantalla, las tablas tienen cabeceras de fila y los ejes y las tablas se adaptan al móvil. La revisión automática con axe-core no encuentra incidencias en ninguna página, en modo claro ni oscuro.
+- Fecha de comprobación: 19 de diciembre de 2026.
+
 ## 18 de diciembre de 2026
 
 Revisión completa de las cifras contra las fuentes originales y nueva versión de la página.

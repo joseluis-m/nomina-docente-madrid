@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impuestos y cotizaciones: Mi nómina de profesor, euro a euro</title>
+<meta name="description" content="A dónde va el coste de un puesto docente, el IRPF de ese sueldo en cada comunidad y la cuña fiscal comparada con la OCDE.">
+<link rel="canonical" href="https://joseluis-m.github.io/nomina-docente-madrid/impuestos.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Mi nómina de profesor, euro a euro">
+<meta property="og:title" content="Impuestos y cotizaciones: Mi nómina de profesor, euro a euro">
+<meta property="og:description" content="A dónde va el coste de un puesto docente, el IRPF de ese sueldo en cada comunidad y la cuña fiscal comparada con la OCDE.">
+<meta property="og:url" content="https://joseluis-m.github.io/nomina-docente-madrid/impuestos.html">
+<meta property="og:image" content="https://joseluis-m.github.io/nomina-docente-madrid/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cuadrícula de 100 casillas de colores: de cada 100 euros que cuesta mi puesto, 57 llegan a mi cuenta.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161e28" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilos.css">
+<script>document.documentElement.className = "con-js";</script>
+<script src="js/datos.js" defer></script>
+<script src="js/calculo.js" defer></script>
+<script src="js/comun.js" defer></script>
+<script src="js/impuestos.js" defer></script>
+</head>
+<body data-pagina="impuestos">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="cabecera-in">
+    <a class="marca" href="./">Mi nómina de profesor</a>
+    <nav class="pestanas" aria-label="Páginas">
+      <a href="./">Resumen</a>
+      <a href="nomina.html">Nómina</a>
+      <a href="impuestos.html" aria-current="page">Impuestos</a>
+      <a href="jornada.html">Jornada</a>
+      <a href="comparaciones.html">Comparaciones</a>
+      <a href="huelga.html">Huelga</a>
+      <a href="simulador.html">Simulador</a>
+      <a href="fuentes.html">Fuentes</a>
+    </nav>
+  </div>
+</header>
+<main id="contenido" tabindex="-1">
+<noscript><p>Sin JavaScript se leen los textos y las cifras principales; los gráficos, los cálculos y el simulador necesitan JavaScript.</p></noscript>
+<header class="pagina-cab">
+  <h1>Impuestos y cotizaciones</h1>
+  <p class="entrada">De cada 100&nbsp;€ que cuesta mi puesto, <span data-cifra="cuna100">43</span> se quedan en IRPF y cotizaciones. Aquí está qué es cada parte, cuánto cambiaría el IRPF en otra comunidad y cómo se compara con otros países.</p>
+  <ul class="en-pagina">
+    <li><a href="#reparto">A dónde va</a></li>
+    <li><a href="#irpf">El IRPF por comunidad</a></li>
+    <li><a href="#cuna">Comparado con la OCDE</a></li>
+    <li><a href="#calculo">Cómo se calcula</a></li>
+  </ul>
+</header>
+
+<section class="seccion" id="reparto" aria-labelledby="t-reparto">
+  <div class="cab-seccion">
+    <h2 id="t-reparto">A dónde va el coste de mi puesto</h2>
+    <p>Un año completo de 2026. La Administración paga mi sueldo bruto y, además, su parte de las cotizaciones. De mi bruto salen mi parte de las cotizaciones y el IRPF.</p>
+  </div>
+  <figure class="figura" id="fig-reparto">
+    <figcaption class="vh">Reparto del coste anual de mi puesto</figcaption>
+    <div class="reparto-barra" id="reparto-barra"></div>
+    <div class="bloque-tabla tabla">
+      <table class="recibo" id="tabla-reparto">
+        <caption class="vh">Reparto del coste anual de mi puesto en 2026</caption>
+        <thead><tr><th scope="col">Parte</th><th scope="col" class="num">Al año</th><th scope="col" class="num">Del coste</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </figure>
+  <div class="dos-col">
+    <div>
+      <h3>El IRPF</h3>
+      <p>Es el impuesto sobre la renta. Tiene una parte estatal y otra autonómica, y cada comunidad fija la suya. La nómina retiene una parte cada mes y la declaración ajusta después la cuenta. Aquí es el de un caso tipo: una persona soltera, sin hijos y menor de 65 años.</p>
+    </div>
+    <div>
+      <h3>Las cotizaciones a la Seguridad Social</h3>
+      <p>Financian las pensiones, las bajas, el desempleo y la formación para el empleo, y una parte va al fondo de reserva de las pensiones. La Administración paga unas cinco veces lo que pago yo. Las detallo una a una en la <a href="nomina.html">nómina</a>.</p>
+    </div>
+  </div>
+  <aside class="ojo">
+    <p><strong>Para comparar bien.</strong> Las cotizaciones no son solo un coste: dan derecho a prestaciones, como la pensión, el desempleo o las bajas. Y como mi puesto se paga con dinero público, una parte de lo que se queda por el camino vuelve a las arcas públicas.</p>
+  </aside>
+</section>
+
+<section class="seccion" id="irpf" aria-labelledby="t-irpf">
+  <div class="cab-seccion">
+    <h2 id="t-irpf">El IRPF cambia según la comunidad</h2>
+    <p>Mueve el sueldo y mira cuánto pagaría el mismo caso tipo en cada una de las quince comunidades de régimen común.</p>
+  </div>
+  <div class="controles">
+    <label for="sueldo">Sueldo bruto al año</label>
+    <input type="range" id="sueldo" min="24000" max="60000" step="250" value="40500">
+    <output for="sueldo" id="sueldo-out" class="num">40.596&nbsp;€</output>
+  </div>
+  <div class="atajos" role="group" aria-label="Sueldos de referencia">
+    <button type="button" data-v="40595.96" id="este-sueldo">Mi sueldo</button>
+    <button type="button" data-v="30000">30.000&nbsp;€</button>
+    <button type="button" data-v="45000">45.000&nbsp;€</button>
+    <button type="button" data-v="55000">55.000&nbsp;€</button>
+  </div>
+  <p class="resumen" id="irpf-resumen">Con 40.596&nbsp;€ brutos al año, el caso tipo paga en Madrid 7.403&nbsp;€ de IRPF. Es la más baja de las quince comunidades. La media de las otras catorce es de 7.831&nbsp;€, 428&nbsp;€ más al año.</p>
+  <p class="vh" id="irpf-anuncio" aria-live="polite"></p>
+
+  <figure class="figura" id="fig-irpf">
+    <figcaption>
+      <h3>IRPF anual de una persona soltera y sin hijos</h3>
+      <p class="sub" id="irpf-sub">Con 40.596&nbsp;€ brutos al año, rentas de 2026</p>
+    </figcaption>
+    <div class="grafico"><div class="barras"></div></div>
+    <div class="tabla-alt" hidden></div>
+    <div class="pie-figura">
+      <p class="nota">De menos a más. En azul, Madrid; a la derecha, la diferencia con Madrid en euros al año.</p>
+      <div class="pie-botones">
+        <button class="boton-texto" type="button" id="irpf-enlace">Copiar enlace a este sueldo</button>
+        <button class="ver-tabla" type="button" aria-pressed="false">Ver los datos</button>
+      </div>
+    </div>
+  </figure>
+
+  <p id="irpf-nomina">En la nómina esa diferencia no se nota: la retención se calcula igual en las quince comunidades, y con ese sueldo sería de 7.949&nbsp;€ al año, el 19,58&nbsp;% del bruto. La diferencia llega con la declaración. En Madrid este caso tipo recuperaría 546&nbsp;€, y en Cataluña, la comunidad que más cobra, tendría que pagar 196&nbsp;€ más.</p>
+  <p id="foral"></p>
+  <p>Navarra tiene también un sistema propio. Según el Consejo General de Economistas, allí se pagan 4.583&nbsp;€ con un sueldo de 30.000&nbsp;€, algo menos que en Madrid (4.598&nbsp;€), y 9.346&nbsp;€ con 45.000&nbsp;€, más que en Madrid (8.881&nbsp;€).</p>
+  <aside class="ojo">
+    <p><strong>Para comparar bien.</strong> Este gráfico pone el mismo sueldo en todas las comunidades para aislar el efecto de cada escala. Pero un profesor no cobra lo mismo en todas: con 10 años de servicio, en Madrid cobra unos <span data-cifra="difBrutoCcaa">1.951</span>&nbsp;€ brutos al año menos que la media, y su IRPF más bajo solo compensa una parte. <a href="comparaciones.html#comunidades">Ver sueldo e impuestos a la vez</a>.</p>
+    <p>Menos impuestos autonómicos son también menos ingresos para la comunidad. Si compensa o no es una cuestión de opinión.</p>
+  </aside>
+  <p class="nota" id="irpf-cambios">Galicia aprobó el 14 de diciembre de 2026 una rebaja de 0,25 puntos en sus cuatro primeros tramos con efectos en 2026; el gráfico ya la incluye, aunque está pendiente de publicarse en el DOG. Andalucía y Canarias tramitan con sus presupuestos de 2027 rebajas que se aplicarían a las rentas de 2026: no están aprobadas y no se incluyen. La rebaja de medio punto que Madrid prevé para 2027 irá en una ley propia y no afecta a 2026. Con el mismo método, el cálculo coincide al céntimo con el <a href="https://multimedia2.coev.com/pdfs/panorama-fiscalidad2026.pdf">informe del Consejo General de Economistas</a> en las comunidades que no han cambiado su escala en 2026.</p>
+</section>
+
+<section class="seccion" id="cuna" aria-labelledby="t-cuna">
+  <div class="cab-seccion">
+    <h2 id="t-cuna">Lo que se queda por el camino, comparado con la OCDE</h2>
+    <p id="cuna-texto">La OCDE llama cuña fiscal a la parte del coste laboral que se llevan el IRPF y las cotizaciones, y la calcula para varios niveles de sueldo. En mi puesto es del <span data-cifra="cunaMia">43,0&nbsp;%</span>. Mi sueldo es un <span data-cifra="cunaRatio">24&nbsp;%</span> mayor que el salario medio que usa la OCDE para España, y la cuña de España a ese nivel ronda el <span data-cifra="cunaEspana">43,1&nbsp;%</span>. La media de la OCDE es más baja en todos los niveles.</p>
+  </div>
+  <figure class="figura" id="fig-cuna">
+    <figcaption>
+      <h3>IRPF y cotizaciones, en porcentaje del coste laboral</h3>
+      <p class="sub">Persona soltera sin hijos, 2025. En horizontal, su sueldo en porcentaje del salario medio de su país</p>
+    </figcaption>
+    <ul class="leyenda" aria-hidden="true">
+      <li><i class="sw-linea tinta"></i>España</li>
+      <li><i class="sw-linea g1"></i>Media de la OCDE</li>
+      <li><i class="sw redondo s1"></i>Mi puesto, 2026</li>
+    </ul>
+    <div class="grafico"><div class="lineas" id="cuna-graf"></div></div>
+    <div class="tabla-alt" hidden></div>
+    <div class="pie-figura">
+      <p class="nota">Fuente: <a href="https://www.oecd.org/en/publications/taxing-wages-2026_3a5169ef-en/full-report/effective-tax-rates-on-labour-income-in-2025_b7bb1854.html">OCDE, Taxing Wages 2026</a>, tabla 3.1. Salario medio de España en 2025: <span data-cifra="salarioMedioOcde">32.678&nbsp;€</span>.</p>
+      <button class="ver-tabla" type="button" aria-pressed="false">Ver los datos</button>
+    </div>
+  </figure>
+  <aside class="ojo">
+    <p><strong>Para comparar bien.</strong> La cuña sube con el sueldo, porque el IRPF es progresivo. Por eso hay que comparar al mismo nivel de sueldo: la mía no es más alta que la de España por ser docente, sino porque cobro más que el salario medio. Mi cifra es de 2026, con el IRPF de Madrid, y las de la OCDE, de 2025.</p>
+  </aside>
+</section>
+
+<section class="seccion" id="calculo" aria-labelledby="t-calculo">
+  <h2 id="t-calculo">Cómo se calcula</h2>
+  <details class="mas">
+    <summary>La retención de la nómina</summary>
+    <div class="dentro">
+      <p>Sigue el algoritmo de la Agencia Tributaria para 2026. Al sueldo bruto del año se le restan las cotizaciones del trabajador y 2.000&nbsp;€ de gastos, se aplica la escala de retenciones, que va del 19 al 47&nbsp;%, y se descuenta la cuota del mínimo personal de 5.550&nbsp;€. El resultado se divide entre el sueldo, <span data-cifra="tipoRetExacto">19,586&nbsp;%</span>, y se trunca a dos decimales, como manda el algoritmo: <span data-cifra="tipoRet">19,58&nbsp;%</span>.</p>
+      <p>Esa escala es la misma en las quince comunidades de régimen común, así que la escala de cada comunidad solo se nota en la declaración. La excepción es la isla de La Palma, cuyos residentes tienen desde el 10 de septiembre de 2026 una rebaja en la retención como la de Ceuta y Melilla.</p>
+    </div>
+  </details>
+  <details class="mas">
+    <summary>El IRPF del año en cada comunidad</summary>
+    <div class="dentro">
+      <p>Al sueldo bruto se le restan las cotizaciones del trabajador, un 6,5&nbsp;% como en el informe del Consejo General de Economistas, y 2.000&nbsp;€ de gastos; se aplican la escala estatal y la de la comunidad y se descuenta el mínimo personal de cada una. No incluye deducciones autonómicas, que dependen de cada persona.</p>
+      <p>En el País Vasco no hay mínimo personal ni gastos de 2.000&nbsp;€: se resta del sueldo una bonificación del trabajo, de 3.000&nbsp;€ a partir de 23.000&nbsp;€, y de la cuota una minoración de 1.615&nbsp;€. Bizkaia, Gipuzkoa y Álava dan el mismo resultado en el caso tipo. Las cifras de Navarra son las del informe de los economistas; no las he recalculado.</p>
+    </div>
+  </details>
+</section>
+</main>
+<footer class="pie">
+  <div class="pie-in">
+    <nav class="pie-nav" aria-label="Página anterior y siguiente"><a class="ant" href="nomina.html"><small>Anterior</small>La nómina, línea a línea</a><a class="sig" href="jornada.html"><small>Siguiente</small>Mi jornada</a></nav>
+    <p>Datos comprobados el <span data-cifra="comprobadoTexto">19 de diciembre de 2026</span>. Si encuentras un error, puedes avisarme en el <a href="https://github.com/joseluis-m/nomina-docente-madrid/issues">repositorio</a>; los cambios quedan en <a href="fuentes.html#cambios">Qué ha cambiado</a>.</p>
+    <p>Textos, tablas, gráficos y código con licencia <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>: puedes reutilizarlos citando la fuente. La tipografía Atkinson Hyperlegible Next tiene licencia SIL Open Font. Esta web no usa cookies ni recoge datos de quien la visita.</p>
+  </div>
+</footer>
+<div id="tip" role="tooltip" hidden></div>
+</body>
+</html>

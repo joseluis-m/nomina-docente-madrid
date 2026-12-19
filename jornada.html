@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi jornada: Mi nómina de profesor, euro a euro</title>
+<meta name="description" content="El horario de un profesor de FP en Madrid: 19 clases, 30 horas en el centro y 37,5 de jornada, comparadas con la concertada, la privada, la OCDE y la UE.">
+<link rel="canonical" href="https://joseluis-m.github.io/nomina-docente-madrid/jornada.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Mi nómina de profesor, euro a euro">
+<meta property="og:title" content="Mi jornada: Mi nómina de profesor, euro a euro">
+<meta property="og:description" content="El horario de un profesor de FP en Madrid: 19 clases, 30 horas en el centro y 37,5 de jornada, comparadas con la concertada, la privada, la OCDE y la UE.">
+<meta property="og:url" content="https://joseluis-m.github.io/nomina-docente-madrid/jornada.html">
+<meta property="og:image" content="https://joseluis-m.github.io/nomina-docente-madrid/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cuadrícula de 100 casillas de colores: de cada 100 euros que cuesta mi puesto, 57 llegan a mi cuenta.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161e28" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilos.css">
+<script>document.documentElement.className = "con-js";</script>
+<script src="js/datos.js" defer></script>
+<script src="js/calculo.js" defer></script>
+<script src="js/comun.js" defer></script>
+<script src="js/jornada.js" defer></script>
+</head>
+<body data-pagina="jornada">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="cabecera-in">
+    <a class="marca" href="./">Mi nómina de profesor</a>
+    <nav class="pestanas" aria-label="Páginas">
+      <a href="./">Resumen</a>
+      <a href="nomina.html">Nómina</a>
+      <a href="impuestos.html">Impuestos</a>
+      <a href="jornada.html" aria-current="page">Jornada</a>
+      <a href="comparaciones.html">Comparaciones</a>
+      <a href="huelga.html">Huelga</a>
+      <a href="simulador.html">Simulador</a>
+      <a href="fuentes.html">Fuentes</a>
+    </nav>
+  </div>
+</header>
+<main id="contenido" tabindex="-1">
+<noscript><p>Sin JavaScript se leen los textos y las cifras principales; los gráficos, los cálculos y el simulador necesitan JavaScript.</p></noscript>
+<header class="pagina-cab">
+  <h1>Mi jornada</h1>
+  <p class="entrada">Mi horario del curso 2026-2027, tal como figura en Raíces, el sistema con el que la Comunidad de Madrid gestiona los centros, y cómo se comparan esas horas con las de otros centros y otros países.</p>
+  <ul class="en-pagina">
+    <li><a href="#semana">La semana</a></li>
+    <li><a href="#horario-fijo">El horario</a></li>
+    <li><a href="#clases">Las clases</a></li>
+    <li><a href="#comparada">Comparada</a></li>
+  </ul>
+</header>
+
+<section class="seccion" id="semana" aria-labelledby="t-semana">
+  <div class="cab-seccion">
+    <h2 id="t-semana">37&nbsp;h 30&nbsp;min a la semana, de las que 30 son en el centro</h2>
+    <p>Es la jornada de todo el profesorado de Secundaria y FP de la Comunidad de Madrid. Las 30 horas en el centro incluyen las clases, el resto del horario fijo y 2&nbsp;h 30&nbsp;min para claustros y evaluaciones. Las otras 7&nbsp;h 30&nbsp;min no tienen horario y son para preparar clases, corregir y el resto de tareas docentes.</p>
+  </div>
+  <figure class="figura" id="fig-semana">
+    <figcaption class="vh">Cómo se reparten las 37 horas y media de la semana</figcaption>
+    <div class="reparto-barra" id="semana-barra"></div>
+    <table class="recibo">
+      <caption class="vh">Reparto de mi jornada semanal</caption>
+      <thead><tr><th scope="col">Parte de la jornada</th><th scope="col" class="num">Tiempo</th><th scope="col" class="num">Parte</th></tr></thead>
+      <tbody>
+        <tr><td><i class="sw h1"></i>Clases, 19 periodos de 55 minutos</td><td class="num">17&nbsp;h 25&nbsp;min</td><td class="num parte">46,4&nbsp;%</td></tr>
+        <tr><td><i class="sw h2"></i>Otras tareas en el horario fijo, 11 periodos</td><td class="num">10&nbsp;h 05&nbsp;min</td><td class="num parte">26,9&nbsp;%</td></tr>
+        <tr><td><i class="sw h3"></i>Claustros y evaluaciones, sin horario fijo</td><td class="num">2&nbsp;h 30&nbsp;min</td><td class="num parte">6,7&nbsp;%</td></tr>
+        <tr class="sub"><td>En el centro</td><td class="num">30&nbsp;h</td><td class="num parte">80&nbsp;%</td></tr>
+        <tr><td><i class="sw h4"></i>Preparación y corrección, fuera del centro</td><td class="num">7&nbsp;h 30&nbsp;min</td><td class="num parte">20&nbsp;%</td></tr>
+        <tr class="total"><td>Jornada semanal</td><td class="num">37&nbsp;h 30&nbsp;min</td><td class="num parte">100&nbsp;%</td></tr>
+      </tbody>
+    </table>
+    <p class="nota">Jornada y horas en el centro: <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2025/05/08/BOCM-20250508-3.PDF">Acuerdo de 23 de abril de 2025</a>. Los 30 periodos de al menos 55 minutos y el horario no fijo, que «se computará trimestralmente»: <a href="https://www.comunidad.madrid/docs/2026-07/instrucciones-inicio-de-curso-2026-2027.pdf?VersionId=_c5Q9Tfeyrrw4858fl2O5svnHcAVLidV">instrucciones de inicio de curso</a>, apartado 6.1.3.</p>
+  </figure>
+</section>
+
+<section class="seccion" id="horario-fijo" aria-labelledby="t-horario">
+  <div class="cab-seccion">
+    <h2 id="t-horario">Mi horario fijo, de lunes a viernes</h2>
+    <p>Estoy en el turno de tarde. Los lunes y martes entro a las 15:10, los miércoles y jueves a las 14:15 y los viernes a las 17:00, y todos los días salgo a las 21:00, con un recreo de 20 minutos.</p>
+  </div>
+  <figure class="figura" id="fig-horario">
+    <figcaption class="vh">Mi horario semanal del curso 2026-2027</figcaption>
+    <div class="horario-scroll" tabindex="0" role="region" aria-label="Horario semanal">
+      <table class="horario" id="horario"><caption class="vh">Mi horario semanal del curso 2026-2027</caption></table>
+    </div>
+    <ul class="leyenda" aria-hidden="true">
+      <li><i class="sw clase"></i>Clase</li>
+      <li><i class="sw comp"></i>Otra tarea en el centro</li>
+      <li><i class="sw recreo"></i>Recreo</li>
+    </ul>
+    <p class="nota">Pasa el ratón o el dedo por una casilla para ver qué es.</p>
+  </figure>
+</section>
+
+<section class="seccion" id="clases" aria-labelledby="t-clases">
+  <div class="cab-seccion">
+    <h2 id="t-clases">19 clases de 55 minutos</h2>
+    <p>Este curso, el profesorado de Secundaria y FP de la Comunidad de Madrid tiene 19 periodos lectivos a la semana. Los tutores de ESO y Bachillerato tienen además una hora de convivencia; en FP no, y en mi horario de tutor de 1.º de ASIR figuran 19. Hasta el curso 2024-2025 eran 20, y en 2025-2026 bajaron a 19 para quien no era tutor.</p>
+  </div>
+  <div class="bloque-tabla tabla">
+    <table>
+      <caption class="vh">Mis clases semanales por módulo</caption>
+      <thead><tr><th scope="col">Módulo</th><th scope="col">Grupo</th><th scope="col" class="num">Alumnos</th><th scope="col" class="num">Clases a la semana</th></tr></thead>
+      <tbody>
+        <tr><td>Planificación y Administración de Redes <small class="abrev">PAR</small></td><td>1.º ASIR</td><td class="num">29</td><td class="num">6</td></tr>
+        <tr><td>Servicios en Red <small class="abrev">SER</small></td><td>2.º SMR</td><td class="num">17</td><td class="num">7</td></tr>
+        <tr><td>Servicios de Red e Internet <small class="abrev">SRI</small></td><td>2.º ASIR</td><td class="num">19</td><td class="num">5</td></tr>
+        <tr><td>Digitalización Aplicada a los Sectores Productivos <small class="abrev">DASP</small></td><td>2.º SMR</td><td class="num">17</td><td class="num">1</td></tr>
+        <tr class="total"><td>Total</td><td></td><td></td><td class="num">19</td></tr>
+      </tbody>
+    </table>
+    <p class="nota">ASIR es el ciclo de grado superior de Administración de Sistemas Informáticos en Red, y SMR, el de grado medio de Sistemas Microinformáticos y Redes. Alumnos matriculados según Raíces. Normas: <a href="https://www.comunidad.madrid/docs/2026-07/instrucciones-inicio-de-curso-2026-2027.pdf?VersionId=_c5Q9Tfeyrrw4858fl2O5svnHcAVLidV">instrucciones de 2026-2027</a>, apartados 6.1.3.1 y 6.1.3.3, y <a href="https://www.comunidad.madrid/docs/assets/2025/08/06/rh20_nota_aclatatoria_20250806.pdf">nota aclaratoria de 2025</a>.</p>
+  </div>
+  <p>Trece de esas clases son de segundo curso. En el tercer trimestre, ese alumnado hace la formación en empresa, y las instrucciones fijan a qué se dedican entonces esas horas, por orden de prioridad, empezando por clases para el alumnado de primero que no cumple los requisitos para ir a la empresa (apartado 7.7). El centro lo decidirá cuando llegue el momento.</p>
+
+  <h3>El resto del horario fijo</h3>
+  <p>Mi horario tiene 30 periodos, como el de todo el profesorado. Además de las 19 clases, incluye 11 periodos complementarios, en el centro y sin clase.</p>
+  <div class="bloque-tabla tabla">
+    <table>
+      <caption class="vh">Mis periodos complementarios semanales</caption>
+      <thead><tr><th scope="col">Tarea</th><th scope="col" class="num">Periodos a la semana</th></tr></thead>
+      <tbody>
+        <tr><td>Guardias, para atender a los grupos cuyo profesor falta</td><td class="num">3</td></tr>
+        <tr><td>Tutoría: atención al alumnado, a las familias y reunión de tutores</td><td class="num">3</td></tr>
+        <tr><td>Preparación de prácticas de laboratorio y talleres</td><td class="num">2</td></tr>
+        <tr><td>Reunión de departamento</td><td class="num">1</td></tr>
+        <tr><td>Seguimiento del proyecto intermodular</td><td class="num">1</td></tr>
+        <tr><td>Tareas que encargue el equipo directivo según las necesidades del centro</td><td class="num">1</td></tr>
+        <tr class="total"><td>Total</td><td class="num">11</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>La carga de estos periodos cambia de una semana a otra: una guardia depende de que falte algún compañero, y la atención a familias, de que la pidan. Sobre cuánto se trabaja de verdad, dentro y fuera del centro, hay datos de encuesta más abajo.</p>
+</section>
+
+<section class="seccion" id="comparada" aria-labelledby="t-comparada">
+  <div class="cab-seccion">
+    <h2 id="t-comparada">¿Muchas o pocas clases?</h2>
+    <p>Las clases a la semana con jornada completa, en mi caso y en otros horarios de referencia.</p>
+  </div>
+  <figure class="figura" id="fig-lectivas">
+    <figcaption>
+      <h3>Clases a la semana con jornada completa</h3>
+      <p class="sub">Mi horario, los anteriores y los acordados en la pública de Madrid, lo que piden los convocantes de la huelga y los convenios de la concertada y la privada</p>
+    </figcaption>
+    <div class="grafico"><div class="barras"></div></div>
+    <div class="tabla-alt" hidden></div>
+    <div class="pie-figura">
+      <p class="nota">Convenios: <a href="https://www.boe.es/boe/dias/2024/07/26/pdfs/BOE-A-2024-15501.pdf">XII Convenio de la enseñanza privada</a>, art. 28, y <a href="https://www.boe.es/boe/dias/2021/09/27/pdfs/BOE-A-2021-15665.pdf">VII Convenio de la concertada</a>, art. 27. Bajada a 18: <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2025/05/08/BOCM-20250508-3.PDF">acuerdo de 2025</a>.</p>
+      <button class="ver-tabla" type="button" aria-pressed="false">Ver los datos</button>
+    </div>
+  </figure>
+  <aside class="ojo">
+    <p><strong>Para comparar bien.</strong> La pública de Madrid cuenta periodos de al menos 55 minutos; los convenios hablan de horas lectivas sin fijar siempre su duración, y lo que cuenta como lectivo no es igual en todos. En los cinco centros privados en los que trabajé antes, la jornada completa eran 27 clases de 55 minutos.</p>
+  </aside>
+
+  <h3>Las horas de clase en España, frente a la OCDE y la UE</h3>
+  <p id="ocde-horas-texto">En secundaria, en España hay menos horas de clase al año que en la media de la OCDE y más que en la media de la UE. En primaria, más que en las dos.</p>
+  <figure class="figura" id="fig-ocde-horas">
+    <figcaption class="vh">Horas lectivas al año en España, la OCDE y la UE</figcaption>
+    <ul class="leyenda" aria-hidden="true"><li><i class="sw redondo s1"></i>España</li><li><i class="sw redondo g1"></i>Media de la OCDE</li><li><i class="sw redondo g2"></i>Media de la UE (25 países)</li></ul>
+    <div class="grafico"><div class="puntos"></div></div>
+    <div class="tabla-alt" hidden></div>
+    <div class="pie-figura">
+      <p class="nota">Horas lectivas netas reglamentarias al año en centros públicos, curso 2024-2025. Es la media de España, no la de Madrid. Fuente: <a href="https://www.oecd.org/en/publications/2026/09/education-at-a-glance-2026_3bce4131/full-report/how-much-time-do-teachers-spend-teaching-and-working_b28a280b.html">OCDE, Education at a Glance 2026</a>, tabla D4.1.</p>
+      <button class="ver-tabla" type="button" aria-pressed="false">Ver los datos</button>
+    </div>
+  </figure>
+
+  <h3>Las horas que dicen trabajar los docentes</h3>
+  <p>Las clases son solo una parte del trabajo. En la encuesta de competencias de adultos de la OCDE, los docentes a tiempo completo en España dicen trabajar <span data-cifra="piaacDocentes">38</span> horas a la semana, y otros trabajadores a tiempo completo con grado o máster, <span data-cifra="piaacTitulados">40,4</span>.</p>
+  <figure class="figura" id="fig-piaac">
+    <figcaption class="vh">Horas semanales que dicen trabajar los docentes y otros titulados</figcaption>
+    <div class="grafico"><div class="barras"></div></div>
+    <div class="tabla-alt" hidden></div>
+    <div class="pie-figura">
+      <p class="nota">Horas semanales declaradas, trabajadores a tiempo completo, 2023. Docentes de primaria, secundaria y FP. Fuente: OCDE, PIAAC, recogido en la <a href="https://www.oecd.org/es/publications/education-at-a-glance-2026_c0e523a9-en/espana_3d2922bb-es">nota de España de Education at a Glance 2026</a>.</p>
+      <button class="ver-tabla" type="button" aria-pressed="false">Ver los datos</button>
+    </div>
+  </figure>
+  <aside class="ojo">
+    <p><strong>Para comparar bien.</strong> Son horas que declara cada persona en una encuesta, con todo el trabajo incluido, y una media de todo el curso y de todas las etapas, no de Madrid ni de FP. Sirven para situar el orden de magnitud. Lo que dedica cada docente cambia mucho de una persona a otra y de una época del curso a otra.</p>
+  </aside>
+</section>
+</main>
+<footer class="pie">
+  <div class="pie-in">
+    <nav class="pie-nav" aria-label="Página anterior y siguiente"><a class="ant" href="impuestos.html"><small>Anterior</small>Impuestos y cotizaciones</a><a class="sig" href="comparaciones.html"><small>Siguiente</small>¿Mucho o poco? Las comparaciones</a></nav>
+    <p>Datos comprobados el <span data-cifra="comprobadoTexto">19 de diciembre de 2026</span>. Si encuentras un error, puedes avisarme en el <a href="https://github.com/joseluis-m/nomina-docente-madrid/issues">repositorio</a>; los cambios quedan en <a href="fuentes.html#cambios">Qué ha cambiado</a>.</p>
+    <p>Textos, tablas, gráficos y código con licencia <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>: puedes reutilizarlos citando la fuente. La tipografía Atkinson Hyperlegible Next tiene licencia SIL Open Font. Esta web no usa cookies ni recoge datos de quien la visita.</p>
+  </div>
+</footer>
+<div id="tip" role="tooltip" hidden></div>
+</body>
+</html>

@@ -203,6 +203,27 @@
     };
   }
 
+  /*
+    Sueldo neto estimado de un profesor de Secundaria en cada comunidad, con los
+    años de servicio de D.aniosCcaa2026. Parte del sueldo mensual sin pagas extra
+    (D.sueldoCcaa2026) y supone pagas extra como las de Madrid: catorce veces el
+    sueldo del mes menos la rebaja del sueldo y los trienios de paga extra, que
+    son estatales e iguales en toda España. Resta las cotizaciones de un interino
+    del Régimen General y el IRPF del caso tipo de cada comunidad. Deja fuera
+    Navarra, cuyo IRPF foral no calculo, y Ceuta y Melilla, con una deducción
+    del 60 % y complementos de residencia.
+  */
+  function comparativaCcaa(D) {
+    var cu = cuerpo(D, 'secundaria'), nt = numTrienios(D.aniosCcaa2026);
+    var rebaja = r2(2 * (cu.sueldo - cu.sueldoExtra) + 2 * nt * (cu.trienio - cu.trienioExtra));
+    var tipoSS = suma(D.cotizacion.trabajador.map(function (t) { return t.tipo; })) / 100;
+    return D.sueldoCcaa2026.filter(function (f) { return f[0] !== 'Navarra' && f[0] !== 'Ceuta y Melilla'; }).map(function (f) {
+      var bruto = r2(14 * f[1] - rebaja), ss = r2(bruto * tipoSS);
+      var irpf = r2(f[0] === 'País Vasco' ? irpfPaisVasco(bruto, D.irpf) : irpfComun(bruto, comunidad(D.irpf, f[0]), D.irpf));
+      return { nombre: f[0], mes: f[1], bruto: bruto, ss: ss, irpf: irpf, neto: r2(bruto - ss - irpf) };
+    });
+  }
+
   // Reparto de 100 casillas proporcional a unos valores (método del mayor resto)
   function reparto100(valores) {
     var total = suma(valores);
@@ -218,6 +239,6 @@
     r2: r2, suma: suma, cuota: cuota, cotiza: cotiza, irpfComun: irpfComun, irpfPaisVasco: irpfPaisVasco,
     retencion: retencion, comunidad: comunidad, nomina: nomina, configMia: configMia, subir: subir,
     cuerpo: cuerpo, numTrienios: numTrienios, numSexenios: numSexenios, importeSexenios: importeSexenios,
-    importeCargo: importeCargo, configDocente: configDocente, reparto100: reparto100
+    importeCargo: importeCargo, configDocente: configDocente, reparto100: reparto100, comparativaCcaa: comparativaCcaa
   };
 }));

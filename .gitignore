@@ -2,3 +2,6 @@
 *.pdf
 nomina*.*
 Nomina*.*
+
+!/nomina.html
+!/js/nomina.js
