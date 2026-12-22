@@ -3,402 +3,311 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calcula la nómina de cualquier docente: Mi nómina de profesor, euro a euro</title>
-<meta name="description" content="Simulador de la nómina de cualquier docente de la enseñanza pública madrileña en 2026, y todos los complementos que se pueden cobrar.">
+<title>Calcula la nómina de cualquier docente | Mi nómina de profesor, euro a euro</title>
+<meta name="description" content="Calculadora de la nómina de cualquier docente de la enseñanza pública de Madrid en 2026: cuerpo, años de servicio, sexenios, tutoría y cargo.">
 <link rel="canonical" href="https://joseluis-m.github.io/nomina-docente-madrid/simulador.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Mi nómina de profesor, euro a euro">
-<meta property="og:title" content="Calcula la nómina de cualquier docente: Mi nómina de profesor, euro a euro">
-<meta property="og:description" content="Simulador de la nómina de cualquier docente de la enseñanza pública madrileña en 2026, y todos los complementos que se pueden cobrar.">
+<meta property="og:title" content="Calcula la nómina de cualquier docente">
+<meta property="og:description" content="Calculadora de la nómina de cualquier docente de la enseñanza pública de Madrid en 2026: cuerpo, años de servicio, sexenios, tutoría y cargo.">
 <meta property="og:url" content="https://joseluis-m.github.io/nomina-docente-madrid/simulador.html">
-<meta property="og:image" content="https://joseluis-m.github.io/nomina-docente-madrid/assets/og-image.png">
+<meta property="og:image" content="https://joseluis-m.github.io/nomina-docente-madrid/img/compartir.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cuadrícula de 100 casillas de colores: de cada 100 euros que cuesta mi puesto, 57 llegan a mi cuenta.">
+<meta property="og:image:alt" content="Un recibo de 53.566 €: de cada 100 €, 57 llegan a mi cuenta y 43 son impuestos y cotizaciones.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f4f7fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161e28" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fuentes/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/estilos.css">
+<meta name="theme-color" content="#ffd931" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#20264f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/web.css">
 <script>document.documentElement.className = "con-js";</script>
 <script src="js/datos.js" defer></script>
 <script src="js/calculo.js" defer></script>
-<script src="js/comun.js" defer></script>
-<script src="js/simulador.js" defer></script>
+<script src="js/web.js" defer></script>
 </head>
 <body data-pagina="simulador">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cabecera">
-  <div class="cabecera-in">
-    <a class="marca" href="./">Mi nómina de profesor</a>
-    <nav class="pestanas" aria-label="Páginas">
-      <a href="./">Resumen</a>
-      <a href="nomina.html">Nómina</a>
+<header class="cab">
+  <div class="cab-in">
+    <a class="marca" href="./"><span class="codigo" style="--n:20" aria-hidden="true"><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="t"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i></span> Mi nómina, euro a euro</a>
+    <nav aria-label="Secciones">
+      <a href="nomina.html">Sueldo</a>
       <a href="impuestos.html">Impuestos</a>
       <a href="jornada.html">Jornada</a>
-      <a href="comparaciones.html">Comparaciones</a>
+      <a href="comparaciones.html">Comparar</a>
       <a href="huelga.html">Huelga</a>
-      <a href="simulador.html" aria-current="page">Simulador</a>
-      <a href="fuentes.html">Fuentes</a>
     </nav>
   </div>
 </header>
-<main id="contenido" tabindex="-1">
-<noscript><p>Sin JavaScript se leen los textos y las cifras principales; los gráficos, los cálculos y el simulador necesitan JavaScript.</p></noscript>
-<header class="pagina-cab">
-  <h1>Calcula la nómina de cualquier docente</h1>
-  <p class="entrada">Mi caso es el punto de partida de la carrera: interino, sin trienios, sin sexenios y sin cargo. Con las cuantías de 2026 puedes ver lo que cobra cualquier docente de la enseñanza pública madrileña, de cualquier cuerpo, con los años de servicio y el cargo que elijas.</p>
-  <ul class="en-pagina">
-    <li><a href="#calculadora">El simulador</a></li>
-    <li><a href="#complementos">Todo lo que se puede cobrar</a></li>
-  </ul>
-</header>
+<main id="contenido">
+<div class="mesa"><div class="mesa-in">
+  <h1>Calcula la nómina de cualquier docente de Madrid</h1>
+  <p class="entrada">Enseñanza pública, cuantías de 2026. Mueve los años de servicio y mira cómo cambia el recibo.</p>
+</div></div>
+<div class="sobre"><div class="papel" id="calculadora"><div class="taller">
+  <form class="campos con-js-solo" id="sim" onsubmit="return false">
+    <div class="campo"><label for="s-anios">Años de servicio: <span id="s-anios-v">0</span></label><input type="range" id="s-anios" min="0" max="40" step="1" value="0"><p class="ayuda" id="s-ayuda">0 trienios y 0 sexenios</p></div>
+    <div class="campo"><label for="s-cuerpo">Cuerpo</label><select id="s-cuerpo"><option value="maestros">Maestros</option><option value="ptfp">Profesores técnicos y especialistas de FP</option><option value="secundaria">Profesores de Secundaria</option><option value="catedraticos">Catedráticos</option><option value="inspeccion">Inspección educativa</option></select></div>
+    <div class="campo"><label for="s-cargo">Cargo</label><select id="s-cargo"><option value="ninguno">Ninguno</option><option value="dep0">Jefatura de departamento, 1 o 2 miembros</option><option value="dep1">Jefatura de departamento, 3 a 6</option><option value="dep2">Jefatura de departamento, 7 a 10</option><option value="dep3">Jefatura de departamento, más de 10</option><option value="adjunta">Jefatura de estudios adjunta</option><option value="equipo">Jefatura de estudios, secretaría o vicedirección</option><option value="direccion">Dirección</option></select></div>
+    <div class="campo" id="s-alumnos-campo" hidden=""><label for="s-alumnos">Alumnos del centro: <span id="s-alumnos-v">1.000</span></label><input type="range" id="s-alumnos" min="100" max="2400" step="50" value="1000"></div>
+    <div class="campo"><label class="opcion"><input type="checkbox" id="s-tutoria" checked=""> Tutoría de un grupo</label><label class="opcion"><input type="checkbox" id="s-sexenios" checked=""> Con la formación que piden los sexenios</label></div>
+    <p><button type="button" class="enlace" id="s-copiar">Copiar el enlace a este cálculo</button></p>
+  </form>
+  <div class="talon" id="recibo-sim"><div class="pila"><div class="recibo">
+    <div class="tope"><small>Ejemplar para el contribuyente</small><strong data-r="titulo">Profesores de Secundaria</strong><small data-r="lugar">Sin antigüedad, año 2026</small></div>
+    <dl class="lineas-r">
+      <div class="n" data-k="n"><dt>A su cuenta</dt><dd data-v="n">30.554,06</dd></div>
+      <div class="i" data-k="i"><dt>IRPF</dt><dd data-v="i">7.403,18</dd></div>
+      <div class="t" data-k="t"><dt>Su cotización</dt><dd data-v="t">2.638,72</dd></div>
+      <div class="a" data-k="a"><dt>Cotización de la Administración</dt><dd data-v="a">12.970,42</dd></div>
+      <div class="total"><dt>Total</dt><dd data-v="total">53.566,38&nbsp;€</dd></div>
+    </dl>
+    <div class="codigo" role="img" aria-label="De cada 100 euros: Neto, 57; IRPF, 14; Cotización del trabajador, 5; Cotización del empleador, 24"><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i></div>
+    <p class="partido" style="--izq: 57fr; --der: 43fr;"><span><b data-v="mio">57&nbsp;€</b> a su cuenta</span> <span><b data-v="resto">43&nbsp;€</b> impuestos y cotizaciones</span></p>
+    <dl class="lineas-r" style="margin-top:.8rem;border-top:2px dashed var(--papel-linea)">
+      <div class="suma" style="border:0"><dt>Bruto de un mes</dt><dd data-v="mes">2.985,73&nbsp;€</dd></div>
+      <div><dt>Bruto al año</dt><dd data-v="bruto">40.595,96&nbsp;€</dd></div>
+      <div><dt>Neto de un mes</dt><dd data-v="netomes">2.181,23&nbsp;€</dd></div>
+    </dl>
+  </div></div></div>
+</div>
+<p class="fuente">Personal interino, IRPF de una persona soltera y sin hijos. El funcionariado de carrera cobra el mismo bruto, pero cotiza distinto.</p>
+</div></div>
 
-<section class="seccion" id="calculadora" aria-labelledby="t-calculadora">
-  <h2 id="t-calculadora" class="vh">El simulador</h2>
-  <div class="simulador">
-    <form class="sim-controles" id="sim-form" onsubmit="return false">
-      <div class="campo">
-        <label for="sim-cuerpo">Cuerpo</label>
-        <select id="sim-cuerpo"></select>
-      </div>
-      <fieldset class="campo">
-        <legend>Situación</legend>
-        <label class="opcion"><input type="radio" name="sim-situacion" value="interino" checked> Interino</label>
-        <label class="opcion"><input type="radio" name="sim-situacion" value="carrera"> Funcionario de carrera</label>
-      </fieldset>
-      <div class="campo">
-        <label for="sim-anios">Años de servicio</label>
-        <div class="campo-rango"><input type="range" id="sim-anios" min="0" max="42" step="1" value="0"><output for="sim-anios" id="sim-anios-out" class="num">0 años</output></div>
-        <p class="ayuda" id="sim-anios-ayuda"></p>
-      </div>
-      <div class="campo">
-        <label class="opcion"><input type="checkbox" id="sim-sexenios" checked> Con la formación necesaria para cobrar los sexenios</label>
-        <label class="opcion"><input type="checkbox" id="sim-tutoria" checked> Con tutoría de un grupo</label>
-      </div>
-      <div class="campo">
-        <label for="sim-cargo">Cargo</label>
-        <select id="sim-cargo"></select>
-      </div>
-      <div class="campo" id="sim-alumnos-campo" hidden>
-        <label for="sim-alumnos">Alumnos del centro</label>
-        <div class="campo-rango"><input type="range" id="sim-alumnos" min="100" max="2400" step="50" value="1000"><output for="sim-alumnos" id="sim-alumnos-out" class="num">1.000</output></div>
-      </div>
-      <div class="sim-botones">
-        <button type="button" class="boton-texto" id="sim-enlace">Copiar enlace a este cálculo</button>
-        <button type="button" class="boton-texto" id="sim-mio">Volver a mi caso</button>
-      </div>
-    </form>
-    <div class="sim-resultado" id="sim-resultado" aria-live="polite"></div>
-  </div>
-
-  <figure class="figura" id="fig-carrera">
-    <figcaption>
-      <h3 id="carrera-titulo">Cómo crece el sueldo con los años</h3>
-      <p class="sub" id="carrera-sub"></p>
-    </figcaption>
-    <ul class="leyenda" aria-hidden="true"><li><i class="sw-linea s1"></i>Con trienios y sexenios</li><li><i class="sw-linea g1"></i>Solo con trienios</li></ul>
-    <div class="grafico"><div class="lineas" id="carrera-grafico"></div></div>
-    <div class="tabla-alt" hidden></div>
-    <div class="pie-figura">
-      <p class="nota">Bruto de una nómina ordinaria según los años de servicio, sin tutoría ni cargo, con las cuantías de 2026. Un trienio cada tres años y, con la formación necesaria, un sexenio cada seis, hasta cinco.</p>
-      <button class="ver-tabla" type="button" aria-pressed="false">Ver los datos</button>
-    </div>
-  </figure>
+<div class="contenido">
+<section class="bloque" aria-labelledby="t-carrera">
+  <h2 id="t-carrera">Así crece el sueldo con los años</h2>
+  <p class="dicho" id="carrera-dicho">De 2.915&nbsp;€ al mes al empezar a 4.201&nbsp;€ con 36 años de servicio, un 44&nbsp;% más. Cada tres años, un trienio; cada seis, con formación, un sexenio, hasta cinco.</p>
+  <div class="cuerpo"><div class="lineas" data-g="carrera"><svg viewBox="0 0 1080 400" role="img" aria-label="Bruto de un mes normal según los años de servicio: de 2.915&nbsp;€ al empezar a 4.201&nbsp;€ con 36 años, con trienios y sexenios"><g class="rejilla"><line x1="62" x2="976" y1="370" y2="370"></line><line x1="62" x2="976" y1="300.4" y2="300.4"></line><line x1="62" x2="976" y1="230.79999999999998" y2="230.79999999999998"></line><line x1="62" x2="976" y1="161.20000000000002" y2="161.20000000000002"></line><line x1="62" x2="976" y1="91.59999999999997" y2="91.59999999999997"></line><line x1="62" x2="976" y1="22" y2="22"></line></g><g class="eje"><text x="54" y="375" text-anchor="end">0</text><text x="54" y="305.4" text-anchor="end">1.000&nbsp;€</text><text x="54" y="235.79999999999998" text-anchor="end">2.000&nbsp;€</text><text x="54" y="166.20000000000002" text-anchor="end">3.000&nbsp;€</text><text x="54" y="96.59999999999997" text-anchor="end">4.000&nbsp;€</text><text x="54" y="27" text-anchor="end">5.000&nbsp;€</text><text x="62" y="391" text-anchor="middle">0 años</text><text x="199.1" y="391" text-anchor="middle">6</text><text x="336.2" y="391" text-anchor="middle">12</text><text x="473.3" y="391" text-anchor="middle">18</text><text x="610.4" y="391" text-anchor="middle">24</text><text x="747.5" y="391" text-anchor="middle">30</text><text x="884.6" y="391" text-anchor="middle">36</text></g><line class="cruz" y1="22" y2="370" visibility="hidden"></line><path class="l2" d="M62 167.130616H84.85V167.130616H107.7V167.130616H130.55V163.41467200000002H153.4V163.41467200000002H176.25V163.41467200000002H199.1V159.698728H221.95V159.698728H244.8V159.698728H267.65V155.982784H290.5V155.982784H313.35V155.982784H336.2V152.26684000000003H359.05V152.26684000000003H381.9V152.26684000000003H404.75V148.55089600000002H427.6V148.55089600000002H450.45V148.55089600000002H473.3V144.83495200000002H496.15V144.83495200000002H519V144.83495200000002H541.85V141.119008H564.7V141.119008H587.55V141.119008H610.4V137.40306400000003H633.25V137.40306400000003H656.1V137.40306400000003H678.95V133.68712H701.8V133.68712H724.65V133.68712H747.5V129.971176H770.35V129.971176H793.2V129.971176H816.05V126.25523199999998H838.9V126.25523199999998H861.75V126.25523199999998H884.6V122.539288H907.45V122.539288H930.3V122.539288H953.15V118.82334399999996H976V118.82334399999996"></path><text class="rotulo" x="986" y="123.82334399999996">Sin sexenios</text><path class="l1" d="M62 167.130616H84.85V167.130616H107.7V167.130616H130.55V163.41467200000002H153.4V163.41467200000002H176.25V163.41467200000002H199.1V153.20644H221.95V153.20644H244.8V153.20644H267.65V149.490496H290.5V149.490496H313.35V149.490496H336.2V137.58263200000002H359.05V137.58263200000002H381.9V137.58263200000002H404.75V133.86668800000004H427.6V133.86668800000004H450.45V133.86668800000004H473.3V119.23607200000001H496.15V119.23607200000001H519V119.23607200000001H541.85V115.520128H564.7V115.520128H587.55V115.520128H610.4V96.86524000000003H633.25V96.86524000000003H656.1V96.86524000000003H678.95V93.14929600000005H701.8V93.14929600000005H724.65V93.14929600000005H747.5V85.03463199999999H770.35V85.03463199999999H793.2V85.03463199999999H816.05V81.31868799999995H838.9V81.31868799999995H861.75V81.31868799999995H884.6V77.60274400000003H907.45V77.60274400000003H930.3V77.60274400000003H953.15V73.8868H976V73.8868"></path><text class="rotulo" x="986" y="78.8868">Con sexenios</text><circle class="l3" r="7.5" cx="62" cy="167.130616"></circle><circle class="l2" r="5.5" visibility="hidden"></circle><circle class="l1" r="5.5" visibility="hidden"></circle><rect x="62" y="22" width="914" height="348" fill="transparent"></rect></svg></div></div>
+  <p class="fuente">Bruto de un mes normal según los años de servicio, sin tutoría ni cargo.</p>
 </section>
 
-<section class="seccion" id="complementos" aria-labelledby="t-complementos">
-  <h2 id="t-complementos">Todo lo que puede cobrar un docente en Madrid</h2>
-  <p>Mi nómina tiene cuatro conceptos, pero la de un docente de la enseñanza pública madrileña puede llevar bastantes más. Aquí están todos los que he encontrado en la normativa de 2026, con su importe bruto al mes. De todo esto cobro el sueldo, el complemento de destino, el específico de Secundaria y, desde este curso, la productividad por tutoría.</p>
-  <p class="nota">Todas las cuantías salen de los anexos de la <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2026/02/09/BOCM-20260209-6.PDF">orden de nóminas de 2026</a> y coinciden con las tablas de ANPE Madrid, STEM y CSIT.</p>
-
-  <h3>Lo que cobra cada cuerpo</h3>
-  <p>Es la parte fija. La cobra igual todo el que pertenece a un cuerpo, sea funcionario de carrera o interino.</p>
-  <div class="bloque-tabla tabla" role="region" aria-label="Retribuciones de cada cuerpo docente" tabindex="0">
-    <table class="cuerpos" id="tabla-cuerpos">
-      <caption class="vh">Retribuciones mensuales de cada cuerpo docente sin antigüedad en 2026</caption>
-      <thead><tr><th scope="col">Cuerpo</th><th scope="col" class="num">Sueldo</th><th scope="col" class="num">Destino</th><th scope="col" class="num">Específico</th><th scope="col" class="num">Total al mes</th></tr></thead>
-      <tbody></tbody>
-    </table>
-    <p class="nota">El régimen especial son las escuelas de idiomas y las enseñanzas artísticas, y los catedráticos son los de Secundaria y de esas enseñanzas. Las pagas extra de junio y diciembre suman el sueldo de paga extra, que es de 856,05&nbsp;€ en el grupo A1 y de 874,83&nbsp;€ en el A2, el complemento de destino y una mensualidad del complemento específico.</p>
-  </div>
-
-  <h3>Con los años y la formación</h3>
-  <p>Los trienios se cobran por cada tres años de servicio en cualquier Administración pública. Son 53,39&nbsp;€ al mes en el grupo A1 y 43,54&nbsp;€ en el A2, más 32,96&nbsp;€ y 31,74&nbsp;€ en cada paga extra. Al personal interino no se le suman solos, tiene que pedirlos.</p>
-  <p>Los sexenios se cobran por cada seis años de servicio con formación acreditada, y son iguales en todos los cuerpos. Al personal interino tampoco se le reconocen de oficio, pero sí si los solicita.</p>
-  <div class="bloque-tabla tabla estrecha">
-    <table id="tabla-sexenios">
-      <caption class="vh">Importe mensual de los sexenios en 2026</caption>
-      <thead><tr><th scope="col">Sexenio</th><th scope="col" class="num">Al mes</th><th scope="col" class="num">Acumulado</th></tr></thead>
-      <tbody></tbody>
-    </table>
-    <p class="nota">Con 18 años de servicio y la formación necesaria, un profesor de Secundaria tendría seis trienios y tres sexenios, que suman 688,14&nbsp;€ al mes.</p>
-  </div>
-
-  <h3>Por cargos</h3>
-  <p>En un instituto, la dirección cobra un complemento fijo de 653,57&nbsp;€ al mes más 0,63&nbsp;€ por cada alumno matriculado, con un tope de 1.923,22&nbsp;€. La jefatura de estudios, la secretaría y la vicedirección cobran el 60&nbsp;% de lo que cobre la dirección. Mueve el número de alumnos para verlo.</p>
-  <div class="bloque-tabla">
-    <div class="controles">
-      <label for="alumnos">Alumnos del instituto</label>
-      <input type="range" id="alumnos" min="200" max="2400" step="50" value="1000">
-      <output for="alumnos" id="alumnos-out" class="num"></output>
-    </div>
-    <div class="tabla">
-      <table id="tabla-direccion">
-        <caption class="vh">Complemento de los cargos de un instituto según su número de alumnos</caption>
-        <thead><tr><th scope="col">Cargo</th><th scope="col" class="num">Complemento al mes</th><th scope="col" class="num">Sueldo de Secundaria con el cargo</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <p class="nota" id="direccion-nota"></p>
-    </div>
-    <p class="vh" id="direccion-anuncio" aria-live="polite"></p>
-  </div>
-
-  <details class="mas">
-    <summary>Otros cargos en los centros</summary>
-    <div class="tabla">
-    <table>
-      <caption class="vh">Otros cargos y puestos en los centros y su complemento mensual</caption>
-      <thead><tr><th scope="col">Otros cargos y puestos en los centros</th><th scope="col" class="num">Al mes</th></tr></thead>
-      <tbody>
-        <tr><td>Jefatura de departamento con 1 o 2 miembros</td><td class="num">80,30&nbsp;€</td></tr>
-        <tr><td>Jefatura de departamento con 3 a 6 miembros</td><td class="num">100,09&nbsp;€</td></tr>
-        <tr><td>Jefatura de departamento con 7 a 10 miembros</td><td class="num">143,86&nbsp;€</td></tr>
-        <tr><td>Jefatura de departamento con más de 10 miembros</td><td class="num">187,65&nbsp;€</td></tr>
-        <tr><td>Secretaría y jefatura de estudios de una sección de Secundaria</td><td class="num">582,28&nbsp;€</td></tr>
-        <tr><td>Dirección de un centro integrado de FP</td><td class="num">1.188,28&nbsp;€ más 0,63&nbsp;€ por alumno</td></tr>
-        <tr><td>Dirección de un centro de Bachillerato de excelencia</td><td class="num">1.544,75&nbsp;€</td></tr>
-        <tr><td>Jefatura de estudios y secretaría de un centro de Bachillerato de excelencia</td><td class="num">926,86&nbsp;€</td></tr>
-        <tr><td>Dirección de un colegio de Infantil y Primaria</td><td class="num">653,57&nbsp;€ más 0,63&nbsp;€ por alumno</td></tr>
-        <tr><td>Jefatura de estudios y secretaría de un colegio</td><td class="num">54&nbsp;% de la dirección</td></tr>
-        <tr><td>Complemento compensatorio de los maestros con destino en 1.º y 2.º de ESO</td><td class="num">133,97&nbsp;€</td></tr>
-      </tbody>
-    </table>
-  </div>
-  </details>
-
-  <details class="mas">
-    <summary>Puestos fuera de los centros</summary>
-    <div class="tabla">
-      <table>
-        <caption class="vh">Complemento mensual de otros puestos de la Administración educativa</caption>
-        <thead><tr><th scope="col">Puesto</th><th scope="col" class="num">Al mes</th></tr></thead>
-        <tbody>
-          <tr><td>Inspector de Educación</td><td class="num">1.238,73&nbsp;€</td></tr>
-          <tr><td>Inspector jefe de distrito</td><td class="num">1.511,39&nbsp;€</td></tr>
-          <tr><td>Asesor técnico docente, tipo A</td><td class="num">661,64&nbsp;€</td></tr>
-          <tr><td>Asesor técnico docente, tipo B</td><td class="num">412,39&nbsp;€</td></tr>
-          <tr><td>Dirección de un centro territorial de innovación y formación</td><td class="num">787,57&nbsp;€</td></tr>
-          <tr><td>Secretaría de un centro territorial de innovación y formación</td><td class="num">316,58&nbsp;€</td></tr>
-          <tr><td>Dirección de un equipo de orientación, con menos de 12 profesionales</td><td class="num">143,86&nbsp;€</td></tr>
-          <tr><td>Dirección de un equipo de orientación, con 12 o más</td><td class="num">187,65&nbsp;€</td></tr>
-        </tbody>
-      </table>
-      <p class="nota">En los colegios, la gestión del comedor se paga además por día, de 16,39 a 18,57&nbsp;€ la dirección según los comensales, de 14,49 a 15,73&nbsp;€ la secretaría y la jefatura de estudios, y 14,23&nbsp;€ el profesorado de apoyo.</p>
-    </div>
-  </details>
-
-  <h3>Por funciones y programas</h3>
-  <p>Son complementos de productividad. Se cobran solo mientras se hace la función, casi todos de septiembre a junio, y varios, como la tutoría, se pagan dobles en septiembre y en junio. Cada docente puede cobrar como mucho dos, salvo que la Dirección de Área Territorial autorice más.</p>
-  <p class="nota">Condiciones: <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2022/03/07/BOCM-20220307-3.PDF">Orden de 18 de febrero de 2022</a> y su <a href="https://bocm.es/boletin/CM_Orden_BOCM/2024/11/28/BOCM-20241128-4.PDF">modificación de 2024</a>. Límite de dos: instrucciones de inicio de curso, apartado 3.5.</p>
-  <details class="mas">
-    <summary>Las productividades, una a una</summary>
-    <div class="tabla">
-    <table class="agrupada">
-      <caption class="vh">Productividades de 2026 y su importe mensual</caption>
-      <thead><tr><th scope="col">Función o programa</th><th scope="col" class="num">Al mes</th></tr></thead>
-      <tbody>
-        <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Tutoría</th></tr>
-        <tr class="destacada"><td>Tutoría de un grupo de Secundaria, Bachillerato o FP <small class="etq">la mía</small></td><td class="num">70,94&nbsp;€</td></tr>
-        <tr><td>Tutoría en Infantil, Primaria, adultos o Educación Especial</td><td class="num">44,15&nbsp;€</td></tr>
-        <tr><td>Tutoría de docentes en prácticas, por cada uno, hasta cuatro</td><td class="num">55,19 o 69,92&nbsp;€</td></tr>
-      </tbody>
-      <tbody>
-        <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Formación Profesional</th></tr>
-        <tr><td>Clases en FP intensiva, según horas a la semana</td><td class="num">de 68,62 a 270,13&nbsp;€</td></tr>
-        <tr><td>Clases en grado medio con ampliación de la formación en empresa</td><td class="num">de 68,62 a 270,13&nbsp;€</td></tr>
-        <tr><td>Clases en ciclos bilingües de FP, según horas a la semana</td><td class="num">de 51,49 a 205,84&nbsp;€</td></tr>
-        <tr><td>Responsable del aula profesional de emprendimiento</td><td class="num">68,62&nbsp;€</td></tr>
-      </tbody>
-      <tbody>
-        <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Coordinaciones</th></tr>
-        <tr><td>Coordinación TIC en institutos, según las unidades del centro</td><td class="num">de 133,86 a 275,20&nbsp;€</td></tr>
-        <tr><td>Coordinación TIC en colegios, según las unidades del centro</td><td class="num">de 26,54 a 212,26&nbsp;€</td></tr>
-        <tr><td>Orientación académica y profesional del programa Brújula</td><td class="num">202,78 o 266,21&nbsp;€</td></tr>
-        <tr><td>Coordinación del programa PROA+, en diez mensualidades</td><td class="num">212,26 o 246,68&nbsp;€</td></tr>
-        <tr><td>Biblioteca escolar</td><td class="num">212,26 o 270,13&nbsp;€</td></tr>
-        <tr><td>Préstamo de libros y material, programa Accede</td><td class="num">de 163,93 a 264,79&nbsp;€</td></tr>
-      </tbody>
-      <tbody>
-        <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Apoyo, salud y deporte</th></tr>
-        <tr><td>Programa REFUERZA en institutos, según grupos</td><td class="num">de 102,90 a 270,13&nbsp;€</td></tr>
-        <tr><td>Acompañamiento escolar en colegios, según grupos</td><td class="num">de 128,64 a 212,26&nbsp;€</td></tr>
-        <tr><td>Programa de Salud Integral SI!</td><td class="num">167,23&nbsp;€</td></tr>
-        <tr><td>Coordinación deportiva y programa de institutos deportivos</td><td class="num">270,13&nbsp;€</td></tr>
-        <tr><td>Profesorado de fomento del deporte</td><td class="num">212,26&nbsp;€</td></tr>
-      </tbody>
-      <tbody>
-        <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Bachillerato, idiomas e innovación</th></tr>
-        <tr><td>Excelencia en Bachillerato, según horas a la semana</td><td class="num">de 68,62 a 270,13&nbsp;€</td></tr>
-        <tr><td>Bachillerato Internacional, según horas a la semana</td><td class="num">de 68,62 a 270,13&nbsp;€</td></tr>
-        <tr><td>Coordinación del PAI, o del PAI y el Bachillerato Internacional</td><td class="num">266,21 o 312,68&nbsp;€</td></tr>
-        <tr><td>Coordinación bilingüe en institutos</td><td class="num">270,13 o 385,49&nbsp;€</td></tr>
-        <tr><td>Coordinación bilingüe en colegios</td><td class="num">de 128,64 a 212,26&nbsp;€</td></tr>
-        <tr><td>Clases de otras materias en inglés, según horas a la semana</td><td class="num">de 40,22 a 160,82&nbsp;€</td></tr>
-        <tr><td>Inglés avanzado u otras materias en otro idioma, según horas</td><td class="num">de 51,49 a 205,84&nbsp;€</td></tr>
-        <tr><td>Institutos de Innovación Tecnológica, según horas o coordinación</td><td class="num">de 51,49 a 270,13&nbsp;€</td></tr>
-      </tbody>
-      <tbody>
-        <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Educación Infantil</th></tr>
-        <tr><td>Primer ciclo de Infantil, según el calendario del centro</td><td class="num">85,31 o 406,29&nbsp;€</td></tr>
-      </tbody>
-    </table>
-  </div>
-  </details>
-
-  <details class="mas">
-    <summary>Todos los tramos</summary>
-    <div class="tabla">
-      <table class="agrupada">
-        <caption class="vh">Tramos de cada productividad en 2026</caption>
-        <thead><tr><th scope="col">Tramo</th><th scope="col" class="num">Al mes</th></tr></thead>
-        <tbody>
-          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">FP intensiva y grado medio con ampliación de la formación en empresa, por horas a la semana</th></tr>
-          <tr><td>Más de 15</td><td class="num">270,13&nbsp;€</td></tr>
-          <tr><td>De 10 a 15</td><td class="num">205,84&nbsp;€</td></tr>
-          <tr><td>De 6 a 9</td><td class="num">154,40&nbsp;€</td></tr>
-          <tr><td>De 3 a 5</td><td class="num">102,90&nbsp;€</td></tr>
-          <tr><td>Menos de 3</td><td class="num">68,62&nbsp;€</td></tr>
-        </tbody>
-        <tbody>
-          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Ciclos bilingües de FP, inglés avanzado y otras materias en otro idioma, por horas a la semana</th></tr>
-          <tr><td>Más de 10</td><td class="num">205,84&nbsp;€</td></tr>
-          <tr><td>De 7 a 10</td><td class="num">154,40&nbsp;€</td></tr>
-          <tr><td>De 4 a 6</td><td class="num">102,90&nbsp;€</td></tr>
-          <tr><td>De 1 a 3</td><td class="num">51,49&nbsp;€</td></tr>
-        </tbody>
-        <tbody>
-          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Clases de otras materias en inglés, por horas a la semana</th></tr>
-          <tr><td>Más de 15</td><td class="num">160,82&nbsp;€</td></tr>
-          <tr><td>De 11 a 15</td><td class="num">120,63&nbsp;€</td></tr>
-          <tr><td>De 6 a 10</td><td class="num">80,42&nbsp;€</td></tr>
-          <tr><td>De 1 a 5</td><td class="num">40,22&nbsp;€</td></tr>
-        </tbody>
-        <tbody>
-          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Coordinación TIC en institutos, por unidades del centro</th></tr>
-          <tr><td>Más de 45</td><td class="num">275,20&nbsp;€</td></tr>
-          <tr><td>De 26 a 45</td><td class="num">175,13&nbsp;€</td></tr>
-          <tr><td>Menos de 26</td><td class="num">133,86&nbsp;€</td></tr>
-        </tbody>
-        <tbody>
-          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Coordinación TIC en colegios, por unidades del centro</th></tr>
-          <tr><td>Más de 45</td><td class="num">212,26&nbsp;€</td></tr>
-          <tr><td>De 26 a 45</td><td class="num">132,67&nbsp;€</td></tr>
-          <tr><td>De 12 a 25</td><td class="num">106,16&nbsp;€</td></tr>
-          <tr><td>De 7 a 11</td><td class="num">79,61&nbsp;€</td></tr>
-          <tr><td>De 4 a 6</td><td class="num">53,08&nbsp;€</td></tr>
-          <tr><td>Menos de 4</td><td class="num">26,54&nbsp;€</td></tr>
-        </tbody>
-        <tbody>
-          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Excelencia en Bachillerato, por horas a la semana</th></tr>
-          <tr><td>Más de 15</td><td class="num">270,13&nbsp;€</td></tr>
-          <tr><td>De 10 a 15</td><td class="num">205,84&nbsp;€</td></tr>
-          <tr><td>De 6 a 9</td><td class="num">154,40&nbsp;€</td></tr>
-          <tr><td>De 3 a 5</td><td class="num">102,90&nbsp;€</td></tr>
-          <tr><td>Menos de 3</td><td class="num">68,62&nbsp;€</td></tr>
-        </tbody>
-        <tbody>
-          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Bachillerato Internacional</th></tr>
-          <tr><td>Coordinación, o más de 15 horas supervisando monografías</td><td class="num">270,13&nbsp;€</td></tr>
-          <tr><td>De 10 a 15 horas supervisando monografías</td><td class="num">205,84&nbsp;€</td></tr>
-          <tr><td>De 6 a 9 horas supervisando monografías</td><td class="num">154,40&nbsp;€</td></tr>
-          <tr><td>Menos de 6 horas supervisando monografías</td><td class="num">102,90&nbsp;€</td></tr>
-          <tr><td>Sin supervisar monografías</td><td class="num">68,62&nbsp;€</td></tr>
-        </tbody>
-        <tbody>
-          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Institutos de Innovación Tecnológica</th></tr>
-          <tr><td>Coordinación</td><td class="num">270,13&nbsp;€</td></tr>
-          <tr><td>Más de 10 horas a la semana</td><td class="num">205,84&nbsp;€</td></tr>
-          <tr><td>De 6 a 10 horas</td><td class="num">154,40&nbsp;€</td></tr>
-          <tr><td>5 horas</td><td class="num">85,77&nbsp;€</td></tr>
-          <tr><td>4 horas</td><td class="num">68,62&nbsp;€</td></tr>
-          <tr><td>3 horas</td><td class="num">51,49&nbsp;€</td></tr>
-        </tbody>
-        <tbody>
-          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Coordinación bilingüe</th></tr>
-          <tr><td>Coordinación en institutos con 5 o más grupos bilingües</td><td class="num">385,49&nbsp;€</td></tr>
-          <tr><td>Coordinación en institutos con menos de 5 grupos</td><td class="num">270,13&nbsp;€</td></tr>
-          <tr><td>Colegios con 9 unidades de Infantil y 18 de Primaria o más</td><td class="num">212,26&nbsp;€</td></tr>
-          <tr><td>Colegios con 6 de Infantil y 12 de Primaria o más</td><td class="num">167,23&nbsp;€</td></tr>
-          <tr><td>Colegios con 3 de Infantil y 6 de Primaria o más</td><td class="num">128,64&nbsp;€</td></tr>
-        </tbody>
-        <tbody>
-          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Coordinaciones con dos tramos</th></tr>
-          <tr><td>Brújula, centros con más de 500 alumnos de ESO</td><td class="num">266,21&nbsp;€</td></tr>
-          <tr><td>Brújula, centros con 500 o menos</td><td class="num">202,78&nbsp;€</td></tr>
-          <tr><td>PROA+, centros con tres o más actividades palanca</td><td class="num">246,68&nbsp;€</td></tr>
-          <tr><td>PROA+, centros con menos de tres</td><td class="num">212,26&nbsp;€</td></tr>
-          <tr><td>Biblioteca escolar en institutos, con al menos 4 horas semanales fuera del horario lectivo</td><td class="num">270,13&nbsp;€</td></tr>
-          <tr><td>Biblioteca escolar en colegios, con las mismas horas</td><td class="num">212,26&nbsp;€</td></tr>
-          <tr><td>Préstamo de libros, profesorado, centros con más de 500 alumnos</td><td class="num">264,79&nbsp;€</td></tr>
-          <tr><td>Préstamo de libros, profesorado, 500 alumnos o menos</td><td class="num">201,76&nbsp;€</td></tr>
-          <tr><td>Préstamo de libros, maestros, más de 500 alumnos</td><td class="num">208,05&nbsp;€</td></tr>
-          <tr><td>Préstamo de libros, maestros, 500 alumnos o menos</td><td class="num">163,93&nbsp;€</td></tr>
-        </tbody>
-        <tbody>
-          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Programas por grupos</th></tr>
-          <tr><td>REFUERZA, 6 grupos o más</td><td class="num">270,13&nbsp;€</td></tr>
-          <tr><td>REFUERZA, de 3 a 5 grupos</td><td class="num">154,40&nbsp;€</td></tr>
-          <tr><td>REFUERZA, 1 o 2 grupos</td><td class="num">102,90&nbsp;€</td></tr>
-          <tr><td>Acompañamiento escolar, 3 grupos o más</td><td class="num">212,26&nbsp;€</td></tr>
-          <tr><td>Acompañamiento escolar, 2 grupos</td><td class="num">167,23&nbsp;€</td></tr>
-          <tr><td>Acompañamiento escolar, 1 grupo</td><td class="num">128,64&nbsp;€</td></tr>
-        </tbody>
-        <tbody>
-          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Tutoría de docentes en prácticas</th></tr>
-          <tr><td>Profesorado, por cada docente en prácticas, hasta cuatro</td><td class="num">69,92&nbsp;€</td></tr>
-          <tr><td>Maestros, por cada docente en prácticas, hasta cuatro</td><td class="num">55,19&nbsp;€</td></tr>
-        </tbody>
-        <tbody>
-          <tr class="grupo-fila"><th scope="rowgroup" colspan="2">Primer ciclo de Infantil</th></tr>
-          <tr><td>Calendario normal, diez mensualidades</td><td class="num">85,31&nbsp;€</td></tr>
-          <tr><td>Calendario ampliado, once mensualidades</td><td class="num">406,29&nbsp;€</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </details>
-
-  <h3>Otros pagos</h3>
-  <ul class="sobrio">
+<section class="bloque dos" id="complementos" aria-labelledby="t-comp">
+  <div><h2 id="t-comp">Todo lo que se puede cobrar</h2><p class="dicho">Cuerpos, cargos, funciones y otros pagos de 2026, con su importe bruto al mes.</p></div>
+  <div>
+    <details class="ficha"><summary>Cuerpos, trienios y sexenios</summary><div>
+      <div class="tabla" data-t="cuerpos"><table><thead><tr><th scope="col">Cuerpo</th><th class="num" scope="col">Sueldo</th><th class="num" scope="col">Destino</th><th class="num" scope="col">Específico</th><th class="num" scope="col">Total al mes</th></tr></thead><tbody><tr><th scope="row">Maestros (A2, nivel 21)</th><td class="num">1.199,52&nbsp;€</td><td class="num">592,11&nbsp;€</td><td class="num">781,84&nbsp;€</td><td class="num">2.573,47&nbsp;€</td></tr><tr><th scope="row">Profesores técnicos y especialistas de FP (A2, nivel 24)</th><td class="num">1.199,52&nbsp;€</td><td class="num">729,14&nbsp;€</td><td class="num">798,41&nbsp;€</td><td class="num">2.727,07&nbsp;€</td></tr><tr class="yo"><th scope="row">Profesores de Secundaria (A1, nivel 24)</th><td class="num">1.387,24&nbsp;€</td><td class="num">729,14&nbsp;€</td><td class="num">798,41&nbsp;€</td><td class="num">2.914,79&nbsp;€</td></tr><tr><th scope="row">Catedráticos (A1, nivel 26)</th><td class="num">1.387,24&nbsp;€</td><td class="num">873,38&nbsp;€</td><td class="num">858,87&nbsp;€</td><td class="num">3.119,49&nbsp;€</td></tr><tr><th scope="row">Inspección educativa (A1, nivel 26)</th><td class="num">1.387,24&nbsp;€</td><td class="num">873,38&nbsp;€</td><td class="num">892,77&nbsp;€</td><td class="num">3.153,39&nbsp;€</td></tr></tbody></table></div>
+      <p>Cada trienio son 53,39&nbsp;€ al mes en el grupo A1 y 43,54&nbsp;€ en el A2. Cada sexenio pide seis años y formación acreditada. El personal interino cobra las dos cosas, pero tiene que solicitarlas.</p>
+      <div class="tabla" data-t="sexenios"><table><thead><tr><th scope="col">Sexenio</th><th class="num" scope="col">Al mes</th><th class="num" scope="col">Acumulado</th></tr></thead><tbody><tr><th scope="row">1.º</th><td class="num">93,28&nbsp;€</td><td class="num">93,28&nbsp;€</td></tr><tr><th scope="row">2.º</th><td class="num">117,70&nbsp;€</td><td class="num">210,98&nbsp;€</td></tr><tr><th scope="row">3.º</th><td class="num">156,82&nbsp;€</td><td class="num">367,80&nbsp;€</td></tr><tr><th scope="row">4.º</th><td class="num">214,64&nbsp;€</td><td class="num">582,44&nbsp;€</td></tr><tr><th scope="row">5.º</th><td class="num">63,20&nbsp;€</td><td class="num">645,64&nbsp;€</td></tr></tbody></table></div>
+    </div></details>
+    <details class="ficha"><summary>Cargos en los centros</summary><div>
+      <p>La dirección de un instituto cobra 653,57&nbsp;€ al mes más 0,63&nbsp;€ por alumno, hasta 1.923,22&nbsp;€. La jefatura de estudios, la secretaría y la vicedirección, el 60&nbsp;% de lo que cobre la dirección; la jefatura de estudios adjunta, 385,49&nbsp;€.</p>
+      <div class="tabla"><table>
+<caption class="vh">Otros cargos y puestos en los centros y su complemento mensual</caption>
+<thead><tr><th scope="col">Otros cargos y puestos en los centros</th><th scope="col" class="num">Al mes</th></tr></thead>
+<tbody>
+<tr><th scope="row">Jefatura de departamento con 1 o 2 miembros</th><td class="num">80,30&nbsp;€</td></tr>
+<tr><th scope="row">Jefatura de departamento con 3 a 6 miembros</th><td class="num">100,09&nbsp;€</td></tr>
+<tr><th scope="row">Jefatura de departamento con 7 a 10 miembros</th><td class="num">143,86&nbsp;€</td></tr>
+<tr><th scope="row">Jefatura de departamento con más de 10 miembros</th><td class="num">187,65&nbsp;€</td></tr>
+<tr><th scope="row">Secretaría y jefatura de estudios de una sección de Secundaria</th><td class="num">582,28&nbsp;€</td></tr>
+<tr><th scope="row">Dirección de un centro integrado de FP</th><td class="num">1.188,28&nbsp;€ más 0,63&nbsp;€ por alumno</td></tr>
+<tr><th scope="row">Dirección de un centro de Bachillerato de excelencia</th><td class="num">1.544,75&nbsp;€</td></tr>
+<tr><th scope="row">Jefatura de estudios y secretaría de un centro de Bachillerato de excelencia</th><td class="num">926,86&nbsp;€</td></tr>
+<tr><th scope="row">Dirección de un colegio de Infantil y Primaria</th><td class="num">653,57&nbsp;€ más 0,63&nbsp;€ por alumno</td></tr>
+<tr><th scope="row">Jefatura de estudios y secretaría de un colegio</th><td class="num">54&nbsp;% de la dirección</td></tr>
+<tr><th scope="row">Complemento compensatorio de los maestros con destino en 1.º y 2.º de ESO</th><td class="num">133,97&nbsp;€</td></tr>
+</tbody>
+</table></div>
+    </div></details>
+    <details class="ficha"><summary>Puestos fuera de los centros</summary><div>
+      <div class="tabla"><table>
+<caption class="vh">Complemento mensual de otros puestos de la Administración educativa</caption>
+<thead><tr><th scope="col">Puesto</th><th scope="col" class="num">Al mes</th></tr></thead>
+<tbody>
+<tr><th scope="row">Inspector de Educación</th><td class="num">1.238,73&nbsp;€</td></tr>
+<tr><th scope="row">Inspector jefe de distrito</th><td class="num">1.511,39&nbsp;€</td></tr>
+<tr><th scope="row">Asesor técnico docente, tipo A</th><td class="num">661,64&nbsp;€</td></tr>
+<tr><th scope="row">Asesor técnico docente, tipo B</th><td class="num">412,39&nbsp;€</td></tr>
+<tr><th scope="row">Dirección de un centro territorial de innovación y formación</th><td class="num">787,57&nbsp;€</td></tr>
+<tr><th scope="row">Secretaría de un centro territorial de innovación y formación</th><td class="num">316,58&nbsp;€</td></tr>
+<tr><th scope="row">Dirección de un equipo de orientación, con menos de 12 profesionales</th><td class="num">143,86&nbsp;€</td></tr>
+<tr><th scope="row">Dirección de un equipo de orientación, con 12 o más</th><td class="num">187,65&nbsp;€</td></tr>
+</tbody>
+</table></div>
+    </div></details>
+    <details class="ficha"><summary>Tutorías, coordinaciones y programas</summary><div>
+      <p>Se cobran mientras se hace la función, casi siempre de septiembre a junio, y como mucho dos a la vez.</p>
+      <div class="tabla"><table>
+<caption class="vh">Productividades de 2026 y su importe mensual</caption>
+<thead><tr><th scope="col">Función o programa</th><th scope="col" class="num">Al mes</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" colspan="2"><strong>Tutoría</strong></th></tr>
+<tr class="yo"><th scope="row">Tutoría de un grupo de Secundaria, Bachillerato o FP (la mía)</th><td class="num">70,94&nbsp;€</td></tr>
+<tr><th scope="row">Tutoría en Infantil, Primaria, adultos o Educación Especial</th><td class="num">44,15&nbsp;€</td></tr>
+<tr><th scope="row">Tutoría de docentes en prácticas, por cada uno, hasta cuatro</th><td class="num">55,19 o 69,92&nbsp;€</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2"><strong>Formación Profesional</strong></th></tr>
+<tr><th scope="row">Clases en FP intensiva, según horas a la semana</th><td class="num">de 68,62 a 270,13&nbsp;€</td></tr>
+<tr><th scope="row">Clases en grado medio con ampliación de la formación en empresa</th><td class="num">de 68,62 a 270,13&nbsp;€</td></tr>
+<tr><th scope="row">Clases en ciclos bilingües de FP, según horas a la semana</th><td class="num">de 51,49 a 205,84&nbsp;€</td></tr>
+<tr><th scope="row">Responsable del aula profesional de emprendimiento</th><td class="num">68,62&nbsp;€</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2"><strong>Coordinaciones</strong></th></tr>
+<tr><th scope="row">Coordinación TIC en institutos, según las unidades del centro</th><td class="num">de 133,86 a 275,20&nbsp;€</td></tr>
+<tr><th scope="row">Coordinación TIC en colegios, según las unidades del centro</th><td class="num">de 26,54 a 212,26&nbsp;€</td></tr>
+<tr><th scope="row">Orientación académica y profesional del programa Brújula</th><td class="num">202,78 o 266,21&nbsp;€</td></tr>
+<tr><th scope="row">Coordinación del programa PROA+, en diez mensualidades</th><td class="num">212,26 o 246,68&nbsp;€</td></tr>
+<tr><th scope="row">Biblioteca escolar</th><td class="num">212,26 o 270,13&nbsp;€</td></tr>
+<tr><th scope="row">Préstamo de libros y material, programa Accede</th><td class="num">de 163,93 a 264,79&nbsp;€</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2"><strong>Apoyo, salud y deporte</strong></th></tr>
+<tr><th scope="row">Programa REFUERZA en institutos, según grupos</th><td class="num">de 102,90 a 270,13&nbsp;€</td></tr>
+<tr><th scope="row">Acompañamiento escolar en colegios, según grupos</th><td class="num">de 128,64 a 212,26&nbsp;€</td></tr>
+<tr><th scope="row">Programa de Salud Integral SI!</th><td class="num">167,23&nbsp;€</td></tr>
+<tr><th scope="row">Coordinación deportiva y programa de institutos deportivos</th><td class="num">270,13&nbsp;€</td></tr>
+<tr><th scope="row">Profesorado de fomento del deporte</th><td class="num">212,26&nbsp;€</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2"><strong>Bachillerato, idiomas e innovación</strong></th></tr>
+<tr><th scope="row">Excelencia en Bachillerato, según horas a la semana</th><td class="num">de 68,62 a 270,13&nbsp;€</td></tr>
+<tr><th scope="row">Bachillerato Internacional, según horas a la semana</th><td class="num">de 68,62 a 270,13&nbsp;€</td></tr>
+<tr><th scope="row">Coordinación del PAI, o del PAI y el Bachillerato Internacional</th><td class="num">266,21 o 312,68&nbsp;€</td></tr>
+<tr><th scope="row">Coordinación bilingüe en institutos</th><td class="num">270,13 o 385,49&nbsp;€</td></tr>
+<tr><th scope="row">Coordinación bilingüe en colegios</th><td class="num">de 128,64 a 212,26&nbsp;€</td></tr>
+<tr><th scope="row">Clases de otras materias en inglés, según horas a la semana</th><td class="num">de 40,22 a 160,82&nbsp;€</td></tr>
+<tr><th scope="row">Inglés avanzado u otras materias en otro idioma, según horas</th><td class="num">de 51,49 a 205,84&nbsp;€</td></tr>
+<tr><th scope="row">Institutos de Innovación Tecnológica, según horas o coordinación</th><td class="num">de 51,49 a 270,13&nbsp;€</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2"><strong>Educación Infantil</strong></th></tr>
+<tr><th scope="row">Primer ciclo de Infantil, según el calendario del centro</th><td class="num">85,31 o 406,29&nbsp;€</td></tr>
+</tbody>
+</table></div>
+    </div></details>
+    <details class="ficha"><summary>Esas funciones, tramo a tramo</summary><div>
+      <div class="tabla"><table>
+<caption class="vh">Tramos de cada productividad en 2026</caption>
+<thead><tr><th scope="col">Tramo</th><th scope="col" class="num">Al mes</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" colspan="2"><strong>FP intensiva y grado medio con ampliación de la formación en empresa, por horas a la semana</strong></th></tr>
+<tr><th scope="row">Más de 15</th><td class="num">270,13&nbsp;€</td></tr>
+<tr><th scope="row">De 10 a 15</th><td class="num">205,84&nbsp;€</td></tr>
+<tr><th scope="row">De 6 a 9</th><td class="num">154,40&nbsp;€</td></tr>
+<tr><th scope="row">De 3 a 5</th><td class="num">102,90&nbsp;€</td></tr>
+<tr><th scope="row">Menos de 3</th><td class="num">68,62&nbsp;€</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2"><strong>Ciclos bilingües de FP, inglés avanzado y otras materias en otro idioma, por horas a la semana</strong></th></tr>
+<tr><th scope="row">Más de 10</th><td class="num">205,84&nbsp;€</td></tr>
+<tr><th scope="row">De 7 a 10</th><td class="num">154,40&nbsp;€</td></tr>
+<tr><th scope="row">De 4 a 6</th><td class="num">102,90&nbsp;€</td></tr>
+<tr><th scope="row">De 1 a 3</th><td class="num">51,49&nbsp;€</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2"><strong>Clases de otras materias en inglés, por horas a la semana</strong></th></tr>
+<tr><th scope="row">Más de 15</th><td class="num">160,82&nbsp;€</td></tr>
+<tr><th scope="row">De 11 a 15</th><td class="num">120,63&nbsp;€</td></tr>
+<tr><th scope="row">De 6 a 10</th><td class="num">80,42&nbsp;€</td></tr>
+<tr><th scope="row">De 1 a 5</th><td class="num">40,22&nbsp;€</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2"><strong>Coordinación TIC en institutos, por unidades del centro</strong></th></tr>
+<tr><th scope="row">Más de 45</th><td class="num">275,20&nbsp;€</td></tr>
+<tr><th scope="row">De 26 a 45</th><td class="num">175,13&nbsp;€</td></tr>
+<tr><th scope="row">Menos de 26</th><td class="num">133,86&nbsp;€</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2"><strong>Coordinación TIC en colegios, por unidades del centro</strong></th></tr>
+<tr><th scope="row">Más de 45</th><td class="num">212,26&nbsp;€</td></tr>
+<tr><th scope="row">De 26 a 45</th><td class="num">132,67&nbsp;€</td></tr>
+<tr><th scope="row">De 12 a 25</th><td class="num">106,16&nbsp;€</td></tr>
+<tr><th scope="row">De 7 a 11</th><td class="num">79,61&nbsp;€</td></tr>
+<tr><th scope="row">De 4 a 6</th><td class="num">53,08&nbsp;€</td></tr>
+<tr><th scope="row">Menos de 4</th><td class="num">26,54&nbsp;€</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2"><strong>Excelencia en Bachillerato, por horas a la semana</strong></th></tr>
+<tr><th scope="row">Más de 15</th><td class="num">270,13&nbsp;€</td></tr>
+<tr><th scope="row">De 10 a 15</th><td class="num">205,84&nbsp;€</td></tr>
+<tr><th scope="row">De 6 a 9</th><td class="num">154,40&nbsp;€</td></tr>
+<tr><th scope="row">De 3 a 5</th><td class="num">102,90&nbsp;€</td></tr>
+<tr><th scope="row">Menos de 3</th><td class="num">68,62&nbsp;€</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2"><strong>Bachillerato Internacional</strong></th></tr>
+<tr><th scope="row">Coordinación, o más de 15 horas supervisando monografías</th><td class="num">270,13&nbsp;€</td></tr>
+<tr><th scope="row">De 10 a 15 horas supervisando monografías</th><td class="num">205,84&nbsp;€</td></tr>
+<tr><th scope="row">De 6 a 9 horas supervisando monografías</th><td class="num">154,40&nbsp;€</td></tr>
+<tr><th scope="row">Menos de 6 horas supervisando monografías</th><td class="num">102,90&nbsp;€</td></tr>
+<tr><th scope="row">Sin supervisar monografías</th><td class="num">68,62&nbsp;€</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2"><strong>Institutos de Innovación Tecnológica</strong></th></tr>
+<tr><th scope="row">Coordinación</th><td class="num">270,13&nbsp;€</td></tr>
+<tr><th scope="row">Más de 10 horas a la semana</th><td class="num">205,84&nbsp;€</td></tr>
+<tr><th scope="row">De 6 a 10 horas</th><td class="num">154,40&nbsp;€</td></tr>
+<tr><th scope="row">5 horas</th><td class="num">85,77&nbsp;€</td></tr>
+<tr><th scope="row">4 horas</th><td class="num">68,62&nbsp;€</td></tr>
+<tr><th scope="row">3 horas</th><td class="num">51,49&nbsp;€</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2"><strong>Coordinación bilingüe</strong></th></tr>
+<tr><th scope="row">Coordinación en institutos con 5 o más grupos bilingües</th><td class="num">385,49&nbsp;€</td></tr>
+<tr><th scope="row">Coordinación en institutos con menos de 5 grupos</th><td class="num">270,13&nbsp;€</td></tr>
+<tr><th scope="row">Colegios con 9 unidades de Infantil y 18 de Primaria o más</th><td class="num">212,26&nbsp;€</td></tr>
+<tr><th scope="row">Colegios con 6 de Infantil y 12 de Primaria o más</th><td class="num">167,23&nbsp;€</td></tr>
+<tr><th scope="row">Colegios con 3 de Infantil y 6 de Primaria o más</th><td class="num">128,64&nbsp;€</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2"><strong>Coordinaciones con dos tramos</strong></th></tr>
+<tr><th scope="row">Brújula, centros con más de 500 alumnos de ESO</th><td class="num">266,21&nbsp;€</td></tr>
+<tr><th scope="row">Brújula, centros con 500 o menos</th><td class="num">202,78&nbsp;€</td></tr>
+<tr><th scope="row">PROA+, centros con tres o más actividades palanca</th><td class="num">246,68&nbsp;€</td></tr>
+<tr><th scope="row">PROA+, centros con menos de tres</th><td class="num">212,26&nbsp;€</td></tr>
+<tr><th scope="row">Biblioteca escolar en institutos, con al menos 4 horas semanales fuera del horario lectivo</th><td class="num">270,13&nbsp;€</td></tr>
+<tr><th scope="row">Biblioteca escolar en colegios, con las mismas horas</th><td class="num">212,26&nbsp;€</td></tr>
+<tr><th scope="row">Préstamo de libros, profesorado, centros con más de 500 alumnos</th><td class="num">264,79&nbsp;€</td></tr>
+<tr><th scope="row">Préstamo de libros, profesorado, 500 alumnos o menos</th><td class="num">201,76&nbsp;€</td></tr>
+<tr><th scope="row">Préstamo de libros, maestros, más de 500 alumnos</th><td class="num">208,05&nbsp;€</td></tr>
+<tr><th scope="row">Préstamo de libros, maestros, 500 alumnos o menos</th><td class="num">163,93&nbsp;€</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2"><strong>Programas por grupos</strong></th></tr>
+<tr><th scope="row">REFUERZA, 6 grupos o más</th><td class="num">270,13&nbsp;€</td></tr>
+<tr><th scope="row">REFUERZA, de 3 a 5 grupos</th><td class="num">154,40&nbsp;€</td></tr>
+<tr><th scope="row">REFUERZA, 1 o 2 grupos</th><td class="num">102,90&nbsp;€</td></tr>
+<tr><th scope="row">Acompañamiento escolar, 3 grupos o más</th><td class="num">212,26&nbsp;€</td></tr>
+<tr><th scope="row">Acompañamiento escolar, 2 grupos</th><td class="num">167,23&nbsp;€</td></tr>
+<tr><th scope="row">Acompañamiento escolar, 1 grupo</th><td class="num">128,64&nbsp;€</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2"><strong>Tutoría de docentes en prácticas</strong></th></tr>
+<tr><th scope="row">Profesorado, por cada docente en prácticas, hasta cuatro</th><td class="num">69,92&nbsp;€</td></tr>
+<tr><th scope="row">Maestros, por cada docente en prácticas, hasta cuatro</th><td class="num">55,19&nbsp;€</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2"><strong>Primer ciclo de Infantil</strong></th></tr>
+<tr><th scope="row">Calendario normal, diez mensualidades</th><td class="num">85,31&nbsp;€</td></tr>
+<tr><th scope="row">Calendario ampliado, once mensualidades</th><td class="num">406,29&nbsp;€</td></tr>
+</tbody>
+</table></div>
+    </div></details>
+    <details class="ficha"><summary>Otros pagos</summary><div>
+      <ul>
     <li><strong>Ayuda para el transporte.</strong> Cada curso, la Comunidad paga de oficio en la nómina hasta 100&nbsp;€ a quien haya trabajado el curso completo, o la parte proporcional. Quien tenga abono de transporte puede pedir además, en junio, que le paguen hasta diez abonos entre su casa y el centro, con el límite de la zona C2. Incluye al personal interino.</li>
     <li><strong>Acreditación de competencias.</strong> El profesorado de FP puede asesorar y evaluar a personas que acreditan su experiencia laboral. Hace falta haber dado clase cuatro años en módulos de la familia profesional, o dos años y tener otros dos de experiencia en el sector. Se paga por persona, 30&nbsp;€ por estudiar su documentación y 40&nbsp;€ por cada unidad de competencia asesorada o 50&nbsp;€ por cada una evaluada.</li>
     <li><strong>Tribunales de oposiciones.</strong> Los forman funcionarios de carrera, y se cobra una asistencia por cada día de sesiones. En los de Secundaria son 86,04&nbsp;€ para la presidencia y la secretaría y 64,25&nbsp;€ para cada vocal, y en los de Maestros, 80,31&nbsp;€ y 59,67&nbsp;€. Son las cuantías de una orden de 2022 que sigue aplicándose en las oposiciones de 2026.</li>
     <li><strong>Viajes y desplazamientos.</strong> Las comisiones de servicio y los desplazamientos por trabajo se indemnizan aparte, con dietas y kilometraje. No son sueldo.</li>
   </ul>
-
-  <h3>En negociación</h3>
-  <p>El 25 de noviembre de 2026 la Consejería de Educación propuso una carrera profesional con un complemento nuevo de seis grados, para funcionarios de carrera, interinos y profesorado de religión. Cada grado corresponde a seis años de servicio y el máximo, a 36. La antigüedad ya acumulada se reconocería de forma automática, y para subir de grado haría falta sumar 150 puntos en una evaluación. Sería compatible con los sexenios y las productividades. En 2027 se cobraría la mitad y, desde 2028, el importe entero en doce mensualidades. A 19 de diciembre no hay acuerdo con los sindicatos, así que estas cifras pueden cambiar.</p>
-  <div class="bloque-tabla tabla media">
-    <table id="tabla-carrera">
-      <caption class="vh">Complemento de la carrera profesional propuesta, por grados</caption>
-      <thead><tr><th scope="col">Grado</th><th scope="col" class="num">Profesores, al año</th><th scope="col" class="num">Al mes</th><th scope="col" class="num">Maestros, al año</th><th scope="col" class="num">Al mes</th></tr></thead>
-      <tbody></tbody>
-    </table>
+    </div></details>
+    <p class="fuente">Anexos de la <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2026/02/09/BOCM-20260209-6.PDF">orden de nóminas de 2026</a>.</p>
   </div>
-
-  <h3>Lo que ya no se cobra</h3>
-  <p>En 2024 desaparecieron las productividades por actividades de convivencia, la del responsable de competencia digital, llamada ComDigEdu, y la de horas lectivas por encima del estándar. Si alguna información antigua las menciona, ya no existen.</p>
 </section>
+</div>
 </main>
 <footer class="pie">
-  <div class="pie-in">
-    <nav class="pie-nav" aria-label="Página anterior y siguiente"><a class="ant" href="huelga.html"><small>Anterior</small>La huelga, con las cifras de cada parte</a><a class="sig" href="fuentes.html"><small>Siguiente</small>Fuentes y método</a></nav>
-    <p>Datos comprobados el <span data-cifra="comprobadoTexto">19 de diciembre de 2026</span>. Si encuentras un error, puedes avisarme en el <a href="https://github.com/joseluis-m/nomina-docente-madrid/issues">repositorio</a>; los cambios quedan en <a href="fuentes.html#cambios">Qué ha cambiado</a>.</p>
-    <p>Textos, tablas, gráficos y código con licencia <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>: puedes reutilizarlos citando la fuente. La tipografía Atkinson Hyperlegible Next tiene licencia SIL Open Font. Esta web no usa cookies ni recoge datos de quien la visita.</p>
+  <div class="contenido">
+    <nav aria-label="Más"><a href="./">Inicio</a> <a href="impuestos.html#tu-recibo">Haz tu recibo</a> <a href="simulador.html">Calculadora para docentes</a> <a href="fuentes.html">Fuentes y método</a> <a href="https://github.com/joseluis-m/nomina-docente-madrid">Código</a></nav>
+    <p>Datos revisados el <span data-c="revisado">22 de diciembre de 2026</span>. ¿Has visto un error? <a href="https://github.com/joseluis-m/nomina-docente-madrid/issues/new">Dímelo y lo corrijo</a>.</p>
+    <p>Puedes reutilizar los textos, los gráficos y el código citando la fuente, con licencia <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Esta web no usa cookies ni recoge datos.</p>
   </div>
 </footer>
-<div id="tip" role="tooltip" hidden></div>
 </body>
 </html>

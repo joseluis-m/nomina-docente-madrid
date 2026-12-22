@@ -3,217 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>¿Mucho o poco? Las comparaciones: Mi nómina de profesor, euro a euro</title>
-<meta name="description" content="El sueldo de un profesor de Secundaria en Madrid frente a los demás asalariados, otras comunidades, otros países, la concertada y la privada, con sus límites.">
+<title>¿Mucho o poco? | Mi nómina de profesor, euro a euro</title>
+<meta name="description" content="El sueldo de un profesor de Madrid frente al salario medio, otras comunidades, otros países, la concertada, la privada y 2010.">
 <link rel="canonical" href="https://joseluis-m.github.io/nomina-docente-madrid/comparaciones.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Mi nómina de profesor, euro a euro">
-<meta property="og:title" content="¿Mucho o poco? Las comparaciones: Mi nómina de profesor, euro a euro">
-<meta property="og:description" content="El sueldo de un profesor de Secundaria en Madrid frente a los demás asalariados, otras comunidades, otros países, la concertada y la privada, con sus límites.">
+<meta property="og:title" content="¿Mucho o poco?">
+<meta property="og:description" content="El sueldo de un profesor de Madrid frente al salario medio, otras comunidades, otros países, la concertada, la privada y 2010.">
 <meta property="og:url" content="https://joseluis-m.github.io/nomina-docente-madrid/comparaciones.html">
-<meta property="og:image" content="https://joseluis-m.github.io/nomina-docente-madrid/assets/og-image.png">
+<meta property="og:image" content="https://joseluis-m.github.io/nomina-docente-madrid/img/compartir.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cuadrícula de 100 casillas de colores: de cada 100 euros que cuesta mi puesto, 57 llegan a mi cuenta.">
+<meta property="og:image:alt" content="Un recibo de 53.566 €: de cada 100 €, 57 llegan a mi cuenta y 43 son impuestos y cotizaciones.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f4f7fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161e28" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fuentes/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/estilos.css">
+<meta name="theme-color" content="#ffd931" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#20264f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/web.css">
 <script>document.documentElement.className = "con-js";</script>
 <script src="js/datos.js" defer></script>
 <script src="js/calculo.js" defer></script>
-<script src="js/comun.js" defer></script>
-<script src="js/comparaciones.js" defer></script>
+<script src="js/web.js" defer></script>
 </head>
 <body data-pagina="comparaciones">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cabecera">
-  <div class="cabecera-in">
-    <a class="marca" href="./">Mi nómina de profesor</a>
-    <nav class="pestanas" aria-label="Páginas">
-      <a href="./">Resumen</a>
-      <a href="nomina.html">Nómina</a>
+<header class="cab">
+  <div class="cab-in">
+    <a class="marca" href="./"><span class="codigo" style="--n:20" aria-hidden="true"><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="t"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i></span> Mi nómina, euro a euro</a>
+    <nav aria-label="Secciones">
+      <a href="nomina.html">Sueldo</a>
       <a href="impuestos.html">Impuestos</a>
       <a href="jornada.html">Jornada</a>
-      <a href="comparaciones.html" aria-current="page">Comparaciones</a>
+      <a href="comparaciones.html" aria-current="page">Comparar</a>
       <a href="huelga.html">Huelga</a>
-      <a href="simulador.html">Simulador</a>
-      <a href="fuentes.html">Fuentes</a>
     </nav>
   </div>
 </header>
-<main id="contenido" tabindex="-1">
-<noscript><p>Sin JavaScript se leen los textos y las cifras principales; los gráficos, los cálculos y el simulador necesitan JavaScript.</p></noscript>
-<header class="pagina-cab">
-  <h1>¿Mucho o poco? Las comparaciones</h1>
-  <p class="entrada">Una nómina sola no dice si un sueldo es alto o bajo. Estas son las comparaciones que más se usan en el debate, con las mismas unidades y el mismo año a los dos lados, y sus límites a la vista.</p>
-  <ul class="en-pagina">
-    <li><a href="#asalariados">Otros asalariados</a></li>
-    <li><a href="#comunidades">Otras comunidades</a></li>
-    <li><a href="#paises">Otros países</a></li>
-    <li><a href="#redes">Concertada y privada</a></li>
-    <li><a href="#poder-adquisitivo">Poder adquisitivo</a></li>
-  </ul>
-</header>
+<main id="contenido">
+<div class="mesa"><div class="mesa-in">
+  <h1>¿Mucho o poco? Depende de con qué lo compares</h1>
+  <p class="entrada">Cada barra dice cuánto más o cuánto menos cobro que esa referencia. Toca una para ver el detalle.</p>
+</div></div>
+<div class="sobre"><div class="papel">
+  <div class="balanza" data-g="balanza" style="--cero: 18.367346938775512%;"><div class="balanza-cab" aria-hidden="true"><span></span><span><b>Menos</b><b>Cobro más que</b></span></div><a class="peso" href="#trabajadores"><span class="n-b"><span>Salario mediano de España</span><small>La mitad gana menos que eso</small></span><span class="brazo"><i style="left: 18.3673%; width: 60.5005%;"></i><b style="left: calc(78.8679% + 0.6rem);">+59&nbsp;%</b></span></a><a class="peso" href="#trabajadores"><span class="n-b"><span>Salario medio de España</span></span><span class="brazo"><i style="left: 18.3673%; width: 34.1523%;"></i><b style="left: calc(52.5197% + 0.6rem);">+33&nbsp;%</b></span></a><a class="peso" href="#trabajadores"><span class="n-b"><span>Salario medio de Madrid</span></span><span class="brazo"><i style="left: 18.3673%; width: 20.5227%;"></i><b style="left: calc(38.8901% + 0.6rem);">+20&nbsp;%</b></span></a><a class="peso" href="#trabajadores"><span class="n-b"><span>Personas con estudios superiores</span></span><span class="brazo"><i style="left: 18.3673%; width: 7.40809%;"></i><b style="left: calc(25.7754% + 0.6rem);">+7&nbsp;%</b></span></a><a class="peso menos" href="#comunidades"><span class="n-b"><span>Profesorado de otras comunidades</span><small>Con diez años de servicio</small></span><span class="brazo"><i style="left: 13.9462%; width: 4.4211%;"></i><b style="left: calc(18.3673% + 0.6rem);">−4&nbsp;%</b></span></a><a class="peso menos" href="#trabajadores"><span class="n-b"><span>Profesionales científicos e intelectuales</span><small>El grupo en el que está la docencia</small></span><span class="brazo"><i style="left: 10.878%; width: 7.48938%;"></i><b style="left: calc(18.3673% + 0.6rem);">−7&nbsp;%</b></span></a><a class="peso menos" href="#poder"><span class="n-b"><span>Mi mismo puesto en 2010</span><small>En poder de compra</small></span><span class="brazo"><i style="left: 3.16969%; width: 15.1977%;"></i><b style="left: calc(18.3673% + 0.6rem);">−15&nbsp;%</b></span></a></div>
+  <p class="fuente">Sueldos brutos. Siempre comparo cantidades del mismo año y en las mismas unidades.</p>
+</div></div>
 
-<section class="seccion" id="asalariados" aria-labelledby="t-asalariados">
-  <div class="cab-seccion">
-    <h2 id="t-asalariados">Por encima del salario medio, en la media de los profesionales titulados</h2>
-    <p>Los últimos salarios del INE son de 2024. Para comparar el mismo año, paso mi sueldo a las cuantías de 2024, antes de las subidas estatales del 2,5&nbsp;% de 2025 y del 1,5&nbsp;% de 2026: serían <span data-cifra="bruto2024">39.021&nbsp;€</span> brutos al año.</p>
+<div class="contenido">
+<section class="bloque dos" id="trabajadores" aria-labelledby="t-trab">
+  <div>
+    <h2 id="t-trab"><span data-ver="sueldo">Un tercio más que el salario medio, algo menos que los profesionales</span><span data-ver="coste" hidden="">Mi puesto cuesta un <span data-c="k_media">35&nbsp;%</span> más que el trabajador medio</span></h2>
+    <p class="dicho"><span data-ver="sueldo">La docencia está dentro del grupo de profesionales científicos e intelectuales, con médicos, ingenieros y abogados. Cobro un <span data-c="v_profesionales">7&nbsp;%</span> menos que la media de ese grupo.</span><span data-ver="coste" hidden="">Es lo que paga el empleador en total, con sus cotizaciones. En la Administración, la media también es más alta.</span></p>
   </div>
-  <figure class="figura" id="fig-ine">
-    <figcaption>
-      <h3>Salario bruto anual en 2024</h3>
-      <p class="sub" id="ine-sub">La línea discontinua es mi sueldo con las cuantías de 2024</p>
-    </figcaption>
-    <ul class="leyenda" aria-hidden="true"><li><i class="sw-ref"></i>Mi sueldo, cuantías de 2024</li></ul>
-    <div class="grafico"><div class="barras"></div></div>
-    <div class="tabla-alt" hidden></div>
-    <div class="pie-figura">
-      <p class="nota">Ganancia media anual por trabajador. Fuente: <a href="https://www.ine.es/dyngs/Prensa/EAES2024.htm">INE, Encuesta Anual de Estructura Salarial 2024</a>, publicada el 28 de mayo de 2026.</p>
-      <button class="ver-tabla" type="button" aria-pressed="false">Ver los datos</button>
-    </div>
-  </figure>
-  <p id="ine-dicho">Mi sueldo es un 59&nbsp;% mayor que el salario mediano de España y un 32&nbsp;% mayor que el medio, y un 4&nbsp;% menor que la media de los profesionales de la salud y la enseñanza.</p>
-  <aside class="ojo">
-    <p><strong>Para comparar bien.</strong></p>
-    <ul>
-      <li>Comparar mi sueldo de 2026 con salarios de 2024 lo haría parecer un 4&nbsp;% más alto de lo que es en el mismo año.</li>
-      <li>Las medias generales incluyen a quien trabaja a tiempo parcial, lo que las baja. Por eso conviene mirar también la de los profesionales titulados.</li>
-      <li>El grupo de profesionales de la salud y la enseñanza mezcla a médicos y docentes de todas las etapas, de la pública y de la privada. El de otros profesionales incluye ingenierías, derecho, economía o informática.</li>
-    </ul>
-  </aside>
+  <div>
+    <div class="mandos con-js-solo" style="justify-content:flex-start;margin:0 0 1.2rem"><span class="segmento" role="group" aria-label="Qué se compara" data-seg="trabajadores"><button type="button" data-op="sueldo" aria-pressed="true">Sueldo, 2025</button><button type="button" data-op="coste" aria-pressed="false">Coste, 2026</button></span></div>
+    <div class="barras" data-g="trabajadores"><div class="barra"><span class="n-b">Salario mediano de España</span><span class="pista"><i style="width: calc(58.17% - 3.02484rem);"></i><b>2.092&nbsp;€</b></span></div><div class="barra"><span class="n-b">Salario medio de España</span><span class="pista"><i style="width: calc(69.42% - 3.60984rem);"></i><b>2.497&nbsp;€</b></span></div><div class="barra"><span class="n-b">Salario medio de Madrid</span><span class="pista"><i style="width: calc(77.14% - 4.01128rem);"></i><b>2.775&nbsp;€</b></span></div><div class="barra"><span class="n-b">Con estudios superiores</span><span class="pista"><i style="width: calc(86.39% - 4.49228rem);"></i><b>3.107&nbsp;€</b></span></div><div class="barra"><span class="n-b">Administración Pública</span><span class="pista"><i style="width: calc(91.42% - 4.75384rem);"></i><b>3.289&nbsp;€</b></span></div><div class="barra yo"><span class="n-b">Mi sueldo</span><span class="pista"><i style="width: calc(92.66% - 4.81832rem);"></i><b>3.333&nbsp;€</b></span></div><div class="barra"><span class="n-b">Profesionales científicos e intelectuales</span><span class="pista"><i style="width: calc(100% - 5.2rem);"></i><b>3.597&nbsp;€</b></span></div></div>
+    <p class="fuente"><span data-ver="sueldo">Bruto al mes con las pagas extra repartidas. INE, <a href="https://www.ine.es/dyngs/Prensa/dsEPA2025.htm">salario del empleo principal en 2025</a>. Mi sueldo, con las cuantías de 2025.</span><span data-ver="coste" hidden="">Al mes, media de octubre de 2025 a septiembre de 2026. INE, <a href="https://www.ine.es/dyngs/Prensa/ETCL3T26.htm">Encuesta Trimestral de Coste Laboral</a>.</span> Las medias incluyen a quien trabaja a tiempo parcial.</p>
+  </div>
 </section>
 
-<section class="seccion" id="comunidades" aria-labelledby="t-comunidades">
-  <div class="cab-seccion">
-    <h2 id="t-comunidades">Por debajo de la media de las comunidades, también después de impuestos</h2>
-    <p>Cada comunidad fija una parte del sueldo docente y una parte del IRPF. Una comparación justa tiene que mirar las dos a la vez, en las mismas unidades: el sueldo neto del año.</p>
+<section class="bloque dos" id="comunidades" aria-labelledby="t-ccaa">
+  <div>
+    <h2 id="t-ccaa">En Madrid un profesor cobra menos que la media, también en neto</h2>
+    <p class="dicho">Con diez años de servicio son <strong><span data-c="ccBruto">1.955&nbsp;€</span> brutos</strong> menos al año. Como el IRPF es más bajo, en neto quedan en <strong><span data-c="ccNeto">773&nbsp;€</span></strong>.</p>
   </div>
-  <figure class="figura" id="fig-ccaa">
-    <div class="fig-barra">
-      <div>
-        <h3 id="ccaa-titulo">Sueldo neto estimado al año, con 10 años de servicio</h3>
-        <p class="sub" id="ccaa-sub">Profesor de Secundaria en 2026, después de cotizaciones e IRPF del caso tipo de cada comunidad</p>
-      </div>
-      <div class="periodo" role="group" aria-label="Qué comparar" data-grupo="ccaa">
-        <button type="button" data-periodo="neto" aria-pressed="true">Neto al año</button>
-        <button type="button" data-periodo="bruto" aria-pressed="false">Bruto al mes</button>
-        <button type="button" data-periodo="entrada" aria-pressed="false">Al empezar</button>
-      </div>
-    </div>
-    <div class="grafico"><div class="barras"></div></div>
-    <div class="tabla-alt" hidden></div>
-    <div class="pie-figura">
-      <p class="nota" id="ccaa-nota">En azul, Madrid; a la derecha, la diferencia con Madrid.</p>
-      <button class="ver-tabla" type="button" aria-pressed="false">Ver los datos</button>
-    </div>
-  </figure>
-
-  <h3>De dónde sale la diferencia con la media</h3>
-  <p id="descomp-texto">Con 10 años de servicio, un profesor de Secundaria cobra en Madrid unos 1.951&nbsp;€ brutos al año menos que la media de las otras comunidades del gráfico, 139&nbsp;€ en cada uno de los 14 pagos. Parte de esa diferencia se la llevarían las cotizaciones y el IRPF, y además el IRPF de Madrid es más bajo: con el mismo sueldo, 404&nbsp;€ menos al año que la media. Al final, el neto queda 761&nbsp;€ al año por debajo.</p>
-  <figure class="figura" id="fig-descomp">
-    <figcaption class="vh">De dónde sale la diferencia de sueldo neto entre Madrid y la media de las otras comunidades</figcaption>
-    <div class="grafico"><div class="cascada"></div></div>
-    <p class="nota">Euros al año, Madrid frente a la media de las otras quince comunidades del gráfico, con 10 años de servicio.</p>
-  </figure>
-  <aside class="ojo">
-    <p><strong>Para comparar bien.</strong></p>
-    <ul>
-      <li>El IRPF se paga al año y el sueldo se suele dar al mes. Comparar «428&nbsp;€ menos de IRPF al año» con «507&nbsp;€ menos de sueldo al mes» mezcla unidades: aquí todo va en euros al año.</li>
-      <li>El sueldo de cada comunidad es el que publica UGT para 10 años de servicio, sin pagas extra; para el año supongo pagas extra como las de Madrid. Con la cifra de Madrid, el cálculo coincide con la orden de nóminas.</li>
-      <li>El IRPF es el del caso tipo, sin deducciones autonómicas. Faltan Navarra, cuyo IRPF foral no calculo, y Ceuta y Melilla, con una deducción del 60&nbsp;% y complementos de residencia.</li>
-      <li>Al empezar, con las cuantías de 2025, Madrid quedaba también en la parte baja: 14.ª de 20 territorios.</li>
-      <li>El coste de la vida no está aquí, y la vivienda cuesta muy distinto en Madrid que en otras comunidades.</li>
-    </ul>
-  </aside>
+  <div>
+    <div class="mandos con-js-solo" style="justify-content:flex-start;margin:0 0 1.2rem"><span class="segmento" role="group" aria-label="Neto o bruto" data-seg="comunidades"><button type="button" data-op="neto" aria-pressed="true">Neto al año</button><button type="button" data-op="mes" aria-pressed="false">Bruto al mes</button></span></div>
+    <div class="barras finas" data-g="comunidades"><div class="barra"><span class="n-b">País Vasco</span><span class="pista"><i style="width: calc(100% - 9rem);"></i><b>37.106&nbsp;€<small>+5.009</small></b></span></div><div class="barra"><span class="n-b">Illes Balears</span><span class="pista"><i style="width: calc(92.36% - 8.3124rem);"></i><b>34.271&nbsp;€<small>+2.174</small></b></span></div><div class="barra"><span class="n-b">Canarias</span><span class="pista"><i style="width: calc(90.73% - 8.1657rem);"></i><b>33.665&nbsp;€<small>+1.568</small></b></span></div><div class="barra"><span class="n-b">Región de Murcia</span><span class="pista"><i style="width: calc(90.58% - 8.1522rem);"></i><b>33.611&nbsp;€<small>+1.514</small></b></span></div><div class="barra"><span class="n-b">Castilla y León</span><span class="pista"><i style="width: calc(90.27% - 8.1243rem);"></i><b>33.496&nbsp;€<small>+1.399</small></b></span></div><div class="barra"><span class="n-b">Asturias</span><span class="pista"><i style="width: calc(89.51% - 8.0559rem);"></i><b>33.215&nbsp;€<small>+1.118</small></b></span></div><div class="barra"><span class="n-b">Cantabria</span><span class="pista"><i style="width: calc(89.43% - 8.0487rem);"></i><b>33.185&nbsp;€<small>+1.088</small></b></span></div><div class="barra"><span class="n-b">La Rioja</span><span class="pista"><i style="width: calc(89.43% - 8.0487rem);"></i><b>33.184&nbsp;€<small>+1.087</small></b></span></div><div class="barra"><span class="n-b">Castilla-La Mancha</span><span class="pista"><i style="width: calc(87.27% - 7.8543rem);"></i><b>32.384&nbsp;€<small>+287</small></b></span></div><div class="barra"><span class="n-b">Andalucía</span><span class="pista"><i style="width: calc(87.03% - 7.8327rem);"></i><b>32.292&nbsp;€<small>+195</small></b></span></div><div class="barra"><span class="n-b">Galicia</span><span class="pista"><i style="width: calc(86.53% - 7.7877rem);"></i><b>32.107&nbsp;€<small>+10</small></b></span></div><div class="barra yo"><span class="n-b">Madrid</span><span class="pista"><i style="width: calc(86.5% - 7.785rem);"></i><b>32.097&nbsp;€</b></span></div><div class="barra"><span class="n-b">Comunitat Valenciana</span><span class="pista"><i style="width: calc(84.98% - 7.6482rem);"></i><b>31.532&nbsp;€<small>−565</small></b></span></div><div class="barra"><span class="n-b">Aragón</span><span class="pista"><i style="width: calc(84.38% - 7.5942rem);"></i><b>31.309&nbsp;€<small>−788</small></b></span></div><div class="barra"><span class="n-b">Cataluña</span><span class="pista"><i style="width: calc(83.47% - 7.5123rem);"></i><b>30.973&nbsp;€<small>−1.124</small></b></span></div><div class="barra"><span class="n-b">Extremadura</span><span class="pista"><i style="width: calc(82.79% - 7.4511rem);"></i><b>30.720&nbsp;€<small>−1.377</small></b></span></div></div>
+    <p class="fuente">Profesor de Secundaria con diez años de servicio, 2026. Sueldos de <a href="https://ugt-sp.es/wp-content/uploads/boletin-retribuciones-profesorado-comparativa-europa-2026_web-1.pdf">UGT</a>; el neto es un cálculo propio. El coste de la vida no está incluido.</p>
+    <details class="ficha"><summary>Datos y método</summary><div>
+      <div class="tabla" data-t="comunidades"><table><thead><tr><th scope="col">Comunidad</th><th class="num" scope="col">10 años, al mes</th><th class="num" scope="col">15 años</th><th class="num" scope="col">Máximo</th><th class="num" scope="col">Neto al año, 10 años</th></tr></thead><tbody><tr><th scope="row">Ceuta y Melilla</th><td class="num">4.114,44&nbsp;€</td><td class="num">4.442,41&nbsp;€</td><td class="num">5.486,96&nbsp;€</td><td class="num">Sin calcular</td></tr><tr><th scope="row">País Vasco</th><td class="num">3.728,74&nbsp;€</td><td class="num">3.856,48&nbsp;€</td><td class="num">4.345,31&nbsp;€</td><td class="num">37.106&nbsp;€</td></tr><tr><th scope="row">Illes Balears</th><td class="num">3.502,65&nbsp;€</td><td class="num">3.768,70&nbsp;€</td><td class="num">4.487,92&nbsp;€</td><td class="num">34.271&nbsp;€</td></tr><tr><th scope="row">Canarias</th><td class="num">3.387,99&nbsp;€</td><td class="num">3.635,42&nbsp;€</td><td class="num">4.554,71&nbsp;€</td><td class="num">33.665&nbsp;€</td></tr><tr><th scope="row">Región de Murcia</th><td class="num">3.385,37&nbsp;€</td><td class="num">3.581,04&nbsp;€</td><td class="num">4.229,66&nbsp;€</td><td class="num">33.611&nbsp;€</td></tr><tr><th scope="row">Castilla y León</th><td class="num">3.385,12&nbsp;€</td><td class="num">3.491,90&nbsp;€</td><td class="num">4.134,43&nbsp;€</td><td class="num">33.496&nbsp;€</td></tr><tr><th scope="row">Asturias</th><td class="num">3.369,79&nbsp;€</td><td class="num">3.822,29&nbsp;€</td><td class="num">4.469,31&nbsp;€</td><td class="num">33.215&nbsp;€</td></tr><tr><th scope="row">Cantabria</th><td class="num">3.334,63&nbsp;€</td><td class="num">3.533,62&nbsp;€</td><td class="num">4.194,52&nbsp;€</td><td class="num">33.185&nbsp;€</td></tr><tr><th scope="row">La Rioja</th><td class="num">3.314,39&nbsp;€</td><td class="num">3.514,90&nbsp;€</td><td class="num">4.181,52&nbsp;€</td><td class="num">33.184&nbsp;€</td></tr><tr><th scope="row">Castilla-La Mancha</th><td class="num">3.272,72&nbsp;€</td><td class="num">3.473,96&nbsp;€</td><td class="num">4.136,50&nbsp;€</td><td class="num">32.384&nbsp;€</td></tr><tr><th scope="row">Navarra</th><td class="num">3.266,57&nbsp;€</td><td class="num">3.691,27&nbsp;€</td><td class="num">4.355,48&nbsp;€</td><td class="num">Sin calcular</td></tr><tr><th scope="row">Andalucía</th><td class="num">3.243,63&nbsp;€</td><td class="num">3.449,92&nbsp;€</td><td class="num">4.123,72&nbsp;€</td><td class="num">32.292&nbsp;€</td></tr><tr><th scope="row">Galicia</th><td class="num">3.211,51&nbsp;€</td><td class="num">3.433,51&nbsp;€</td><td class="num">4.189,16&nbsp;€</td><td class="num">32.107&nbsp;€</td></tr><tr class="yo"><th scope="row">Madrid</th><td class="num">3.168,24&nbsp;€</td><td class="num">3.392,72&nbsp;€</td><td class="num">4.147,72&nbsp;€</td><td class="num">32.097&nbsp;€</td></tr><tr><th scope="row">Comunitat Valenciana</th><td class="num">3.146,89&nbsp;€</td><td class="num">3.389,65&nbsp;€</td><td class="num">4.133,25&nbsp;€</td><td class="num">31.532&nbsp;€</td></tr><tr><th scope="row">Aragón</th><td class="num">3.129,30&nbsp;€</td><td class="num">3.350,61&nbsp;€</td><td class="num">4.037,54&nbsp;€</td><td class="num">31.309&nbsp;€</td></tr><tr><th scope="row">Cataluña</th><td class="num">3.126,26&nbsp;€</td><td class="num">3.367,58&nbsp;€</td><td class="num">4.153,62&nbsp;€</td><td class="num">30.973&nbsp;€</td></tr><tr><th scope="row">Extremadura</th><td class="num">3.079,41&nbsp;€</td><td class="num">3.272,14&nbsp;€</td><td class="num">3.909,84&nbsp;€</td><td class="num">30.720&nbsp;€</td></tr></tbody></table></div>
+      <p>UGT da el sueldo mensual sin pagas extra. Para el neto supongo extras como las de Madrid y el IRPF de una persona soltera y sin hijos en cada comunidad. Faltan Navarra, que tiene su propio IRPF, y Ceuta y Melilla, con complementos de residencia.</p>
+    </div></details>
+  </div>
 </section>
 
-<section class="seccion" id="paises" aria-labelledby="t-paises">
-  <div class="cab-seccion">
-    <h2 id="t-paises">En España, el sueldo docente supera la media de la OCDE y la de la UE</h2>
-    <p id="ocde-texto">En dólares de igual poder de compra, el sueldo reglamentario del profesorado de secundaria en España es un 31&nbsp;% mayor que la media de la OCDE al empezar, un 12&nbsp;% mayor a los 15 años y un 16&nbsp;% mayor al máximo de la escala. Frente a la media de la UE, la ventaja es algo mayor.</p>
+<section class="bloque dos" id="paises" aria-labelledby="t-paises">
+  <div>
+    <h2 id="t-paises">El sueldo docente en España supera la media de la OCDE</h2>
+    <p class="dicho">Un <span data-c="oc0">31&nbsp;%</span> al empezar y un <span data-c="oc1">12&nbsp;%</span> a los quince años. Eso sí, para llegar al máximo hacen falta 39 años.</p>
   </div>
-  <figure class="figura" id="fig-ocde">
-    <figcaption>
-      <h3>Sueldo reglamentario del profesorado de secundaria superior, 2025</h3>
-      <p class="sub">Dólares estadounidenses convertidos con paridades de poder adquisitivo</p>
-    </figcaption>
-    <ul class="leyenda" aria-hidden="true"><li><i class="sw redondo s1"></i>España</li><li><i class="sw redondo g1"></i>Media de la OCDE</li><li><i class="sw redondo g2"></i>Media de la UE (25 países)</li></ul>
-    <div class="grafico"><div class="puntos"></div></div>
-    <div class="tabla-alt" hidden></div>
-    <div class="pie-figura">
-      <p class="nota">Centros públicos, cualificación más habitual. Fuente: <a href="https://www.oecd.org/en/publications/2026/09/education-at-a-glance-2026_3bce4131/full-report/how-much-are-teachers-and-school-heads-paid_a6233c97.html">OCDE, Education at a Glance 2026</a>, tabla D3.1.</p>
-      <button class="ver-tabla" type="button" aria-pressed="false">Ver los datos</button>
-    </div>
-  </figure>
-  <aside class="ojo">
-    <p><strong>Para comparar bien.</strong></p>
-    <ul>
-      <li>Es la media de España, no la de Madrid, que está por debajo de la media de las comunidades.</li>
-      <li>En España se tardan <span data-cifra="aniosMaximo">39</span> años en llegar al máximo de la escala, según UGT con datos de Eurydice, y el sueldo crece poco en los primeros años.</li>
-      <li>La OCDE compara también el sueldo docente con el de otros titulados del mismo país: de media, los docentes ganan entre el 87 y el 95&nbsp;% que ellos. Para España no hay ese dato.</li>
-    </ul>
-  </aside>
+  <div>
+    <p class="titulo-g">Sueldo anual en secundaria, pública, 2025 <small>Dólares con el mismo poder de compra</small></p>
+    <div class="escala" data-g="ocdeSueldos"><div class="escala-f" role="img" aria-label="Al empezar: España, 66.772&nbsp;$; OCDE, 51.155&nbsp;$"><span>Al empezar</span><div class="raya"><i class="o" style="left: 11.1909%;"></i><b class="o" style="left: 11.1909%;">51.155&nbsp;$</b><i class="es" style="left: 39.5855%;"></i><b class="es" style="left: 39.5855%; top: -0.55rem;">66.772&nbsp;$</b></div></div><div class="escala-f" role="img" aria-label="A los 15 años: España, 77.440&nbsp;$; OCDE, 68.928&nbsp;$"><span>A los 15 años</span><div class="raya"><i class="o" style="left: 43.5055%;"></i><b class="o" style="left: 43.5055%;">68.928&nbsp;$</b><i class="es" style="left: 58.9818%;"></i><b class="es" style="left: 58.9818%; top: -0.55rem;">77.440&nbsp;$</b></div></div><div class="escala-f" role="img" aria-label="Al máximo: España, 95.292&nbsp;$; OCDE, 82.451&nbsp;$"><span>Al máximo</span><div class="raya"><i class="o" style="left: 68.0927%;"></i><b class="o" style="left: 68.0927%;">82.451&nbsp;$</b><i class="es" style="left: 91.44%;"></i><b class="es" style="left: 91.44%; top: -0.55rem;">95.292&nbsp;$</b></div></div></div>
+    <ul class="leyenda"><li class="es">España</li><li class="o">Media de la OCDE</li></ul>
+    <p class="fuente">OCDE, <a href="https://www.oecd.org/en/publications/2026/09/education-at-a-glance-2026_3bce4131/full-report/how-much-are-teachers-and-school-heads-paid_a6233c97.html">Education at a Glance 2026</a>. Es la media de España; Madrid está por debajo.</p>
+  </div>
 </section>
 
-<section class="seccion" id="redes" aria-labelledby="t-redes">
-  <div class="cab-seccion">
-    <h2 id="t-redes">Frente a la concertada y la privada: sueldo parecido o mayor, y menos clases</h2>
-    <p>Un profesor de FP sin antigüedad en 2026, en las tres redes.</p>
+<section class="bloque" id="redes" aria-labelledby="t-redes">
+  <h2 id="t-redes">Parecido a la concertada y más que la privada, con menos clases</h2>
+  <div class="cuerpo lado">
+    <div><p class="titulo-g">Bruto fijo al mes <small>Profesor de FP sin antigüedad, 2026</small></p><div class="barras" data-g="redesSueldo"><div class="barra yo"><span class="n-b">Pública</span><span class="pista"><i style="width: calc(100% - 5.2rem);"></i><b>2.915&nbsp;€</b></span></div><div class="barra"><span class="n-b">Concertada</span><span class="pista"><i style="width: calc(97.4% - 5.0648rem);"></i><b>2.839&nbsp;€</b></span></div><div class="barra"><span class="n-b">Privada</span><span class="pista"><i style="width: calc(61.53% - 3.19956rem);"></i><b>1.794&nbsp;€</b></span></div></div></div>
+    <div><p class="titulo-g">Clases a la semana <small>Con jornada completa</small></p><div class="barras" data-g="redesClases"><div class="barra yo"><span class="n-b">Pública</span><span class="pista"><i style="width: calc(70.37% - 3.65924rem);"></i><b>19</b></span></div><div class="barra"><span class="n-b">Concertada</span><span class="pista"><i style="width: calc(92.59% - 4.81468rem);"></i><b>hasta 25</b></span></div><div class="barra"><span class="n-b">Privada</span><span class="pista"><i style="width: calc(100% - 5.2rem);"></i><b>27</b></span></div></div></div>
   </div>
-  <div class="bloque-tabla tabla" role="region" aria-label="Sueldo y clases en la pública, la concertada y la privada" tabindex="0">
-    <table class="redes">
-      <caption class="vh">Sueldo y clases de un profesor de FP sin antigüedad en 2026</caption>
-      <thead><tr><th scope="col"><span class="vh">Concepto</span></th><th scope="col" class="num">Pública de Madrid</th><th scope="col" class="num">Concertada de Madrid</th><th scope="col" class="num">Privada sin concierto</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Bruto fijo al mes, sin pagas extra ni tutoría</th><td class="num" data-cifra="redesPublicaMes">2.915&nbsp;€</td><td class="num" data-cifra="redesConcertadaMes">2.839&nbsp;€</td><td class="num" data-cifra="redesPrivadaMes">1.794&nbsp;€</td></tr>
-        <tr><th scope="row">Bruto al año, sin tutoría</th><td class="num" data-cifra="redesPublicaAnio">39.745&nbsp;€</td><td class="num ajusta">No confirmado</td><td class="num" data-cifra="redesPrivadaAnio">27.765&nbsp;€</td></tr>
-        <tr><th scope="row">Clases a la semana</th><td class="num ajusta">19 periodos</td><td class="num ajusta">Hasta 25 horas</td><td class="num ajusta">27 horas</td></tr>
-      </tbody>
-    </table>
-    <p class="nota">Concertada: salario y complemento autonómico de la <a href="https://ugtspmadrid.es/wp-content/uploads/2026/05/concertada-salarios_Madrid_mayo2026.pdf">tabla de UGT Madrid de mayo de 2026</a>. Privada: <a href="https://www.boe.es/boe/dias/2024/07/26/pdfs/BOE-A-2024-15501.pdf">XII Convenio</a>, anexo III, tabla de 2026 para ciclos de grado superior; en grado medio son <span data-cifra="redesPrivadaGM">26.788&nbsp;€</span> al año. Cifras redondeadas al euro.</p>
-  </div>
-  <aside class="ojo">
-    <p><strong>Para comparar bien.</strong> En la concertada, el salario se cobra en 14 pagas, pero no he podido confirmar en cuántas se cobra el complemento autonómico, así que no doy su sueldo anual. El convenio de la privada fija un mínimo, y hay centros que pagan más. Y para entrar en la pública hay que aprobar una oposición o estar en sus listas de interinos.</p>
-  </aside>
+  <p class="fuente">Orden de nóminas, <a href="https://ugtspmadrid.es/wp-content/uploads/2026/05/concertada-salarios_Madrid_mayo2026.pdf">tabla de la concertada de Madrid</a> (UGT) y <a href="https://www.boe.es/boe/dias/2024/07/26/pdfs/BOE-A-2024-15501.pdf">convenio de la privada</a>, que es un mínimo. A la pública se entra por oposición o por la lista de interinos.</p>
 </section>
 
-<section class="seccion" id="poder-adquisitivo" aria-labelledby="t-poder">
-  <div class="cab-seccion">
-    <h2 id="t-poder">Con el sueldo de hoy se compra menos que en 2010</h2>
-    <p>Es el argumento principal de la reivindicación salarial. Según STEs-i, entre 2010 y 2024 los precios subieron un 36,4&nbsp;% y los sueldos docentes, un 14,5&nbsp;%, de media en España.</p>
+<section class="bloque dos" id="poder" aria-labelledby="t-poder">
+  <div>
+    <h2 id="t-poder">Mi puesto compra hoy menos que en 2010</h2>
+    <p class="dicho">En mayo de 2010, antes del recorte, pagaba el equivalente a <span data-c="po0">3.348&nbsp;€</span> de ahora. Contando las pagas extra, la pérdida es del <strong><span data-c="poAnio">15&nbsp;%</span></strong>.</p>
+    <p class="dicho" style="margin-top:.8rem">Casi toda viene de antes de 2015: desde entonces es de un <span data-c="po2015">2&nbsp;%</span>.</p>
   </div>
-  <figure class="figura" id="fig-poder">
-    <figcaption>
-      <h3>Subida acumulada entre 2010 y 2024</h3>
-      <p class="sub">Media estatal de maestros y profesores, según STEs-i</p>
-    </figcaption>
-    <div class="grafico"><div class="barras"></div></div>
-    <p class="nota">Fuente: STEs-i, 9 de abril de 2025, según <a href="https://www.elsaltodiario.com/educacion-publica/profesorado-espana-ha-perdido-un-22percent-poder-adquisitivo-crisis-2010">El Salto</a>.</p>
-  </figure>
-  <p id="poder-dicho">Con esas cifras, el sueldo compra hoy un 16,1&nbsp;% menos que en 2010, y recuperar lo perdido exigiría subirlo un 19,1&nbsp;%.</p>
-  <aside class="ojo">
-    <p><strong>Para comparar bien.</strong></p>
-    <ul>
-      <li>La cifra más citada, un 21,9&nbsp;%, es la resta de los dos porcentajes (36,4&nbsp;−&nbsp;14,5). La pérdida de poder de compra se calcula dividiendo: 1,145&nbsp;/&nbsp;1,364&nbsp;=&nbsp;0,839, un 16,1&nbsp;% menos.</li>
-      <li>Es una media de todo el profesorado de España. En Madrid, el sueldo de Secundaria sin antigüedad (sueldo, destino y específico) pasó de <span data-cifra="madrid2015">2.250,84&nbsp;€</span> al mes en 2015 a <span data-cifra="madrid2024">2.801,66&nbsp;€</span> en 2024, un <span data-cifra="madridSubida">24,5&nbsp;%</span> más, y ANPE Madrid sitúa la subida de los precios de la región en esos años entre el 29 y el 30&nbsp;%. Desde 2015, la pérdida en Madrid ronda el 4&nbsp;%: la mayor parte se produjo antes, con el recorte de 2010 y los años de congelación.</li>
-      <li>Elegir el año de partida cambia el resultado: 2010 es justo antes de los recortes.</li>
-    </ul>
-    <p>Fuente de Madrid: <a href="https://documentos.anpemadrid.es/docs/retribuciones/Informe_retribuciones.pdf">ANPE Madrid, informe de diciembre de 2025</a>, con las cuantías de las órdenes de nóminas.</p>
-  </aside>
+  <div>
+    <p class="titulo-g">Lo que pagaba mi puesto, en euros de hoy <small>Bruto al mes, sin antigüedad ni tutoría</small></p>
+    <div class="barras" data-g="poder"><div class="barra"><span class="n-b">Mayo de 2010<small>antes del recorte</small></span><span class="pista"><i style="width: calc(100% - 5.2rem);"></i><b>3.348&nbsp;€</b></span></div><div class="barra"><span class="n-b">Junio de 2010<small>tras el recorte</small></span><span class="pista"><i style="width: calc(95.08% - 4.94416rem);"></i><b>3.183&nbsp;€</b></span></div><div class="barra"><span class="n-b">Diciembre de 2015</span><span class="pista"><i style="width: calc(89.24% - 4.64048rem);"></i><b>2.987&nbsp;€</b></span></div><div class="barra"><span class="n-b">Diciembre de 2024</span><span class="pista"><i style="width: calc(89.28% - 4.64256rem);"></i><b>2.989&nbsp;€</b></span></div><div class="barra yo"><span class="n-b">Ahora</span><span class="pista"><i style="width: calc(87.07% - 4.52764rem);"></i><b>2.915&nbsp;€</b></span></div></div>
+    <p class="fuente">Órdenes de nóminas, <a href="https://feccoo-madrid.org/ee125f3d9288fbe95f50e3708c59b2cf000063.pdf">CCOO Madrid</a>, <a href="https://documentos.anpemadrid.es/docs/retribuciones/Informe_retribuciones.pdf">ANPE Madrid</a> e IPC nacional del INE hasta <a href="https://www.ine.es/dyngs/Prensa/IPC1126.pdf">noviembre de 2026</a>.</p>
+    <details class="ficha"><summary>Datos y método</summary><div>
+      <div class="tabla" data-t="poder"><table><thead><tr><th scope="col">Momento</th><th class="num" scope="col">Sueldo de entonces</th><th class="num" scope="col">Precios desde entonces</th><th class="num" scope="col">En euros de hoy</th></tr></thead><tbody><tr><th scope="row">Mayo de 2010</th><td class="num">2.363,18&nbsp;€</td><td class="num">+41,7&nbsp;%</td><td class="num">3.348&nbsp;€</td></tr><tr><th scope="row">Junio de 2010</th><td class="num">2.250,84&nbsp;€</td><td class="num">+41,4&nbsp;%</td><td class="num">3.183&nbsp;€</td></tr><tr><th scope="row">Diciembre de 2015</th><td class="num">2.250,84&nbsp;€</td><td class="num">+32,7&nbsp;%</td><td class="num">2.987&nbsp;€</td></tr><tr><th scope="row">Diciembre de 2024</th><td class="num">2.801,66&nbsp;€</td><td class="num">+6,7&nbsp;%</td><td class="num">2.989&nbsp;€</td></tr><tr class="yo"><th scope="row">Ahora</th><td class="num">2.914,79&nbsp;€</td><td class="num"></td><td class="num">2.915&nbsp;€</td></tr></tbody></table></div>
+      <p>Desde mayo de 2010 los precios han subido un <span data-c="poPrecios">42&nbsp;%</span> y el sueldo mensual, un <span data-c="poSueldo">23&nbsp;%</span>. La pérdida se calcula dividiendo, no restando los porcentajes. En el año completo es algo mayor porque las pagas extra llevan desde 2010 un sueldo base más bajo.</p>
+      <p>El año de partida cambia el resultado: mayo de 2010 es justo antes del recorte.</p>
+    </div></details>
+  </div>
 </section>
+</div>
 </main>
+<nav aria-label="Página siguiente"><a class="siguiente" href="huelga.html"><span><small>Sigue en Huelga</small>¿Qué pide y qué ofrece cada parte?</span></a></nav>
 <footer class="pie">
-  <div class="pie-in">
-    <nav class="pie-nav" aria-label="Página anterior y siguiente"><a class="ant" href="jornada.html"><small>Anterior</small>Mi jornada</a><a class="sig" href="huelga.html"><small>Siguiente</small>La huelga, con las cifras de cada parte</a></nav>
-    <p>Datos comprobados el <span data-cifra="comprobadoTexto">19 de diciembre de 2026</span>. Si encuentras un error, puedes avisarme en el <a href="https://github.com/joseluis-m/nomina-docente-madrid/issues">repositorio</a>; los cambios quedan en <a href="fuentes.html#cambios">Qué ha cambiado</a>.</p>
-    <p>Textos, tablas, gráficos y código con licencia <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>: puedes reutilizarlos citando la fuente. La tipografía Atkinson Hyperlegible Next tiene licencia SIL Open Font. Esta web no usa cookies ni recoge datos de quien la visita.</p>
+  <div class="contenido">
+    <nav aria-label="Más"><a href="./">Inicio</a> <a href="impuestos.html#tu-recibo">Haz tu recibo</a> <a href="simulador.html">Calculadora para docentes</a> <a href="fuentes.html">Fuentes y método</a> <a href="https://github.com/joseluis-m/nomina-docente-madrid">Código</a></nav>
+    <p>Datos revisados el <span data-c="revisado">22 de diciembre de 2026</span>. ¿Has visto un error? <a href="https://github.com/joseluis-m/nomina-docente-madrid/issues/new">Dímelo y lo corrijo</a>.</p>
+    <p>Puedes reutilizar los textos, los gráficos y el código citando la fuente, con licencia <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Esta web no usa cookies ni recoge datos.</p>
   </div>
 </footer>
-<div id="tip" role="tooltip" hidden></div>
 </body>
 </html>

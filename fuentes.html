@@ -3,164 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fuentes y método: Mi nómina de profesor, euro a euro</title>
-<meta name="description" content="Por qué publico mi nómina, cómo están hechos los cálculos, sus límites, las fuentes y los datos para descargar.">
+<title>Fuentes y método | Mi nómina de profesor, euro a euro</title>
+<meta name="description" content="De dónde sale cada cifra, cómo están hechas las cuentas y cómo avisar de un error.">
 <link rel="canonical" href="https://joseluis-m.github.io/nomina-docente-madrid/fuentes.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Mi nómina de profesor, euro a euro">
-<meta property="og:title" content="Fuentes y método: Mi nómina de profesor, euro a euro">
-<meta property="og:description" content="Por qué publico mi nómina, cómo están hechos los cálculos, sus límites, las fuentes y los datos para descargar.">
+<meta property="og:title" content="Fuentes y método">
+<meta property="og:description" content="De dónde sale cada cifra, cómo están hechas las cuentas y cómo avisar de un error.">
 <meta property="og:url" content="https://joseluis-m.github.io/nomina-docente-madrid/fuentes.html">
-<meta property="og:image" content="https://joseluis-m.github.io/nomina-docente-madrid/assets/og-image.png">
+<meta property="og:image" content="https://joseluis-m.github.io/nomina-docente-madrid/img/compartir.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cuadrícula de 100 casillas de colores: de cada 100 euros que cuesta mi puesto, 57 llegan a mi cuenta.">
+<meta property="og:image:alt" content="Un recibo de 53.566 €: de cada 100 €, 57 llegan a mi cuenta y 43 son impuestos y cotizaciones.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f4f7fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161e28" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fuentes/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/estilos.css">
+<meta name="theme-color" content="#ffd931" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#20264f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/web.css">
 <script>document.documentElement.className = "con-js";</script>
 <script src="js/datos.js" defer></script>
 <script src="js/calculo.js" defer></script>
-<script src="js/comun.js" defer></script>
-<script src="js/fuentes.js" defer></script>
+<script src="js/web.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Mi nómina de profesor, euro a euro", "description": "Lo que cuesta mi puesto de profesor en la pública de Madrid, lo que se queda en impuestos y cotizaciones y lo que llega a mi cuenta. Datos de 2026 con su fuente.", "url": "https://joseluis-m.github.io/nomina-docente-madrid/", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Person", "name": "joseluis-m"}, "inLanguage": "es", "dateModified": "2026-12-22", "spatialCoverage": "Comunidad de Madrid", "temporalCoverage": "2026"}</script>
 </head>
 <body data-pagina="fuentes">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cabecera">
-  <div class="cabecera-in">
-    <a class="marca" href="./">Mi nómina de profesor</a>
-    <nav class="pestanas" aria-label="Páginas">
-      <a href="./">Resumen</a>
-      <a href="nomina.html">Nómina</a>
+<header class="cab">
+  <div class="cab-in">
+    <a class="marca" href="./"><span class="codigo" style="--n:20" aria-hidden="true"><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="t"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i></span> Mi nómina, euro a euro</a>
+    <nav aria-label="Secciones">
+      <a href="nomina.html">Sueldo</a>
       <a href="impuestos.html">Impuestos</a>
       <a href="jornada.html">Jornada</a>
-      <a href="comparaciones.html">Comparaciones</a>
+      <a href="comparaciones.html">Comparar</a>
       <a href="huelga.html">Huelga</a>
-      <a href="simulador.html">Simulador</a>
-      <a href="fuentes.html" aria-current="page">Fuentes</a>
     </nav>
   </div>
 </header>
-<main id="contenido" tabindex="-1">
-<noscript><p>Sin JavaScript se leen los textos y las cifras principales; los gráficos, los cálculos y el simulador necesitan JavaScript.</p></noscript>
-<header class="pagina-cab">
-  <h1>Fuentes y método</h1>
-  <p class="entrada">Por qué publico esto, cómo están hechos los cálculos, lo que estos datos no dicen, de dónde sale cada cifra y cómo descargarlas.</p>
-  <ul class="en-pagina">
-    <li><a href="#porque">Por qué</a></li>
-    <li><a href="#limites">Límites</a></li>
-    <li><a href="#metodo">Método</a></li>
-    <li><a href="#fuentes-lista">Fuentes</a></li>
-    <li><a href="#datos">Datos</a></li>
-    <li><a href="#cambios">Cambios</a></li>
-  </ul>
-</header>
-
-<section class="seccion" id="porque" aria-labelledby="t-porque">
-  <h2 id="t-porque">Por qué publico esto</h2>
-  <p>Trabajo en el sector público y me parece razonable que cualquiera pueda ver cuánto cuesta mi puesto, a dónde va ese dinero y cuántas horas trabajo. Cuando se habla de sueldos casi siempre se discute el bruto o el neto, y pocas veces el coste completo o los impuestos que hay por el camino.</p>
-  <p>No pretendo convencer a nadie. Creo que con los datos delante cada uno puede sacar sus propias conclusiones. La mía es que es un trabajo bien pagado y que estoy en él por vocación.</p>
-  <p class="nota">Esta es la única parte de la web con opiniones. En el resto, cada comparación lleva sus límites para que cada lector pueda juzgarla.</p>
-</section>
-
-<section class="seccion" id="limites" aria-labelledby="t-limites">
-  <h2 id="t-limites">Lo que estos datos no dicen</h2>
-  <ul class="sobrio">
-    <li>El IRPF real de cada persona depende de su situación y de las deducciones de su comunidad. El caso tipo, una persona soltera, sin hijos y menor de 65 años, sirve para comparar, no para saber lo que paga nadie en concreto.</li>
-    <li>El coste de la vida no está aquí. La vivienda, por ejemplo, cuesta muy distinto en Madrid que en otras comunidades.</li>
-    <li>Las comparaciones usan fuentes de años distintos. Cuando puedo, llevo mi sueldo al mismo año; cuando no, lo digo junto al gráfico.</li>
-    <li>El sueldo neto por comunidades es una estimación: usa los sueldos que publica UGT y supone pagas extra como las de Madrid.</li>
-    <li>Menos impuestos autonómicos son también menos ingresos para la comunidad. Si compensa o no es una cuestión de opinión.</li>
-    <li>Con los años se cobran trienios y sexenios, y hay complementos por cargos y programas. Mi nómina no tiene ninguno; el <a href="simulador.html">simulador</a> los incluye.</li>
-    <li>Las 7&nbsp;h 30&nbsp;min semanales fuera del centro son las que fija la norma. Lo que cada docente dedica de verdad cambia mucho; las horas declaradas en encuestas están en <a href="jornada.html#comparada">Mi jornada</a>.</li>
-    <li>Las cifras de la huelga cambian casi a diario. Las de esta web son las publicadas hasta el <span data-cifra="comprobadoTexto">19 de diciembre de 2026</span>.</li>
-  </ul>
-</section>
-
-<section class="seccion" id="metodo" aria-labelledby="t-metodo">
-  <h2 id="t-metodo">Cómo están hechos los cálculos</h2>
-  <details class="mas" open>
-    <summary>La nómina y el año completo</summary>
-    <div class="dentro">
-      <p>El año completo son doce nóminas y dos pagas extra. Cada paga extra suma el sueldo reducido que fija la norma para esas pagas, los trienios de paga extra, el complemento de destino y una mensualidad del complemento específico, con sus componentes de formación y de cargo. La productividad por tutoría no entra en las pagas extra.</p>
-      <p>Cuento el año como si fuera tutor los doce meses, con septiembre y junio dobles y sin julio ni agosto. Las cotizaciones se calculan mes a mes, sobre una base que suma al sueldo del mes la parte proporcional de las pagas extra, con los tipos de un interino del Régimen General.</p>
-    </div>
-  </details>
-  <details class="mas">
-    <summary>La retención y el IRPF</summary>
-    <div class="dentro">
-      <p>La retención sigue el algoritmo de la Agencia Tributaria para 2026, que trunca el tipo a dos decimales: sale un <span data-cifra="tipoRetExacto">19,586&nbsp;%</span> y se aplica un <span data-cifra="tipoRet">19,58&nbsp;%</span>. El IRPF del año resta al bruto un 6,5&nbsp;% de cotizaciones y 2.000&nbsp;€ de gastos y aplica la escala estatal y la de cada comunidad, como el informe del Consejo General de Economistas, con el que coincide al céntimo en las comunidades que no han cambiado su escala en 2026. Más detalle en <a href="impuestos.html#calculo">Impuestos</a>.</p>
-    </div>
-  </details>
-  <details class="mas">
-    <summary>Las comparaciones</summary>
-    <div class="dentro">
-      <ul class="sobrio">
-        <li><strong>Con el INE.</strong> Paso mi sueldo de 2026 a las cuantías de 2024 deshaciendo las subidas estatales de 2025 (2,5&nbsp;%) y 2026 (1,5&nbsp;%), que son las únicas que ha habido en esas cuantías.</li>
-        <li><strong>Con otras comunidades.</strong> Sueldo bruto anual = 14 veces el sueldo mensual que publica UGT menos la rebaja del sueldo y los trienios en las pagas extra, que es estatal. Neto = bruto menos un 6,5&nbsp;% de cotizaciones y el IRPF del caso tipo de cada comunidad.</li>
-        <li><strong>Con la OCDE.</strong> Cuña fiscal: mi IRPF del caso tipo y las cotizaciones de los dos lados, divididos entre el coste del puesto. Para situarla, interpolo en línea recta los valores de España entre el 100 y el 167&nbsp;% del salario medio.</li>
-        <li><strong>Poder adquisitivo.</strong> Pérdida = 1 − (1 + subida del sueldo) / (1 + subida de los precios).</li>
-      </ul>
-    </div>
-  </details>
-  <p class="nota">Todo el código es abierto y está en el <a href="https://github.com/joseluis-m/nomina-docente-madrid">repositorio</a>. Los datos están en un solo archivo, <code>js/datos.js</code>, y los cálculos, en <code>js/calculo.js</code>.</p>
-</section>
-
-<section class="seccion" id="fuentes-lista" aria-labelledby="t-fuentes">
-  <h2 id="t-fuentes">Fuentes</h2>
-  <ul class="sobrio fuentes">
-    <li><strong>Sueldo.</strong> Mis nóminas de <span data-cifra="nominasTexto">septiembre a noviembre de 2026</span>, que no publico porque contienen datos personales. Sus cuantías coinciden con la <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2026/02/09/BOCM-20260209-6.PDF">Orden de 3 de febrero de 2026</a> de la Comunidad de Madrid sobre nóminas, anexos I y II. Subidas: <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-24445">Real Decreto-ley 14/2025</a> y <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24119">Real Decreto-ley 37/2026</a>. Estructura del sueldo: artículos 22 a 25 del <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11719">Estatuto Básico del Empleado Público</a>.</li>
-    <li><strong>Cotizaciones.</strong> <a href="https://www.boe.es/eli/es/o/2026/03/30/pjc297">Orden PJC/297/2026</a>, de cotización a la Seguridad Social para 2026.</li>
-    <li><strong>Retención.</strong> <a href="https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/Algoritmo%20Retenciones-2026_10sept.pdf">Algoritmo de cálculo del tipo de retención de 2026</a> y <a href="https://sede.agenciatributaria.gob.es/static_files/common/internet/dep/aplicaciones/modelos/rw/retenciones2026.pdf">cuadro de tipos de 2026</a>, de la Agencia Tributaria. La Palma: <a href="https://sede.agenciatributaria.gob.es/Sede/irpf/novedades-impuesto/novedades-normativa-2026/principales-novedades-tributarias-introducidas-real-septiembre_.html">novedades del Real Decreto-ley 23/2026</a>.</li>
-    <li><strong>IRPF.</strong> Escalas y mínimos del <a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c15-calculo-impuesto-determinacion-cuotas-integras/gravamen-base-liquidable-general/gravamen-autonomico.html">Manual práctico de Renta 2025</a> y de <a href="https://www.hacienda.gob.es/sgfal/financiacionterritorial/autonomica/capitulo-i-tributacion-autonomica-2026.pdf">Tributación autonómica. Medidas 2026</a>, del Ministerio de Hacienda; <a href="https://www.boe.es/eli/es-vc/l/2026/07/31/5">Ley 5/2026</a> de la Comunitat Valenciana y <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-17839">Ley 2/2026</a> de Extremadura. Galicia: rebaja aprobada con los presupuestos de 2027, según <a href="https://www.democrata.es/galicia/el-ppdeg-saca-adelante-en-solitario-la-ley-de-acompanamiento-salvo-el-pacto-lingueistico/">Demócrata</a> y la <a href="https://www.xunta.gal/documents/35297/43087/161026+REFERENCIA.pdf?version=1.0">referencia del Consello de la Xunta</a>. Contraste: <a href="https://multimedia2.coev.com/pdfs/panorama-fiscalidad2026.pdf">Panorama de la fiscalidad autonómica y foral 2026</a>, del Consejo General de Economistas. País Vasco: <a href="https://dfb.microsoftcrmportals.com/es-ES/Articulo/?Code=KA-01877">Diputación Foral de Bizkaia</a> y <a href="https://www.bbva.es/content/dam/public-web/bbvaes/documents/productos/banca-privada/Nota-Novedades-Fiscales-Bizkaia-mayo-2025.pdf">nota de BBVA sobre la reforma de 2025</a>.</li>
-    <li><strong>Horario.</strong> Mi horario en Raíces. <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2025/05/08/BOCM-20250508-3.PDF">Acuerdo de 23 de abril de 2025</a>, <a href="https://www.comunidad.madrid/docs/2026-07/instrucciones-inicio-de-curso-2026-2027.pdf?VersionId=_c5Q9Tfeyrrw4858fl2O5svnHcAVLidV">instrucciones de inicio del curso 2026-2027</a>, apartados 3.5, 6.1.3 y 7.7, y <a href="https://www.comunidad.madrid/docs/assets/2025/08/06/rh20_nota_aclatatoria_20250806.pdf">nota aclaratoria de 2025</a>. Convenios de la <a href="https://www.boe.es/boe/dias/2024/07/26/pdfs/BOE-A-2024-15501.pdf">privada</a> (art. 28) y de la <a href="https://www.boe.es/boe/dias/2021/09/27/pdfs/BOE-A-2021-15665.pdf">concertada</a> (art. 27).</li>
-    <li><strong>Otros asalariados.</strong> <a href="https://www.ine.es/dyngs/Prensa/EAES2024.htm">INE, Encuesta Anual de Estructura Salarial 2024</a>: medias por comunidad, por actividad y por grupo de ocupación.</li>
-    <li><strong>Otras comunidades.</strong> Con 10 años de servicio, informe de UGT Servicios Públicos de mayo de 2026, según <a href="https://www.aprendemas.com/es/blog/mundo-educativo/cuanto-gana-un-profesor-en-espana-la-brecha-con-europa-198555">Aprendemas</a>; sin antigüedad, <a href="https://ugt-sp.es/wp-content/uploads/boletin-retribuciones-docentes-2025-web.pdf">Retribuciones docentes en la enseñanza pública 2025</a>, de UGT. Años hasta el máximo: <a href="https://ugt-sp.es/wp-content/uploads/resumen-ejecutivo-salario-profesorado-26_final.pdf">resumen ejecutivo de UGT de 2026</a>.</li>
-    <li><strong>Otros países.</strong> OCDE, Education at a Glance 2026: <a href="https://www.oecd.org/en/publications/2026/09/education-at-a-glance-2026_3bce4131/full-report/how-much-are-teachers-and-school-heads-paid_a6233c97.html">sueldos</a>, <a href="https://www.oecd.org/en/publications/2026/09/education-at-a-glance-2026_3bce4131/full-report/how-much-time-do-teachers-spend-teaching-and-working_b28a280b.html">horas</a> y <a href="https://www.oecd.org/es/publications/education-at-a-glance-2026_c0e523a9-en/espana_3d2922bb-es">nota de España</a>, con los datos de PIAAC; <a href="https://www.oecd.org/en/publications/taxing-wages-2026_3a5169ef-en/full-report/effective-tax-rates-on-labour-income-in-2025_b7bb1854.html">OCDE, Taxing Wages 2026</a>, tabla 3.1.</li>
-    <li><strong>Concertada y privada.</strong> <a href="https://ugtspmadrid.es/wp-content/uploads/2026/05/concertada-salarios_Madrid_mayo2026.pdf">Tabla de la concertada de Madrid</a>, de UGT, mayo de 2026, y XII Convenio de la privada, anexo III.</li>
-    <li><strong>Poder adquisitivo.</strong> STEs-i, según <a href="https://www.elsaltodiario.com/educacion-publica/profesorado-espana-ha-perdido-un-22percent-poder-adquisitivo-crisis-2010">El Salto</a>; <a href="https://documentos.anpemadrid.es/docs/retribuciones/Informe_retribuciones.pdf">informe de retribuciones de ANPE Madrid</a>, diciembre de 2025; <a href="https://www.ine.es/dyngs/Prensa/IPC1126.pdf">IPC de noviembre de 2026</a>, del INE.</li>
-    <li><strong>Complementos.</strong> Anexos de la orden de nóminas de 2026, contrastados con las tablas de <a href="https://documentos.anpemadrid.es/retribuciones_26.pdf">ANPE Madrid</a>, <a href="https://stemstes.org/wp-content/uploads/2026/02/RETRIBUCIONES-BASICAS-2026.pdf">STEM</a> y <a href="https://www.csit.es/CSIT/DescargarAdjunto?cdContenido=29399&amp;dsNombreAdjunto=4527934_2026_docentesMadrid.pdf&amp;cdTipoAdjunto=1">CSIT Unión Profesional</a>; <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2022/03/07/BOCM-20220307-3.PDF">Orden de 18 de febrero de 2022</a> sobre productividades y su <a href="https://bocm.es/boletin/CM_Orden_BOCM/2024/11/28/BOCM-20241128-4.PDF">modificación de 2024</a>; trienios y sexenios del personal interino según la <a href="https://sede.comunidad.madrid/autorizaciones-licencias-permisos-carnes/trienios-funcionarios-interinos-no-univ">Comunidad</a> y <a href="https://anpemadrid.es/web/51/reconocimientos+trienios+y+sexenios+interinos">ANPE Madrid</a>; <a href="https://sede.comunidad.madrid/ayudas-becas-subvenciones/ayudas-gastos-desplazamiento-2026">ayudas al desplazamiento</a>; <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2020/04/27/BOCM-20200427-2.PDF">acreditación de competencias</a>; <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2022/03/31/BOCM-20220331-7.PDF">tribunales</a> y <a href="https://bocm.es/boletin/CM_Orden_BOCM/2026/06/04/BOCM-20260604-9.PDF">resoluciones de 2026</a>.</li>
-    <li><strong>Huelga.</strong> <a href="https://cgtmadrid-ensenanza.org/wp-content/uploads/2026/08/TABLA-REIVINDICATIVA-HUELGA-INDEFINIDA-14-OCTUBRE-2026.pdf">Tabla reivindicativa</a>; <a href="https://laadministracionaldia.inap.es/noticia.asp?id=1521108">carrera profesional</a>; <a href="https://www.comunidad.madrid/node/119083">número de docentes</a>; postura de la Consejería según <a href="https://www.vozpopuli.com/espana/madrid/las-irrealizables-exigencias-de-la-huelga-educativa-dejarian-a-282000-ninos-sin-plaza-escolar-y-quebrarian-madrid.html">Vozpópuli</a>; diferencia con el País Vasco según <a href="https://www.elsaltodiario.com/comunidad-madrid/comunidad-educativa-madrilena-calienta-motores-huelga-indefinida-una-jornada-protesta">El Salto</a>.</li>
-  </ul>
-</section>
-
-<section class="seccion" id="datos" aria-labelledby="t-datos">
-  <h2 id="t-datos">Los datos, para reutilizarlos</h2>
-  <p>Puedes descargar las cifras de esta web y usarlas como quieras, citando la fuente.</p>
-  <div class="descargas">
-    <button type="button" class="boton" data-descarga="nomina">Nómina de 2026, línea a línea (CSV)</button>
-    <button type="button" class="boton" data-descarga="irpf">IRPF por comunidad (CSV)</button>
-    <button type="button" class="boton" data-descarga="ccaa">Sueldo neto por comunidad (CSV)</button>
-    <button type="button" class="boton" data-descarga="todo">Todos los datos y parámetros (JSON)</button>
+<main id="contenido">
+<div class="mesa"><div class="mesa-in" style="padding-bottom:clamp(2rem,5vw,3.4rem)">
+  <h1>De dónde sale cada cifra</h1>
+  <p class="entrada">Normas publicadas, estadísticas oficiales, tablas de los sindicatos y mis nóminas. Revisado el <span data-c="revisado">22 de diciembre de 2026</span>.</p>
+</div></div>
+<div class="contenido">
+<section class="bloque dos" aria-labelledby="t-error">
+  <h2 id="t-error">¿Has visto un error?</h2>
+  <div>
+    <p class="dicho">Dímelo y lo corrijo. Puedes <a href="https://github.com/joseluis-m/nomina-docente-madrid/issues/new">escribirme en GitHub</a> con la cifra y la fuente.</p>
+    <p class="botones con-js-solo"><button type="button" class="boton" id="descargar">Descargar todos los datos</button> <button type="button" class="boton claro" id="citar">Copiar la cita</button></p>
   </div>
-  <h3 id="citar">Cómo citar esta web</h3>
-  <p class="cita" id="cita">«Mi nómina de profesor, euro a euro», de joseluis-m, https://joseluis-m.github.io/nomina-docente-madrid/, con licencia CC BY 4.0. Datos comprobados el 19 de diciembre de 2026.</p>
-  <button type="button" class="boton-texto" id="copiar-cita">Copiar la cita</button>
 </section>
 
-<section class="seccion" id="cambios" aria-labelledby="t-cambios">
-  <h2 id="t-cambios">Qué ha cambiado</h2>
-  <p>Corrijo la web cuando encuentro un error o cambia la normativa. Estos son los cambios de la última revisión, del <span data-cifra="comprobadoTexto">19 de diciembre de 2026</span>. El historial completo está en el <a href="https://github.com/joseluis-m/nomina-docente-madrid/blob/main/CHANGELOG.md">registro de cambios</a>.</p>
-  <ul class="sobrio">
-    <li><strong>Comparaciones más justas.</strong> Mi sueldo se compara con el INE en el mismo año, 2024, y también con los profesionales titulados. Las comunidades se comparan con sueldo e IRPF a la vez, en euros al año y con datos de 2026. La cuña fiscal se compara al mismo nivel de sueldo. Las horas de clase de España se comparan con la OCDE y con la UE.</li>
-    <li><strong>Huelga.</strong> Las propuestas de cada parte, en las mismas unidades. El coste de la subida de 600&nbsp;€ se compara con cotizaciones incluidas, como la cifra de la Consejería. El 21,9&nbsp;% de poder adquisitivo se atribuye a STEs-i y se calcula también como cociente: 16,1&nbsp;%.</li>
-    <li><strong>Jornada.</strong> He quitado una valoración personal sobre la carga de los periodos complementarios y he añadido las horas que declaran los docentes en la encuesta PIAAC.</li>
-    <li><strong>Nueva estructura.</strong> Ocho páginas con un resumen visual en la portada. Los enlaces antiguos llevan a la página nueva.</li>
-    <li><strong>Accesibilidad.</strong> Cada elemento de los gráficos se describe a los lectores de pantalla, las tablas tienen cabeceras de fila y los ejes y las tablas se leen bien en el móvil.</li>
-  </ul>
+<section class="bloque dos" id="metodo" aria-labelledby="t-metodo">
+  <h2 id="t-metodo">Cómo están hechas las cuentas</h2>
+  <div>
+    <details class="ficha"><summary>Mi nómina y el año completo</summary><div>
+      <p>El año son doce nóminas y dos pagas extra, como tutor de un grupo y con las cuantías de 2026. El cálculo coincide al céntimo con mis nóminas de septiembre a diciembre: sueldo, tutoría, cotizaciones y paga extra.</p>
+      <p>La extra de diciembre se cobra en proporción a los días trabajados entre el 1 de junio y el 30 de noviembre: <span data-c="extra">2.383,60&nbsp;€</span> × 91 ÷ 183 = <span data-c="extraDic">1.185,29&nbsp;€</span>.</p>
+    </div></details>
+    <details class="ficha"><summary>El IRPF</summary><div>
+      <p>Es el de una persona soltera, sin hijos y menor de 65 años que trabaja el año entero. La retención sigue el algoritmo de la Agencia Tributaria: <span data-c="retencion">19,58&nbsp;%</span> del bruto. Al hacer la declaración, en Madrid se recuperan <span data-c="devolucion">546&nbsp;€</span>, porque su escala es más baja que la que usa la retención.</p>
+      <p>Mis nóminas de 2026 llevan una retención menor que esa, porque empecé en septiembre y solo se cuenta lo que me pagan en el año. La diferencia no se perdona: se ajusta en la declaración.</p>
+    </div></details>
+    <details class="ficha"><summary>El IVA</summary><div>
+      <p>Aplico al coste del puesto la parte media que se llevan los impuestos indirectos (IVA, transmisiones y especiales) en la renta bruta de los hogares españoles: un 5,9&nbsp;% en 2023, según FEDEA. Lo que paga cada persona depende de cuánto gasta y en qué.</p>
+    </div></details>
+    <details class="ficha"><summary>Las comparaciones</summary><div>
+      <p>Para comparar con 2025 paso mi sueldo a las cuantías de ese año: 3.333&nbsp;€ al mes con las extras repartidas. El coste laboral es la media de los cuatro últimos trimestres, porque las pagas extra lo suben en dos de ellos.</p>
+      <p>Para otras comunidades uso los sueldos de UGT con diez años de servicio, supongo pagas extra como las de Madrid y resto el IRPF de cada una.</p>
+      <p>Para el poder de compra uso el IPC nacional. El de noviembre de 2026 sale de sumar un 4,0&nbsp;% al de un año antes, que es la variación que publica el INE.</p>
+    </div></details>
+    <details class="ficha"><summary>Lo que estos datos no dicen</summary><div><ul>
+      <li>Lo que paga de IRPF cada persona, que depende de su familia y de sus deducciones.</li>
+      <li>Lo que cuesta vivir en cada sitio. La vivienda es mucho más cara en Madrid que en otras comunidades.</li>
+      <li>Las horas que cada docente dedica de verdad fuera del centro.</li>
+      <li>Lo que se cobra con los años: mi nómina es la de alguien que empieza. Para lo demás está la <a href="simulador.html">calculadora</a>.</li>
+    </ul></div></details>
+  </div>
 </section>
+
+<section class="bloque dos" aria-labelledby="t-fuentes">
+  <h2 id="t-fuentes">Fuentes</h2>
+  <div class="lista-f">
+    <div><h3>Mi nómina</h3><p>Mis nóminas de septiembre a diciembre de 2026, que no publico porque llevan datos personales. <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2026/02/09/BOCM-20260209-6.PDF">Orden de nóminas de 2026</a> de la Comunidad de Madrid. <a href="https://www.boe.es/eli/es/o/2026/03/30/pjc297">Orden de cotización de 2026</a>. Subidas: reales decretos-ley <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-24445">14/2025</a> y <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24119">37/2026</a>.</p></div>
+    <div><h3>Impuestos</h3><p><a href="https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/Algoritmo%20Retenciones-2026_10sept.pdf">Algoritmo de retenciones de 2026</a> y <a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c15-calculo-impuesto-determinacion-cuotas-integras/gravamen-base-liquidable-general/gravamen-autonomico.html">Manual de Renta</a>, de la Agencia Tributaria. <a href="https://www.hacienda.gob.es/sgfal/financiacionterritorial/autonomica/capitulo-i-tributacion-autonomica-2026.pdf">Tributación autonómica 2026</a>, del Ministerio de Hacienda. Rebajas de diciembre: <a href="https://www.galiciapress.es/articulo/politica-galicia/2026-12-14/6131757-parlamento-gallego-aprueba-ley-acompanamiento-2027">Galicia</a>, <a href="https://www.eldiario.es/canariasahora/economia/parlamento-aprueba-presupuestos-canarias-recogen-ano-rebaja-igic-prometida-cc-pp_1_13751574.html">Canarias</a> y <a href="https://www.ultimahora.es/noticias/comunidades/2026/12/22/2775201/aprobado-presupuesto-andaluz-2027-primero-del-gobierno-vox-rechazo-izquierda.html">Andalucía</a>. <a href="https://documentos.fedea.net/pubs/eee/2026/eee2026-13.pdf">FEDEA, impuestos y prestaciones de los hogares en 2023</a>. <a href="https://www.oecd.org/en/publications/taxing-wages-2026_3a5169ef-en/full-report/effective-tax-rates-on-labour-income-in-2025_b7bb1854.html">OCDE, Taxing Wages 2026</a>.</p></div>
+    <div><h3>Jornada</h3><p><a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2025/05/08/BOCM-20250508-3.PDF">Acuerdo de 23 de abril de 2025</a> e <a href="https://www.comunidad.madrid/docs/2026-07/instrucciones-inicio-de-curso-2026-2027.pdf?VersionId=_c5Q9Tfeyrrw4858fl2O5svnHcAVLidV">instrucciones del curso 2026-2027</a>. Convenios de la <a href="https://www.boe.es/boe/dias/2024/07/26/pdfs/BOE-A-2024-15501.pdf">privada</a> y de la <a href="https://www.boe.es/boe/dias/2021/09/27/pdfs/BOE-A-2021-15665.pdf">concertada</a>. OCDE, <a href="https://www.oecd.org/en/publications/2026/09/education-at-a-glance-2026_3bce4131/full-report/how-much-time-do-teachers-spend-teaching-and-working_b28a280b.html">horas de clase</a> y <a href="https://www.oecd.org/es/publications/education-at-a-glance-2026_c0e523a9-en/espana_3d2922bb-es">nota de España</a>.</p></div>
+    <div><h3>Comparaciones</h3><p>INE: <a href="https://www.ine.es/dyngs/Prensa/dsEPA2025.htm">salarios de 2025</a>, <a href="https://www.ine.es/dyngs/Prensa/ETCL3T26.htm">coste laboral</a> e <a href="https://www.ine.es/dyngs/Prensa/IPC1126.pdf">IPC</a>. UGT: <a href="https://ugt-sp.es/wp-content/uploads/boletin-retribuciones-profesorado-comparativa-europa-2026_web-1.pdf">sueldos docentes de 2026</a> y <a href="https://ugtspmadrid.es/wp-content/uploads/2026/05/concertada-salarios_Madrid_mayo2026.pdf">concertada de Madrid</a>. OCDE: <a href="https://www.oecd.org/en/publications/2026/09/education-at-a-glance-2026_3bce4131/full-report/how-much-are-teachers-and-school-heads-paid_a6233c97.html">sueldos docentes</a>. Sueldo de 2010: <a href="https://feccoo-madrid.org/ee125f3d9288fbe95f50e3708c59b2cf000063.pdf">CCOO Madrid</a> y <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2010-15030">Ley 4/2010</a>. Sueldo de 2015: <a href="https://documentos.anpemadrid.es/docs/retribuciones/Informe_retribuciones.pdf">ANPE Madrid</a>.</p></div>
+    <div id="f-huelga"><h3>Huelga</h3><p><a href="https://cgtmadrid-ensenanza.org/wp-content/uploads/2026/08/TABLA-REIVINDICATIVA-HUELGA-INDEFINIDA-14-OCTUBRE-2026.pdf">Reivindicaciones de los convocantes</a>. <a href="https://www.comunidad.madrid/noticias/2026/11/25/comunidad-madrid-subira-sueldo-docentes-400-euros-mes-1-enero-carrera-profesional-horizontal">Propuesta de la Comunidad de Madrid</a> y <a href="https://www.telemadrid.es/programas/120-minutos/zarzalejo-anuncia-propuesta-acuerdo-docentes_1_2838686.html">su coste</a>. <a href="https://www.comunidad.madrid/node/119083">Número de docentes</a>. Los 655 millones: <a href="https://www.madridactual.es/noticias-regionales/educacion/asi-esta-la-huelga-docente-en-madrid-tras-dos-meses-de-paro-20261217-8134312.html">Madridactual</a>. Los 13.600 docentes: <a href="https://www.vozpopuli.com/espana/madrid/las-irrealizables-exigencias-de-la-huelga-educativa-dejarian-a-282000-ninos-sin-plaza-escolar-y-quebrarian-madrid.html">Vozpópuli</a>. Los 507&nbsp;€: <a href="https://www.elsaltodiario.com/comunidad-madrid/comunidad-educativa-madrilena-calienta-motores-huelga-indefinida-una-jornada-protesta">El Salto</a>. El 21,9&nbsp;%: <a href="https://www.elsaltodiario.com/educacion-publica/profesorado-espana-ha-perdido-un-22percent-poder-adquisitivo-crisis-2010">STEs-i, en El Salto</a>. Situación a 22 de diciembre: <a href="https://www.madridactual.es/noticias-regionales/educacion/educacion-constituira-miercoles-mesa-sectorial-20261222-8135388.html">Madridactual</a>.</p></div>
+    <div><h3>Complementos docentes</h3><p>Anexos de la orden de nóminas, contrastados con las tablas de <a href="https://documentos.anpemadrid.es/retribuciones_26.pdf">ANPE</a> y <a href="https://stemstes.org/wp-content/uploads/2026/02/RETRIBUCIONES-BASICAS-2026.pdf">STEM</a>. Productividades: <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2022/03/07/BOCM-20220307-3.PDF">orden de 2022</a> y su <a href="https://bocm.es/boletin/CM_Orden_BOCM/2024/11/28/BOCM-20241128-4.PDF">cambio de 2024</a>.</p></div>
+  </div>
+</section>
+</div>
 </main>
 <footer class="pie">
-  <div class="pie-in">
-    <nav class="pie-nav" aria-label="Página anterior y siguiente"><a class="ant" href="simulador.html"><small>Anterior</small>Calcula la nómina de cualquier docente</a></nav>
-    <p>Datos comprobados el <span data-cifra="comprobadoTexto">19 de diciembre de 2026</span>. Si encuentras un error, puedes avisarme en el <a href="https://github.com/joseluis-m/nomina-docente-madrid/issues">repositorio</a>; los cambios quedan en <a href="fuentes.html#cambios">Qué ha cambiado</a>.</p>
-    <p>Textos, tablas, gráficos y código con licencia <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>: puedes reutilizarlos citando la fuente. La tipografía Atkinson Hyperlegible Next tiene licencia SIL Open Font. Esta web no usa cookies ni recoge datos de quien la visita.</p>
+  <div class="contenido">
+    <nav aria-label="Más"><a href="./">Inicio</a> <a href="impuestos.html#tu-recibo">Haz tu recibo</a> <a href="simulador.html">Calculadora para docentes</a> <a href="fuentes.html">Fuentes y método</a> <a href="https://github.com/joseluis-m/nomina-docente-madrid">Código</a></nav>
+    <p>Datos revisados el <span data-c="revisado">22 de diciembre de 2026</span>. ¿Has visto un error? <a href="https://github.com/joseluis-m/nomina-docente-madrid/issues/new">Dímelo y lo corrijo</a>.</p>
+    <p>Puedes reutilizar los textos, los gráficos y el código citando la fuente, con licencia <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Esta web no usa cookies ni recoge datos.</p>
   </div>
 </footer>
-<div id="tip" role="tooltip" hidden></div>
 </body>
 </html>

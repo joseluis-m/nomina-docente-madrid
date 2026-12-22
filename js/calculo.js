@@ -1,8 +1,7 @@
 /*
-  Mi nómina de profesor, euro a euro: cálculos
-  ---------------------------------------------
+  Mi nómina de profesor, euro a euro: los cálculos
+  Recibe los datos y devuelve números y textos; no toca la página.
   Funciona en el navegador (window.Calculo) y en Node (require).
-  No toca la página: recibe datos y devuelve números.
 */
 (function (raiz, fabrica) {
   var api = fabrica();
@@ -11,6 +10,18 @@
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
+  // ---------- Formato ----------
+  var NB = '\u00a0';
+  function fmt(n, dec) {
+    var d = dec || 0, s = Math.abs(n).toFixed(d).split('.');
+    s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return (n < 0 && Math.abs(n) >= 0.5 * Math.pow(10, -d) ? '−' : '') + s.join(',');
+  }
+  function eur(n, dec) { return fmt(n, dec) + NB + '€'; }
+  function pct(n, dec) { return fmt(n, dec) + NB + '%'; }
+  function signo(n, dec) { return (n < 0 ? '−' : '+') + fmt(Math.abs(n), dec); }
+
+  // ---------- Nómina, cotizaciones e IRPF ----------
   // Redondeo al céntimo
   function r2(x) { return Math.round(x * 100) / 100; }
   function suma(lista) { return lista.reduce(function (a, b) { return a + b; }, 0); }
@@ -30,6 +41,11 @@
   // Cotización redondeada al céntimo, con aritmética de céntimos enteros
   function cotiza(base, pct) {
     return Math.round(Math.round(base * 100) * Math.round(pct * 100) / 10000) / 100;
+  }
+
+  // Cuota de un concepto. La de accidentes se redondea en dos partes, como en la nómina
+  function cuotaDe(base, t) {
+    return t.partes ? r2(suma(t.partes.map(function (p) { return cotiza(base, p); }))) : cotiza(base, t.tipo);
   }
 
   // Reducción por obtención de rendimientos del trabajo (art. 20 LIRPF)
@@ -107,8 +123,8 @@
       var base = Math.min(r2(ordinaria + prorrata), cot.baseMaxima);
       return {
         veces: v, ordinaria: ordinaria, base: base,
-        trabajador: cot.trabajador.map(function (t) { return cotiza(base, t.tipo); }),
-        empresa: cot.empresa.map(function (t) { return cotiza(base, t.tipo); })
+        trabajador: cot.trabajador.map(function (t) { return cuotaDe(base, t); }),
+        empresa: cot.empresa.map(function (t) { return cuotaDe(base, t); })
       };
     });
 
@@ -203,28 +219,54 @@
     };
   }
 
+  // ---------- Comparaciones ----------
   /*
     Sueldo neto estimado de un profesor de Secundaria en cada comunidad, con los
-    años de servicio de D.aniosCcaa2026. Parte del sueldo mensual sin pagas extra
-    (D.sueldoCcaa2026) y supone pagas extra como las de Madrid: catorce veces el
-    sueldo del mes menos la rebaja del sueldo y los trienios de paga extra, que
-    son estatales e iguales en toda España. Resta las cotizaciones de un interino
-    del Régimen General y el IRPF del caso tipo de cada comunidad. Deja fuera
-    Navarra, cuyo IRPF foral no calculo, y Ceuta y Melilla, con una deducción
-    del 60 % y complementos de residencia.
+    años de servicio de D.aniosComunidades. Supone pagas extra como las de Madrid:
+    catorce veces el sueldo del mes menos la rebaja estatal del sueldo base y los
+    trienios en las extras. Resta las cotizaciones y el IRPF de una persona soltera
+    y sin hijos en cada comunidad. Faltan Navarra (IRPF foral propio) y Ceuta y
+    Melilla (deducción del 60 % y complementos de residencia).
   */
-  function comparativaCcaa(D) {
-    var cu = cuerpo(D, 'secundaria'), nt = numTrienios(D.aniosCcaa2026);
+  function netoComunidades(D) {
+    var cu = cuerpo(D, 'secundaria'), nt = numTrienios(D.aniosComunidades);
     var rebaja = r2(2 * (cu.sueldo - cu.sueldoExtra) + 2 * nt * (cu.trienio - cu.trienioExtra));
-    var tipoSS = suma(D.cotizacion.trabajador.map(function (t) { return t.tipo; })) / 100;
-    return D.sueldoCcaa2026.filter(function (f) { return f[0] !== 'Navarra' && f[0] !== 'Ceuta y Melilla'; }).map(function (f) {
-      var bruto = r2(14 * f[1] - rebaja), ss = r2(bruto * tipoSS);
-      var irpf = r2(f[0] === 'País Vasco' ? irpfPaisVasco(bruto, D.irpf) : irpfComun(bruto, comunidad(D.irpf, f[0]), D.irpf));
-      return { nombre: f[0], mes: f[1], bruto: bruto, ss: ss, irpf: irpf, neto: r2(bruto - ss - irpf) };
+    return D.comunidades.filter(function (f) { return f[0] !== 'Navarra' && f[0] !== 'Ceuta y Melilla'; }).map(function (f) {
+      var bruto = r2(14 * f[1] - rebaja), ss = r2(bruto * D.irpf.cotizacionCasoTipo);
+      return { nombre: f[0], mes: f[1], bruto: bruto, ss: ss, irpf: irpfDe(bruto, f[0], D), neto: r2(bruto - ss - irpfDe(bruto, f[0], D)) };
     });
   }
+  function irpfDe(bruto, nombre, D) {
+    return r2(nombre === 'País Vasco' ? irpfPaisVasco(bruto, D.irpf) : irpfComun(bruto, comunidad(D.irpf, nombre), D.irpf));
+  }
 
-  // Reparto de 100 casillas proporcional a unos valores (método del mayor resto)
+  // El recibo de cualquier sueldo: contrato indefinido en una empresa, persona
+  // soltera y sin hijos. Válido por debajo de la base máxima de cotización
+  function reciboDe(bruto, nombre, D) {
+    var P = D.cotizacion.privada, ssEmp = r2(bruto * P.empresa / 100), ss = r2(bruto * P.trabajador / 100), irpf = irpfDe(bruto, nombre, D);
+    return { bruto: bruto, ssEmp: ssEmp, ss: ss, irpf: irpf, neto: r2(bruto - ss - irpf), coste: r2(bruto + ssEmp) };
+  }
+
+  // Lo que supondría cada propuesta en mi nómina, en euros más al año
+  function escenarios(D) {
+    var base = configMia(D), hoy = nomina(base, D);
+    function con(n, quien, cambio) {
+      var c = {}; Object.keys(base).forEach(function (k) { c[k] = base[k]; });
+      var N = nomina(cambio(c), D);
+      return { n: n, quien: quien, bruto: r2(N.bruto - hoy.bruto), neto: r2(N.netoAnual - hoy.netoAnual), coste: r2(N.coste - hoy.coste) };
+    }
+    function carrera(i) { return function (c) { c.otros12 = D.carrera.profesores[i] / 12; return c; }; }
+    return [
+      con('Subidas estatales ya aprobadas', 'Para todos, haya o no acuerdo', function (c) { return subir(subir(c, D.subidas.adicional2026), D.subidas.ano2027); }),
+      con('Carrera profesional, primer grado', 'Consejería, con 6 años de servicio', carrera(0)),
+      con('Carrera profesional, último grado', 'Consejería, con 36 años de servicio', carrera(5)),
+      con('600' + NB + '€ más al mes', 'Convocantes, para todos', function (c) { c.especifico = r2(c.especifico + D.huelga.subida); return c; })
+    ];
+  }
+
+  function media(l) { return suma(l) / l.length; }
+
+  // Reparto de 100 barras proporcional a unos valores (método del mayor resto)
   function reparto100(valores) {
     var total = suma(valores);
     var exactos = valores.map(function (v) { return v / total * 100; });
@@ -235,10 +277,72 @@
     return base;
   }
 
+  /*
+    Todas las cifras que aparecen en los textos. En el HTML van marcadas con
+    data-c="nombre"; la página las sustituye por las de aquí al cargar.
+  */
+  function cifras(D) {
+    var N = nomina(configMia(D), D), M = N.mes, x = {};
+    var parte = function (v) { return v / N.coste * 100; };
+    var indirectos = D.indirectos.iva + D.indirectos.especiales, impIva = r2(N.coste * indirectos / 100);
+    x.revisado = D.revisadoTexto;
+    // Año y mes
+    [['a', N.netoAnual, N.irpf, N.ssTrab, N.ssEmp, N.coste, N.bruto], ['m', M.neto, M.irpf, M.ss, M.ssAdmin, M.coste, M.bruto]].forEach(function (f) {
+      ['Neto', 'Irpf', 'Ss', 'SsAdm', 'Coste', 'Bruto'].forEach(function (n, i) { x[f[0] + n] = eur(f[i + 1]); x[f[0] + n + '2'] = eur(f[i + 1], 2); x[f[0] + n + 'S'] = fmt(f[i + 1], 2); });
+    });
+    var R = reparto100([N.netoAnual, N.irpf, N.ssTrab, N.ssEmp]);
+    x.pNeto = fmt(R[0]); x.pIrpf = fmt(R[1]); x.pSs = fmt(R[2]); x.pSsAdm = fmt(R[3]); x.pImp = fmt(100 - R[0]);
+    x.pIva = fmt(indirectos); x.iva = eur(Math.round(impIva / 10) * 10); x.pImpIva = fmt(100 - parte(N.netoAnual) + indirectos); x.pQueda = fmt(parte(N.netoAnual) - indirectos);
+    x.pCuna = pct(100 - parte(N.netoAnual), 1);
+    x.vecesSs = fmt(N.ssEmp / N.ssTrab);
+    x.retencion = pct(N.retencion.tipo, 2); x.devolucion = eur(N.devolucion);
+    // Paga extra de diciembre y 2027
+    x.extra = eur(N.pagaExtra, 2); x.extraDic = eur(D.extraDiciembre.cobrado, 2); x.extraDic0 = eur(D.extraDiciembre.cobrado);
+    x.extraDias = fmt(D.extraDiciembre.dias); x.extraPeriodo = fmt(D.extraDiciembre.periodo);
+    var c05 = nomina(subir(configMia(D), D.subidas.adicional2026), D), c27 = nomina(subir(subir(configMia(D), D.subidas.adicional2026), D.subidas.ano2027), D);
+    x.mes05 = eur(c05.mes.bruto); x.mes27 = eur(c27.mes.bruto); x.mesSube = eur(c27.mes.bruto - M.bruto);
+    // Otros trabajadores
+    var mio25 = nomina(subir(configMia(D), (1 / (1 + D.subidaDesde2025 / 100) - 1) * 100), D).bruto / 12, S = D.salarios2025;
+    x.mio2025 = eur(mio25);
+    Object.keys(S).forEach(function (k) { x['v_' + k] = pct(Math.abs((mio25 / S[k] - 1) * 100)); });
+    Object.keys(D.costeLaboral).forEach(function (k) { x['k_' + k] = pct(Math.abs((N.coste / 12 / media(D.costeLaboral[k]) - 1) * 100)); });
+    // Comunidades
+    var cc = netoComunidades(D), mad = cc.filter(function (f) { return f.nombre === 'Madrid'; })[0], otras = cc.filter(function (f) { return f !== mad; }), pv = cc.filter(function (f) { return f.nombre === 'País Vasco'; })[0];
+    var med = function (k) { return media(otras.map(function (f) { return f[k]; })); };
+    var puesto = function (lista, v) { return lista.filter(function (y) { return y > v; }).length + 1; };
+    x.ccBruto = eur(med('bruto') - mad.bruto); x.ccNeto = eur(med('neto') - mad.neto); x.ccMes = eur(med('mes') - mad.mes);
+    x.ccNetoPct = pct((1 - mad.neto / med('neto')) * 100);
+    x.ccPuestoNeto = puesto(cc.map(function (f) { return f.neto; }), mad.neto) + '.ª'; x.ccDeNeto = fmt(cc.length);
+    x.ccPuestoBruto = puesto(D.comunidades.map(function (f) { return f[1]; }), mad.mes) + '.ª'; x.ccDeBruto = fmt(D.comunidades.length);
+    x.pvMes = eur(pv.mes - mad.mes); x.pvNeto = eur(pv.neto - mad.neto);
+    // IRPF por comunidad con mi sueldo
+    var lista = D.irpf.ccaa.map(function (f) { return { n: f.nombre, v: irpfDe(N.bruto, f.nombre, D) }; }).sort(function (a, b) { return a.v - b.v; });
+    var resto = lista.filter(function (f) { return f.n !== 'Madrid'; }), mediaResto = media(resto.map(function (f) { return f.v; }));
+    x.irMadrid = eur(irpfDe(N.bruto, 'Madrid', D)); x.irMedia = eur(mediaResto); x.irDif = eur(mediaResto - irpfDe(N.bruto, 'Madrid', D));
+    x.irMax = eur(lista[lista.length - 1].v); x.irMaxNombre = lista[lista.length - 1].n;
+    // OCDE
+    D.ocdeSueldos.forEach(function (f, i) { x['oc' + i] = pct((f.espana / f.ocde - 1) * 100); });
+    x.cunaEsp = fmt(D.cuna.espana[1][1]); x.cunaOcde = fmt(D.cuna.ocde[1][1]); x.cunaNivel = pct((N.bruto / D.cuna.salarioMedioEspana - 1) * 100);
+    // Poder de compra
+    var P = D.poder, hoy = N.fijo, precios10 = P.ipcHoy / P.hitos[0].ipc;
+    P.hitos.forEach(function (h, i) { x['po' + i] = eur(h.mes * P.ipcHoy / h.ipc); });
+    x.poHoy = eur(hoy); x.poPrecios = pct((precios10 - 1) * 100); x.poSueldo = pct((hoy / P.hitos[0].mes - 1) * 100);
+    x.poMes = pct((1 - hoy / P.hitos[0].mes / precios10) * 100);
+    x.poAnio = pct((1 - (12 * hoy + 2 * N.pagaExtra) / P.anual2010 / precios10) * 100);
+    x.po2015 = pct((1 - hoy / P.hitos[2].mes / (P.ipcHoy / P.hitos[2].ipc)) * 100);
+    // Huelga
+    var H = D.huelga, tipoEmp = N.ssEmp / N.bruto;
+    x.hu12 = fmt(H.subida * 12 * H.docentes * (1 + tipoEmp) / 1e6); x.hu14 = fmt(H.subida * 14 * H.docentes * (1 + tipoEmp) / 1e6);
+    x.huDocentes = fmt(H.docentes); x.huPresupuesto = pct(H.costeConsejeria / H.presupuesto2027 * 100, 1);
+    x.huMenosClases = pct((1 - 17 / 19) * 100, 1); x.huMasProfes = pct((19 / 17 - 1) * 100, 1);
+    var E = escenarios(D); E.forEach(function (e, i) { x['es' + i] = eur(e.neto); });
+    return x;
+  }
+
   return {
-    r2: r2, suma: suma, cuota: cuota, cotiza: cotiza, irpfComun: irpfComun, irpfPaisVasco: irpfPaisVasco,
-    retencion: retencion, comunidad: comunidad, nomina: nomina, configMia: configMia, subir: subir,
-    cuerpo: cuerpo, numTrienios: numTrienios, numSexenios: numSexenios, importeSexenios: importeSexenios,
-    importeCargo: importeCargo, configDocente: configDocente, reparto100: reparto100, comparativaCcaa: comparativaCcaa
+    NB: NB, fmt: fmt, eur: eur, pct: pct, signo: signo, r2: r2, suma: suma, media: media,
+    nomina: nomina, configMia: configMia, subir: subir, irpfDe: irpfDe, reciboDe: reciboDe,
+    netoComunidades: netoComunidades, escenarios: escenarios, reparto100: reparto100, cifras: cifras,
+    cuerpo: cuerpo, numTrienios: numTrienios, numSexenios: numSexenios, configDocente: configDocente
   };
 }));

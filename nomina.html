@@ -3,128 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La nómina, línea a línea: Mi nómina de profesor, euro a euro</title>
-<meta name="description" content="Una nómina de profesor de Secundaria en Madrid, concepto a concepto: un mes normal, el año completo, los catorce cobros y las subidas de 2026 y 2027.">
+<title>Mi sueldo, línea a línea | Mi nómina de profesor, euro a euro</title>
+<meta name="description" content="La nómina de un profesor interino de FP en Madrid, explicada línea a línea: 2.986 € brutos al mes y 4.067 € de coste.">
 <link rel="canonical" href="https://joseluis-m.github.io/nomina-docente-madrid/nomina.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Mi nómina de profesor, euro a euro">
-<meta property="og:title" content="La nómina, línea a línea: Mi nómina de profesor, euro a euro">
-<meta property="og:description" content="Una nómina de profesor de Secundaria en Madrid, concepto a concepto: un mes normal, el año completo, los catorce cobros y las subidas de 2026 y 2027.">
+<meta property="og:title" content="Mi sueldo, línea a línea">
+<meta property="og:description" content="La nómina de un profesor interino de FP en Madrid, explicada línea a línea: 2.986 € brutos al mes y 4.067 € de coste.">
 <meta property="og:url" content="https://joseluis-m.github.io/nomina-docente-madrid/nomina.html">
-<meta property="og:image" content="https://joseluis-m.github.io/nomina-docente-madrid/assets/og-image.png">
+<meta property="og:image" content="https://joseluis-m.github.io/nomina-docente-madrid/img/compartir.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cuadrícula de 100 casillas de colores: de cada 100 euros que cuesta mi puesto, 57 llegan a mi cuenta.">
+<meta property="og:image:alt" content="Un recibo de 53.566 €: de cada 100 €, 57 llegan a mi cuenta y 43 son impuestos y cotizaciones.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f4f7fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161e28" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fuentes/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/estilos.css">
+<meta name="theme-color" content="#ffd931" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#20264f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/web.css">
 <script>document.documentElement.className = "con-js";</script>
 <script src="js/datos.js" defer></script>
 <script src="js/calculo.js" defer></script>
-<script src="js/comun.js" defer></script>
-<script src="js/nomina.js" defer></script>
+<script src="js/web.js" defer></script>
 </head>
 <body data-pagina="nomina">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cabecera">
-  <div class="cabecera-in">
-    <a class="marca" href="./">Mi nómina de profesor</a>
-    <nav class="pestanas" aria-label="Páginas">
-      <a href="./">Resumen</a>
-      <a href="nomina.html" aria-current="page">Nómina</a>
+<header class="cab">
+  <div class="cab-in">
+    <a class="marca" href="./"><span class="codigo" style="--n:20" aria-hidden="true"><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="t"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i></span> Mi nómina, euro a euro</a>
+    <nav aria-label="Secciones">
+      <a href="nomina.html" aria-current="page">Sueldo</a>
       <a href="impuestos.html">Impuestos</a>
       <a href="jornada.html">Jornada</a>
-      <a href="comparaciones.html">Comparaciones</a>
+      <a href="comparaciones.html">Comparar</a>
       <a href="huelga.html">Huelga</a>
-      <a href="simulador.html">Simulador</a>
-      <a href="fuentes.html">Fuentes</a>
     </nav>
   </div>
 </header>
-<main id="contenido" tabindex="-1">
-<noscript><p>Sin JavaScript se leen los textos y las cifras principales; los gráficos, los cálculos y el simulador necesitan JavaScript.</p></noscript>
-<header class="pagina-cab">
-  <h1>La nómina, línea a línea</h1>
-  <p class="entrada">Así es una nómina mía de un mes normal y así es el año entero, con las dos pagas extra y la declaración de la renta. Pulsa cualquier línea para ver qué es y de dónde sale.</p>
-  <ul class="en-pagina">
-    <li><a href="#nomina">La nómina</a></li>
-    <li><a href="#cobros">Los catorce cobros</a></li>
-    <li><a href="#subidas">Lo que viene</a></li>
-  </ul>
-</header>
+<main id="contenido">
+<div class="mesa"><div class="mesa-in">
+  <h1>Cobro <span data-c="mBruto">2.986&nbsp;€</span> brutos al mes. Mi puesto cuesta <span data-c="mCoste">4.067&nbsp;€</span>.</h1>
+  <p class="entrada">Así es un mes normal de 2026. Toca cualquier línea para saber qué es.</p>
+</div></div>
+<div class="sobre"><div class="papel nomina" id="nomina">
+  <div class="mandos con-js-solo"><span class="segmento" role="group" aria-label="Periodo de la nómina"><button type="button" data-op="m" aria-pressed="true">Un mes</button><button type="button" data-op="a" aria-pressed="false">Un año</button></span></div>
+  <div data-g="nomina"><section class="nomina-g"><h2>Lo que gano</h2><details name="linea"><summary><span>Sueldo base</span><span>1.387,24</span></summary><p>Lo fija el Estado y es igual en toda España para el grupo A1, el de los puestos que exigen un título universitario.</p></details><details name="linea"><summary><span>Complemento de destino</span><span>729,14</span></summary><p>También es estatal. Depende del nivel del puesto; el mío es el 24.</p></details><details name="linea"><summary><span>Complemento específico</span><span>798,41</span></summary><p>Lo fija la Comunidad de Madrid y es igual para todo el profesorado de Secundaria y FP. Es lo que más cambia de una comunidad a otra.</p></details><details name="linea"><summary><span>Tutoría</span><span>70,94</span></summary><p>Un complemento por ser tutor de un grupo. Se cobra de septiembre a junio, y esos dos meses, doble.</p></details><p class="suma"><span>Sueldo bruto</span><b>2.985,73&nbsp;€</b></p></section><section class="nomina-g"><h2>Lo que me descuentan</h2><details class="t" name="linea"><summary><span>Pensiones y bajas</span><span>−159,00</span></summary><p>Las contingencias comunes: financian sobre todo las pensiones y las bajas por enfermedad.</p></details><details class="t" name="linea"><summary><span>Desempleo</span><span>−52,44</span></summary><p>Me da derecho a paro. Cotizo por esto porque soy interino; los funcionarios de carrera no lo hacen.</p></details><details class="t" name="linea"><summary><span>Formación profesional</span><span>−3,38</span></summary><p>Paga cursos para personas con empleo y en paro.</p></details><details class="t" name="linea"><summary><span>Hucha de las pensiones</span><span>−5,07</span></summary><p>El Mecanismo de Equidad Intergeneracional, que alimenta el Fondo de Reserva de la Seguridad Social.</p></details><details class="i" name="linea"><summary><span>IRPF</span><span>−584,61</span></summary><p>La retención de cada mes para una persona soltera y sin hijos que trabaja el año entero. En mis nóminas de 2026 me retienen menos, porque empecé en septiembre; la diferencia se ajusta en la declaración.</p></details><p class="suma"><span>Llega a mi cuenta</span><b>2.181,23&nbsp;€</b></p></section><section class="nomina-g"><h2>Lo que paga aparte la Administración</h2><details class="a" name="linea"><summary><span>Pensiones y bajas</span><span>+798,39</span></summary><p>La parte de la Administración. Es cinco veces la mía.</p></details><details class="a" name="linea"><summary><span>Desempleo</span><span>+186,07</span></summary><p>La parte de la Administración para mi derecho a paro.</p></details><details class="a" name="linea"><summary><span>Accidentes de trabajo</span><span>+50,74</span></summary><p>Cubre los accidentes laborales y las enfermedades profesionales. Solo lo paga el empleador.</p></details><details class="a" name="linea"><summary><span>Formación profesional</span><span>+20,30</span></summary><p>La parte de la Administración para esos cursos.</p></details><details class="a" name="linea"><summary><span>Hucha de las pensiones</span><span>+25,37</span></summary><p>La parte de la Administración para el Fondo de Reserva.</p></details><p class="suma"><span>Coste de mi puesto</span><b>4.066,60&nbsp;€</b></p></section></div>
+  <p class="fuente">Orden de nóminas de la Comunidad de Madrid para 2026, comprobada con mis nóminas de septiembre a diciembre.</p>
+</div></div>
 
-<section class="seccion" id="nomina" aria-labelledby="t-nomina">
-  <h2 id="t-nomina">Lo que cobro, lo que me descuentan y lo que paga la Administración</h2>
-  <div class="barra-nomina">
-    <div class="periodo" role="group" aria-label="Periodo de la nómina" data-grupo="nomina">
-      <button type="button" data-periodo="mes" aria-pressed="true">Un mes normal</button>
-      <button type="button" data-periodo="anio" aria-pressed="false">El año completo</button>
-    </div>
-    <button class="boton-texto" type="button" id="abrir-todo" aria-pressed="false">Abrir todas las explicaciones</button>
+<div class="contenido">
+<section class="bloque dos" id="paga-extra" aria-labelledby="t-extra">
+  <div>
+    <h2 id="t-extra">Mi primera paga extra, la mitad</h2>
+    <p class="dicho">La de diciembre se gana día a día, del 1 de junio al 30 de noviembre. Empecé el 1 de septiembre, así que me tocan <strong><span data-c="extraDias">91</span> de <span data-c="extraPeriodo">183</span> días</strong>.</p>
   </div>
-  <div class="nomina" id="nomina-doc">
-    <div class="nomina-cab"><span><strong>Profesores de Enseñanza Secundaria</strong></span><span>Grupo A1, nivel 24</span><span>Funcionario interino</span><span>Un mes normal de 2026</span></div>
-    <div class="resultado"><span>Sueldo bruto</span><span class="num">2.985,73&nbsp;€</span></div>
-    <div class="resultado neto"><span>Neto que llegaría a mi cuenta</span><span class="num">2.181,23&nbsp;€</span></div>
-    <div class="resultado"><span>Lo que cuesta mi puesto al mes</span><span class="num">4.066,61&nbsp;€</span></div>
+  <div>
+    <div class="dias" data-g="dias" role="img" aria-label="Una raya por cada uno de los 183 días del periodo: los 91 últimos son los que he trabajado"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i></div>
+    <p class="dias-ejes"><span>1 junio</span><span>1 sept.</span><span>30 nov.</span></p>
+    <p class="cuenta"><b class="precio" data-precio="extraDic">1.185<sup>,29&nbsp;€</sup></b><span>de los <span data-c="extra">2.383,60&nbsp;€</span> de una extra completa</span></p>
+    <p class="fuente">Cada raya es un día. La extra de junio de 2027 ya será completa.</p>
   </div>
-  <p class="nota" id="nomina-nota"></p>
-  <aside class="ojo">
-    <p><strong>Para comparar bien.</strong> No publico mi retención de IRPF, que depende de mi situación personal. Uso la de un caso tipo: una persona soltera, sin hijos y menor de 65 años, que es también el caso de referencia de la OCDE. Con hijos o con deducciones, el IRPF sería más bajo y el neto, más alto.</p>
-  </aside>
-  <p class="nota">Cuantías de la <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2026/02/09/BOCM-20260209-6.PDF">Orden de 3 de febrero de 2026</a> sobre las nóminas de la Comunidad de Madrid, anexos I y II, que coinciden con mis nóminas. Cotizaciones: <a href="https://www.boe.es/eli/es/o/2026/03/30/pjc297">Orden PJC/297/2026</a>. Retención: algoritmo de la Agencia Tributaria para 2026. Cómo está hecho cada cálculo, en <a href="fuentes.html#metodo">Fuentes y método</a>.</p>
 </section>
 
-<section class="seccion" id="cobros" aria-labelledby="t-cobros">
-  <div class="cab-seccion">
-    <h2 id="t-cobros">Catorce cobros al año, y no todos iguales</h2>
-    <p>Cada mes llega la nómina ordinaria, y en junio y diciembre, además, una paga extra. La tutoría se cobra doble en septiembre y junio, y en julio y agosto no se cobra.</p>
+<section class="bloque dos" aria-labelledby="t-cuatro">
+  <div>
+    <h2 id="t-cuatro">Lo que he cobrado en mis cuatro primeros meses</h2>
+    <p class="dicho">En bruto. En noviembre llegaron los atrasos de la tutoría y en diciembre, la paga extra.</p>
   </div>
-  <figure class="figura" id="fig-cobros">
-    <figcaption>
-      <h3>Lo que cobro en cada pago de 2026</h3>
-      <p class="sub">Cada columna es el bruto de un pago, partido en lo que llega a mi cuenta, la retención de IRPF y mi cotización</p>
-    </figcaption>
-    <ul class="leyenda" aria-hidden="true">
-      <li><i class="sw s1"></i>A mi cuenta</li>
-      <li><i class="sw s2"></i>Retención de IRPF (caso tipo)</li>
-      <li><i class="sw s3"></i>Mi cotización</li>
-    </ul>
-    <div class="grafico"><div class="columnas" id="cobros-graf"></div></div>
-    <div class="tabla-alt" hidden></div>
-    <div class="pie-figura">
-      <p class="nota">Un año entero como tutor. Las pagas extra no tienen cotización propia: se cotiza por ellas repartiéndolas entre las doce nóminas. La retención es la misma en todos los pagos; la declaración de la renta devuelve después <span data-cifra="devolucion">546&nbsp;€</span>.</p>
-      <button class="ver-tabla" type="button" aria-pressed="false">Ver los datos</button>
-    </div>
-  </figure>
+  <div>
+    <div class="columnas" data-g="cuatro" style="--n: 4;"><div class="columna"><b>2.915&nbsp;€</b><div class="pilar"><i class="r1" style="height: 10.48rem;"></i></div><span>Septiembre</span></div><div class="columna"><b>2.915&nbsp;€</b><div class="pilar"><i class="r1" style="height: 10.48rem;"></i></div><span>Octubre</span></div><div class="columna"><b>3.199&nbsp;€</b><div class="pilar"><i class="r1" style="height: 10.48rem;"></i><i class="r2" style="height: 1.02rem;"></i></div><span>Noviembre</span></div><div class="columna"><b>4.171&nbsp;€</b><div class="pilar"><i class="r1" style="height: 10.48rem;"></i><i class="r2" style="height: 0.26rem;"></i><i class="r3" style="height: 4.26rem;"></i></div><span>Diciembre</span></div></div>
+    <ul class="leyenda"><li class="r1">Sueldo fijo</li><li class="r2">Tutoría</li><li class="r3">Paga extra</li></ul>
+    <p class="fuente">Mis nóminas de septiembre a diciembre de 2026. Un año completo son doce nóminas y dos extras: <span data-c="aBruto">40.596&nbsp;€</span> brutos.</p>
+  </div>
 </section>
 
-<section class="seccion" id="subidas" aria-labelledby="t-subidas">
-  <div class="cab-seccion">
-    <h2 id="t-subidas">Lo que viene en 2026 y 2027</h2>
-    <p>Las cuantías de esta nómina pueden subir dos veces más. El Real Decreto-ley 14/2025 añade a 2026 un 0,5&nbsp;% si el IPC del año llega al 1,5&nbsp;%, que se pagaría con atrasos en el primer trimestre de 2027; en noviembre el IPC iba en el <span data-cifra="ipcNov">4,0&nbsp;%</span>. Para 2027, el Real Decreto-ley 37/2026 permite subir hasta un 4,5&nbsp;% sobre lo que se cobre a 31 de diciembre de 2026.</p>
+<section class="bloque dos" aria-labelledby="t-2027">
+  <div>
+    <h2 id="t-2027">En 2027 cobraré unos <span data-c="mes27">3.136&nbsp;€</span></h2>
+    <p class="dicho">El Estado ha aprobado una subida del 4,5&nbsp;% y la Comunidad ha anunciado que la aplicará, junto con el 0,5&nbsp;% pendiente de 2026.</p>
   </div>
-  <div class="bloque-tabla tabla">
-    <table class="subidas" id="tabla-subidas">
-      <caption class="vh">Estimación de mi sueldo con las subidas pendientes</caption>
-      <thead><tr><th scope="col">Situación</th><th scope="col" class="num">Bruto de un mes normal</th><th scope="col" class="num">Bruto al año</th><th scope="col" class="num">Neto al año</th></tr></thead>
-      <tbody></tbody>
-    </table>
-    <p class="nota">Estimación propia: supone que la Comunidad aplica cada subida a todos los conceptos, como en 2025 y 2026, y que no cambian los impuestos ni las cotizaciones. Fuentes: <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-24445">RDL 14/2025</a>, art. 2.1; <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24119">RDL 37/2026</a>, convalidado el 26 de noviembre; IPC del <a href="https://www.ine.es/dyngs/Prensa/IPC1126.pdf">INE, 15 de diciembre de 2026</a>.</p>
+  <div>
+    <div class="barras" data-g="subidas"><div class="barra tenue"><span class="n-b">Hoy</span><span class="pista"><i style="width: calc(95.22% - 4.95144rem);"></i><b>2.986&nbsp;€</b></span></div><div class="barra tenue"><span class="n-b">Con el 0,5&nbsp;% de 2026</span><span class="pista"><i style="width: calc(95.69% - 4.97588rem);"></i><b>3.001&nbsp;€</b></span></div><div class="barra yo"><span class="n-b">Con el 4,5&nbsp;% de 2027</span><span class="pista"><i style="width: calc(100% - 5.2rem);"></i><b>3.136&nbsp;€</b></span></div></div>
+    <p class="fuente">Bruto de un mes normal, estimación propia. Reales decretos-ley 14/2025 y 37/2026 y <a href="https://www.comunidad.madrid/noticias/2026/11/25/comunidad-madrid-subira-sueldo-docentes-400-euros-mes-1-enero-carrera-profesional-horizontal">nota de la Comunidad de Madrid</a>.</p>
   </div>
 </section>
+</div>
 </main>
+<nav aria-label="Página siguiente"><a class="siguiente" href="impuestos.html"><span><small>Sigue en Impuestos</small>¿A dónde van los otros 43 de cada 100 €?</span></a></nav>
 <footer class="pie">
-  <div class="pie-in">
-    <nav class="pie-nav" aria-label="Página anterior y siguiente"><a class="ant" href="./"><small>Anterior</small>Resumen</a><a class="sig" href="impuestos.html"><small>Siguiente</small>Impuestos y cotizaciones</a></nav>
-    <p>Datos comprobados el <span data-cifra="comprobadoTexto">19 de diciembre de 2026</span>. Si encuentras un error, puedes avisarme en el <a href="https://github.com/joseluis-m/nomina-docente-madrid/issues">repositorio</a>; los cambios quedan en <a href="fuentes.html#cambios">Qué ha cambiado</a>.</p>
-    <p>Textos, tablas, gráficos y código con licencia <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>: puedes reutilizarlos citando la fuente. La tipografía Atkinson Hyperlegible Next tiene licencia SIL Open Font. Esta web no usa cookies ni recoge datos de quien la visita.</p>
+  <div class="contenido">
+    <nav aria-label="Más"><a href="./">Inicio</a> <a href="impuestos.html#tu-recibo">Haz tu recibo</a> <a href="simulador.html">Calculadora para docentes</a> <a href="fuentes.html">Fuentes y método</a> <a href="https://github.com/joseluis-m/nomina-docente-madrid">Código</a></nav>
+    <p>Datos revisados el <span data-c="revisado">22 de diciembre de 2026</span>. ¿Has visto un error? <a href="https://github.com/joseluis-m/nomina-docente-madrid/issues/new">Dímelo y lo corrijo</a>.</p>
+    <p>Puedes reutilizar los textos, los gráficos y el código citando la fuente, con licencia <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Esta web no usa cookies ni recoge datos.</p>
   </div>
 </footer>
-<div id="tip" role="tooltip" hidden></div>
 </body>
 </html>

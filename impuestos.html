@@ -3,189 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Impuestos y cotizaciones: Mi nómina de profesor, euro a euro</title>
-<meta name="description" content="A dónde va el coste de un puesto docente, el IRPF de ese sueldo en cada comunidad y la cuña fiscal comparada con la OCDE.">
+<title>Impuestos y cotizaciones | Mi nómina de profesor, euro a euro</title>
+<meta name="description" content="De cada 100 € que cuesta mi puesto, 43 son impuestos y cotizaciones. Haz también el recibo de tu sueldo.">
 <link rel="canonical" href="https://joseluis-m.github.io/nomina-docente-madrid/impuestos.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Mi nómina de profesor, euro a euro">
-<meta property="og:title" content="Impuestos y cotizaciones: Mi nómina de profesor, euro a euro">
-<meta property="og:description" content="A dónde va el coste de un puesto docente, el IRPF de ese sueldo en cada comunidad y la cuña fiscal comparada con la OCDE.">
+<meta property="og:title" content="Impuestos y cotizaciones">
+<meta property="og:description" content="De cada 100 € que cuesta mi puesto, 43 son impuestos y cotizaciones. Haz también el recibo de tu sueldo.">
 <meta property="og:url" content="https://joseluis-m.github.io/nomina-docente-madrid/impuestos.html">
-<meta property="og:image" content="https://joseluis-m.github.io/nomina-docente-madrid/assets/og-image.png">
+<meta property="og:image" content="https://joseluis-m.github.io/nomina-docente-madrid/img/compartir.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cuadrícula de 100 casillas de colores: de cada 100 euros que cuesta mi puesto, 57 llegan a mi cuenta.">
+<meta property="og:image:alt" content="Un recibo de 53.566 €: de cada 100 €, 57 llegan a mi cuenta y 43 son impuestos y cotizaciones.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f4f7fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161e28" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fuentes/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/estilos.css">
+<meta name="theme-color" content="#ffd931" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#20264f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/web.css">
 <script>document.documentElement.className = "con-js";</script>
 <script src="js/datos.js" defer></script>
 <script src="js/calculo.js" defer></script>
-<script src="js/comun.js" defer></script>
-<script src="js/impuestos.js" defer></script>
+<script src="js/web.js" defer></script>
 </head>
 <body data-pagina="impuestos">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cabecera">
-  <div class="cabecera-in">
-    <a class="marca" href="./">Mi nómina de profesor</a>
-    <nav class="pestanas" aria-label="Páginas">
-      <a href="./">Resumen</a>
-      <a href="nomina.html">Nómina</a>
+<header class="cab">
+  <div class="cab-in">
+    <a class="marca" href="./"><span class="codigo" style="--n:20" aria-hidden="true"><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="t"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i></span> Mi nómina, euro a euro</a>
+    <nav aria-label="Secciones">
+      <a href="nomina.html">Sueldo</a>
       <a href="impuestos.html" aria-current="page">Impuestos</a>
       <a href="jornada.html">Jornada</a>
-      <a href="comparaciones.html">Comparaciones</a>
+      <a href="comparaciones.html">Comparar</a>
       <a href="huelga.html">Huelga</a>
-      <a href="simulador.html">Simulador</a>
-      <a href="fuentes.html">Fuentes</a>
     </nav>
   </div>
 </header>
-<main id="contenido" tabindex="-1">
-<noscript><p>Sin JavaScript se leen los textos y las cifras principales; los gráficos, los cálculos y el simulador necesitan JavaScript.</p></noscript>
-<header class="pagina-cab">
-  <h1>Impuestos y cotizaciones</h1>
-  <p class="entrada">De cada 100&nbsp;€ que cuesta mi puesto, <span data-cifra="cuna100">43</span> se quedan en IRPF y cotizaciones. Aquí está qué es cada parte, cuánto cambiaría el IRPF en otra comunidad y cómo se compara con otros países.</p>
-  <ul class="en-pagina">
-    <li><a href="#reparto">A dónde va</a></li>
-    <li><a href="#irpf">El IRPF por comunidad</a></li>
-    <li><a href="#cuna">Comparado con la OCDE</a></li>
-    <li><a href="#calculo">Cómo se calcula</a></li>
-  </ul>
-</header>
+<main id="contenido">
+<div class="mesa"><div class="mesa-in">
+  <h1>De cada 100&nbsp;€ que cuesta mi puesto, <span data-c="pImp">43</span> son impuestos y cotizaciones</h1>
+  <p class="entrada">Y falta el IVA de lo que compro con los otros <span data-c="pNeto">57</span>.</p>
+</div></div>
+<div class="sobre"><div class="papel" id="reparto">
+  <div class="mandos con-js-solo"><label class="conmuta"><input type="checkbox" data-iva=""> Sumar el IVA de lo que gasto</label></div>
+  <div class="codigo ancha" role="img" aria-label="De cada 100 euros: Neto, 57; IRPF, 14; Cotización del trabajador, 5; Cotización del empleador, 24"><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i></div>
+  <dl class="claves">
+    <div class="n" data-k="n"><dt>A mi cuenta</dt><dd><span class="cuanto" data-v="n">57&nbsp;€</span><p data-r="n">30.554&nbsp;€ al año.</p></dd></div>
+    <div class="e" data-k="e" hidden=""><dt>IVA y otros, al gastar</dt><dd><span class="cuanto" data-v="e">6&nbsp;€</span><p>Unos <span data-c="iva">3.160&nbsp;€</span> al año. Es una estimación.</p></dd></div>
+    <div class="i" data-k="i"><dt>IRPF</dt><dd><span class="cuanto" data-v="i">14&nbsp;€</span><p><span data-c="aIrpf">7.403&nbsp;€</span>. Una parte es del Estado y otra, de la Comunidad.</p></dd></div>
+    <div class="t" data-k="t"><dt>Mi cotización</dt><dd><span class="cuanto" data-v="t">5&nbsp;€</span><p><span data-c="aSs">2.639&nbsp;€</span> que salen de mi sueldo bruto.</p></dd></div>
+    <div class="a" data-k="a"><dt>Cotización de la Administración</dt><dd><span class="cuanto" data-v="a">24&nbsp;€</span><p><span data-c="aSsAdm">12.970&nbsp;€</span> que no se ven en el bruto, pero son parte de lo que cuesto.</p></dd></div>
+  </dl>
+  <p class="frase" data-r="frase">Para mí, 57. Para impuestos y cotizaciones, 43.</p>
+  <p class="fuente">A cambio, las cotizaciones dan derecho a pensión, bajas y paro, y los impuestos pagan los servicios públicos, también mi sueldo.</p>
+  <details class="ficha"><summary>Cómo está calculado</summary><div>
+    <p>Un año completo con las cuantías de 2026 y la declaración hecha. El IRPF es el de una persona soltera y sin hijos en Madrid, el mismo caso que usa la OCDE para comparar países. Con hijos o deducciones se paga menos.</p>
+    <p>Como mi sueldo es público, esa parte vuelve a las administraciones: las cotizaciones, a la Seguridad Social, y el IRPF, al Estado y a la Comunidad.</p>
+    <p>El IVA es una estimación: en 2023, los impuestos indirectos se llevaron el 5,9&nbsp;% de la renta bruta de los hogares, contando las cotizaciones de la empresa, según el <a href="https://documentos.fedea.net/pubs/eee/2026/eee2026-13.pdf">Observatorio de FEDEA</a>. En los hogares con menos renta esa parte es mayor, y en los de más renta, menor.</p>
+    <p>Las cotizaciones no son impuestos en la ley española. La OCDE sí las cuenta junto a ellos cuando mide lo que se queda de un sueldo, y por eso aquí van las dos cosas con su nombre.</p>
+  </div></details>
+</div></div>
 
-<section class="seccion" id="reparto" aria-labelledby="t-reparto">
-  <div class="cab-seccion">
-    <h2 id="t-reparto">A dónde va el coste de mi puesto</h2>
-    <p>Un año completo de 2026. La Administración paga mi sueldo bruto y, además, su parte de las cotizaciones. De mi bruto salen mi parte de las cotizaciones y el IRPF.</p>
-  </div>
-  <figure class="figura" id="fig-reparto">
-    <figcaption class="vh">Reparto del coste anual de mi puesto</figcaption>
-    <div class="reparto-barra" id="reparto-barra"></div>
-    <div class="bloque-tabla tabla">
-      <table class="recibo" id="tabla-reparto">
-        <caption class="vh">Reparto del coste anual de mi puesto en 2026</caption>
-        <thead><tr><th scope="col">Parte</th><th scope="col" class="num">Al año</th><th scope="col" class="num">Del coste</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </figure>
-  <div class="dos-col">
+<div class="banda" style="margin-top:clamp(2.5rem,6vw,4.5rem)"><section class="contenido" id="tu-recibo" aria-labelledby="t-turecibo">
+  <div class="taller">
     <div>
-      <h3>El IRPF</h3>
-      <p>Es el impuesto sobre la renta. Tiene una parte estatal y otra autonómica, y cada comunidad fija la suya. La nómina retiene una parte cada mes y la declaración ajusta después la cuenta. Aquí es el de un caso tipo: una persona soltera, sin hijos y menor de 65 años.</p>
+      <h2 id="t-turecibo">¿Y el tuyo? Haz tu recibo</h2>
+      <p style="margin:.9rem 0 1.6rem;max-width:32em">Con un contrato indefinido en una empresa, sin hijos y con los impuestos de 2026.</p>
+      <form class="campos con-js-solo" id="form-recibo" onsubmit="return false">
+        <div class="campo"><label for="sueldo">Sueldo bruto al año</label>
+          <span class="con-euro"><input type="number" id="sueldo" min="21000" max="60000" step="100" value="30000" inputmode="numeric"> €</span>
+          <input type="range" id="sueldo-barra" min="21000" max="60000" step="500" value="30000" aria-label="Sueldo bruto al año, deslizador"></div>
+        <div class="campo"><label for="ccaa">Comunidad donde vives</label><select id="ccaa"><option value="Andalucía">Andalucía</option><option value="Aragón">Aragón</option><option value="Asturias">Asturias</option><option value="Canarias">Canarias</option><option value="Cantabria">Cantabria</option><option value="Castilla y León">Castilla y León</option><option value="Castilla-La Mancha">Castilla-La Mancha</option><option value="Cataluña">Cataluña</option><option value="Comunitat Valenciana">Comunitat Valenciana</option><option value="Extremadura">Extremadura</option><option value="Galicia">Galicia</option><option value="Illes Balears">Illes Balears</option><option value="La Rioja">La Rioja</option><option value="Madrid">Madrid</option><option value="País Vasco">País Vasco</option><option value="Región de Murcia">Región de Murcia</option></select></div>
+        <p><button type="button" class="enlace" id="copiar-recibo">Copiar el enlace a este recibo</button></p>
+      </form>
     </div>
-    <div>
-      <h3>Las cotizaciones a la Seguridad Social</h3>
-      <p>Financian las pensiones, las bajas, el desempleo y la formación para el empleo, y una parte va al fondo de reserva de las pensiones. La Administración paga unas cinco veces lo que pago yo. Las detallo una a una en la <a href="nomina.html">nómina</a>.</p>
+    <div class="talon" id="recibo-tuyo">
+      <div class="pila"><div class="recibo">
+        <div class="tope"><small>Ejemplar para quien trabaja</small><strong data-r="titulo">Sueldo de 30.000&nbsp;€</strong><small data-r="lugar">Madrid, año 2026</small></div>
+        <dl class="lineas-r">
+          <div class="n" data-k="n"><dt>A tu cuenta</dt><dd data-v="n">23.451,98</dd></div>
+          <div class="i" data-k="i"><dt>IRPF</dt><dd data-v="i">4.598,02</dd></div>
+          <div class="t" data-k="t"><dt>Tu cotización</dt><dd data-v="t">1.950,00</dd></div>
+          <div class="a" data-k="a"><dt>Cotización de tu empresa</dt><dd data-v="a">9.645,00</dd></div>
+          <div class="total"><dt>Total</dt><dd data-v="total">39.645,00&nbsp;€</dd></div>
+        </dl>
+        <div class="codigo" role="img" aria-label="De cada 100 euros: Neto, 59; IRPF, 12; Cotización del trabajador, 5; Cotización del empleador, 24"><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i></div>
+        <p class="partido" style="--izq: 59fr; --der: 41fr;"><span><b data-v="mio">59&nbsp;€</b> para ti</span> <span><b data-v="resto">41&nbsp;€</b> impuestos y cotizaciones</span></p>
+        <p class="fin"><strong>IVA no incluido</strong></p>
+      </div></div>
     </div>
   </div>
-  <aside class="ojo">
-    <p><strong>Para comparar bien.</strong> Las cotizaciones no son solo un coste: dan derecho a prestaciones, como la pensión, el desempleo o las bajas. Y como mi puesto se paga con dinero público, una parte de lo que se queda por el camino vuelve a las arcas públicas.</p>
-  </aside>
+</section></div>
+
+<div class="contenido">
+<section class="bloque dos" id="irpf" aria-labelledby="t-irpf">
+  <div>
+    <h2 id="t-irpf">En Madrid se paga menos IRPF que en casi todas las comunidades</h2>
+    <p class="dicho">Con mi sueldo son <strong><span data-c="irMadrid">7.403&nbsp;€</span></strong> al año, <span data-c="irDif">421&nbsp;€</span> menos que la media de las otras catorce de régimen común. En el gráfico solo baja de ahí el País Vasco, que tiene su propio impuesto.</p>
+    <p class="dicho" style="margin-top:.8rem">Pero un profesor no cobra lo mismo en todas: <a href="comparaciones.html#comunidades">mira el sueldo y el IRPF a la vez</a>.</p>
+  </div>
+  <div>
+    <p class="titulo-g">IRPF de un año con <span data-c="aBruto">40.596&nbsp;€</span> brutos <small>Persona soltera y sin hijos</small></p>
+    <div class="barras finas" data-g="irpf"><div class="barra"><span class="n-b">País Vasco (foral)</span><span class="pista"><i style="width: calc(89.24% - 7.1392rem);"></i><b>7.269&nbsp;€<small>−134</small></b></span></div><div class="barra yo"><span class="n-b">Madrid</span><span class="pista"><i style="width: calc(90.89% - 7.2712rem);"></i><b>7.403&nbsp;€</b></span></div><div class="barra"><span class="n-b">La Rioja</span><span class="pista"><i style="width: calc(92.37% - 7.3896rem);"></i><b>7.524&nbsp;€<small>+121</small></b></span></div><div class="barra"><span class="n-b">Canarias</span><span class="pista"><i style="width: calc(94% - 7.52rem);"></i><b>7.657&nbsp;€<small>+254</small></b></span></div><div class="barra"><span class="n-b">Cantabria</span><span class="pista"><i style="width: calc(94.34% - 7.5472rem);"></i><b>7.684&nbsp;€<small>+281</small></b></span></div><div class="barra"><span class="n-b">Región de Murcia</span><span class="pista"><i style="width: calc(94.35% - 7.548rem);"></i><b>7.685&nbsp;€<small>+282</small></b></span></div><div class="barra"><span class="n-b">Galicia</span><span class="pista"><i style="width: calc(94.96% - 7.5968rem);"></i><b>7.734&nbsp;€<small>+331</small></b></span></div><div class="barra"><span class="n-b">Castilla y León</span><span class="pista"><i style="width: calc(95.35% - 7.628rem);"></i><b>7.767&nbsp;€<small>+363</small></b></span></div><div class="barra"><span class="n-b">Comunitat Valenciana</span><span class="pista"><i style="width: calc(95.73% - 7.6584rem);"></i><b>7.797&nbsp;€<small>+394</small></b></span></div><div class="barra"><span class="n-b">Andalucía</span><span class="pista"><i style="width: calc(95.91% - 7.6728rem);"></i><b>7.812&nbsp;€<small>+409</small></b></span></div><div class="barra"><span class="n-b">Aragón</span><span class="pista"><i style="width: calc(96.73% - 7.7384rem);"></i><b>7.879&nbsp;€<small>+476</small></b></span></div><div class="barra"><span class="n-b">Asturias</span><span class="pista"><i style="width: calc(96.82% - 7.7456rem);"></i><b>7.886&nbsp;€<small>+483</small></b></span></div><div class="barra"><span class="n-b">Castilla-La Mancha</span><span class="pista"><i style="width: calc(97.62% - 7.8096rem);"></i><b>7.951&nbsp;€<small>+548</small></b></span></div><div class="barra"><span class="n-b">Extremadura</span><span class="pista"><i style="width: calc(98.09% - 7.8472rem);"></i><b>7.990&nbsp;€<small>+587</small></b></span></div><div class="barra"><span class="n-b">Illes Balears</span><span class="pista"><i style="width: calc(98.57% - 7.8856rem);"></i><b>8.029&nbsp;€<small>+625</small></b></span></div><div class="barra"><span class="n-b">Cataluña</span><span class="pista"><i style="width: calc(100% - 8rem);"></i><b>8.145&nbsp;€<small>+742</small></b></span></div></div>
+    <p class="fuente">Agencia Tributaria, Ministerio de Hacienda y leyes autonómicas, con las rebajas para 2026 que acaban de aprobar Galicia, Canarias y Andalucía.</p>
+    <details class="ficha"><summary>Datos y método</summary><div>
+      <p>Las rebajas de Galicia (14 de diciembre), Canarias (21) y Andalucía (22) están aprobadas por sus parlamentos y pendientes de publicarse. La de Canarias es una estimación, porque solo he podido confirmar el primer tramo.</p>
+      <p>Al bruto le resto un 6,5&nbsp;% de cotizaciones y 2.000&nbsp;€ de gastos. No incluye deducciones autonómicas. El método coincide al céntimo con el del <a href="https://multimedia2.coev.com/pdfs/panorama-fiscalidad2026.pdf">Consejo General de Economistas</a>. El País Vasco y Navarra tienen su propio IRPF; el de Navarra no lo he calculado. Tampoco salen Ceuta y Melilla, donde una deducción rebaja mucho el impuesto.</p>
+      <p>Menos impuestos autonómicos son también menos ingresos para la comunidad.</p>
+    </div></details>
+  </div>
 </section>
 
-<section class="seccion" id="irpf" aria-labelledby="t-irpf">
-  <div class="cab-seccion">
-    <h2 id="t-irpf">El IRPF cambia según la comunidad</h2>
-    <p>Mueve el sueldo y mira cuánto pagaría el mismo caso tipo en cada una de las quince comunidades de régimen común.</p>
+<section class="bloque dos" id="ocde" aria-labelledby="t-ocde">
+  <div>
+    <h2 id="t-ocde">En España esa parte es mayor que en la OCDE</h2>
+    <p class="dicho">Con un sueldo medio, IRPF y cotizaciones suman <strong><span data-c="cunaEsp">41</span> de cada 100&nbsp;€</strong>; en la media de la OCDE, <span data-c="cunaOcde">35</span>. La parte crece con el sueldo.</p>
   </div>
-  <div class="controles">
-    <label for="sueldo">Sueldo bruto al año</label>
-    <input type="range" id="sueldo" min="24000" max="60000" step="250" value="40500">
-    <output for="sueldo" id="sueldo-out" class="num">40.596&nbsp;€</output>
+  <div>
+    <p class="titulo-g">IRPF y cotizaciones, de cada 100&nbsp;€ de coste laboral <small>Según el sueldo, en porcentaje del salario medio del país</small></p>
+    <div class="lineas" data-g="cuna"><svg viewBox="0 0 593 297" role="img" aria-label="IRPF y cotizaciones de cada 100 euros de coste laboral. España: 37,9, 41,4 y 46,2 con el 67, el 100 y el 167 % del salario medio. OCDE: 31,3, 35,1 y 39,4. Mi puesto: 43 con el 124 %."><g class="rejilla"><line x1="44" x2="523" y1="267" y2="267"></line><line x1="44" x2="523" y1="218" y2="218"></line><line x1="44" x2="523" y1="169" y2="169"></line><line x1="44" x2="523" y1="120" y2="120"></line><line x1="44" x2="523" y1="71" y2="71"></line><line x1="44" x2="523" y1="22" y2="22"></line></g><g class="eje"><text x="36" y="272" text-anchor="end">0</text><text x="36" y="223" text-anchor="end">10&nbsp;€</text><text x="36" y="174" text-anchor="end">20&nbsp;€</text><text x="36" y="125" text-anchor="end">30&nbsp;€</text><text x="36" y="76" text-anchor="end">40&nbsp;€</text><text x="36" y="27" text-anchor="end">50&nbsp;€</text><text x="73.9375" y="288" text-anchor="middle">67&nbsp;%</text><text x="215.07142857142858" y="288" text-anchor="middle">Salario medio</text><text x="501.61607142857144" y="288" text-anchor="middle">167&nbsp;%</text></g><line class="cruz" y1="22" y2="267" visibility="hidden"></line><path class="l1" d="M73.9375 81.28999999999999L215.07142857142858 64.14000000000001L501.61607142857144 40.619999999999976"></path><circle class="l1" r="5" cx="73.9375" cy="81.28999999999999"></circle><circle class="l1" r="5" cx="215.07142857142858" cy="64.14000000000001"></circle><circle class="l1" r="5" cx="501.61607142857144" cy="40.619999999999976"></circle><text class="rotulo" x="511.61607142857144" y="45.619999999999976">España</text><path class="l2" d="M73.9375 113.63L215.07142857142858 95.00999999999999L501.61607142857144 73.94000000000003"></path><circle class="l2" r="5" cx="73.9375" cy="113.63"></circle><circle class="l2" r="5" cx="215.07142857142858" cy="95.00999999999999"></circle><circle class="l2" r="5" cx="501.61607142857144" cy="73.94000000000003"></circle><text class="rotulo" x="511.61607142857144" y="78.94000000000003">OCDE</text><circle class="l3" r="7.5" cx="318.6990012940117" cy="56.49414166124353"></circle><text class="rotulo" x="318.6990012940117" y="41.49414166124353" text-anchor="middle">Mi puesto, 43&nbsp;€</text><circle class="l1" r="5.5" visibility="hidden"></circle><circle class="l2" r="5.5" visibility="hidden"></circle><rect x="44" y="22" width="479" height="245" fill="transparent"></rect></svg></div>
+    <p class="fuente">OCDE, <a href="https://www.oecd.org/en/publications/taxing-wages-2026_3a5169ef-en/full-report/effective-tax-rates-on-labour-income-in-2025_b7bb1854.html">Taxing Wages 2026</a>, datos de 2025. Persona soltera y sin hijos.</p>
+    <details class="ficha"><summary>Datos y método</summary><div>
+      <div class="tabla" data-t="cuna"><table><thead><tr><th scope="col">Sueldo, en % del salario medio</th><th class="num" scope="col">España</th><th class="num" scope="col">Media de la OCDE</th></tr></thead><tbody><tr><th scope="row">67&nbsp;%</th><td class="num">37,9&nbsp;%</td><td class="num">31,3&nbsp;%</td></tr><tr><th scope="row">100&nbsp;%</th><td class="num">41,4&nbsp;%</td><td class="num">35,1&nbsp;%</td></tr><tr><th scope="row">167&nbsp;%</th><td class="num">46,2&nbsp;%</td><td class="num">39,4&nbsp;%</td></tr></tbody></table></div>
+      <p>Mi sueldo es un <span data-c="cunaNivel">24&nbsp;%</span> mayor que el salario medio que usa la OCDE para España, 32.678&nbsp;€. En mi puesto la parte es del <span data-c="pCuna">43,0&nbsp;%</span>, la que corresponde a ese nivel de sueldo.</p>
+    </div></details>
   </div>
-  <div class="atajos" role="group" aria-label="Sueldos de referencia">
-    <button type="button" data-v="40595.96" id="este-sueldo">Mi sueldo</button>
-    <button type="button" data-v="30000">30.000&nbsp;€</button>
-    <button type="button" data-v="45000">45.000&nbsp;€</button>
-    <button type="button" data-v="55000">55.000&nbsp;€</button>
-  </div>
-  <p class="resumen" id="irpf-resumen">Con 40.596&nbsp;€ brutos al año, el caso tipo paga en Madrid 7.403&nbsp;€ de IRPF. Es la más baja de las quince comunidades. La media de las otras catorce es de 7.831&nbsp;€, 428&nbsp;€ más al año.</p>
-  <p class="vh" id="irpf-anuncio" aria-live="polite"></p>
-
-  <figure class="figura" id="fig-irpf">
-    <figcaption>
-      <h3>IRPF anual de una persona soltera y sin hijos</h3>
-      <p class="sub" id="irpf-sub">Con 40.596&nbsp;€ brutos al año, rentas de 2026</p>
-    </figcaption>
-    <div class="grafico"><div class="barras"></div></div>
-    <div class="tabla-alt" hidden></div>
-    <div class="pie-figura">
-      <p class="nota">De menos a más. En azul, Madrid; a la derecha, la diferencia con Madrid en euros al año.</p>
-      <div class="pie-botones">
-        <button class="boton-texto" type="button" id="irpf-enlace">Copiar enlace a este sueldo</button>
-        <button class="ver-tabla" type="button" aria-pressed="false">Ver los datos</button>
-      </div>
-    </div>
-  </figure>
-
-  <p id="irpf-nomina">En la nómina esa diferencia no se nota: la retención se calcula igual en las quince comunidades, y con ese sueldo sería de 7.949&nbsp;€ al año, el 19,58&nbsp;% del bruto. La diferencia llega con la declaración. En Madrid este caso tipo recuperaría 546&nbsp;€, y en Cataluña, la comunidad que más cobra, tendría que pagar 196&nbsp;€ más.</p>
-  <p id="foral"></p>
-  <p>Navarra tiene también un sistema propio. Según el Consejo General de Economistas, allí se pagan 4.583&nbsp;€ con un sueldo de 30.000&nbsp;€, algo menos que en Madrid (4.598&nbsp;€), y 9.346&nbsp;€ con 45.000&nbsp;€, más que en Madrid (8.881&nbsp;€).</p>
-  <aside class="ojo">
-    <p><strong>Para comparar bien.</strong> Este gráfico pone el mismo sueldo en todas las comunidades para aislar el efecto de cada escala. Pero un profesor no cobra lo mismo en todas: con 10 años de servicio, en Madrid cobra unos <span data-cifra="difBrutoCcaa">1.951</span>&nbsp;€ brutos al año menos que la media, y su IRPF más bajo solo compensa una parte. <a href="comparaciones.html#comunidades">Ver sueldo e impuestos a la vez</a>.</p>
-    <p>Menos impuestos autonómicos son también menos ingresos para la comunidad. Si compensa o no es una cuestión de opinión.</p>
-  </aside>
-  <p class="nota" id="irpf-cambios">Galicia aprobó el 14 de diciembre de 2026 una rebaja de 0,25 puntos en sus cuatro primeros tramos con efectos en 2026; el gráfico ya la incluye, aunque está pendiente de publicarse en el DOG. Andalucía y Canarias tramitan con sus presupuestos de 2027 rebajas que se aplicarían a las rentas de 2026: no están aprobadas y no se incluyen. La rebaja de medio punto que Madrid prevé para 2027 irá en una ley propia y no afecta a 2026. Con el mismo método, el cálculo coincide al céntimo con el <a href="https://multimedia2.coev.com/pdfs/panorama-fiscalidad2026.pdf">informe del Consejo General de Economistas</a> en las comunidades que no han cambiado su escala en 2026.</p>
 </section>
-
-<section class="seccion" id="cuna" aria-labelledby="t-cuna">
-  <div class="cab-seccion">
-    <h2 id="t-cuna">Lo que se queda por el camino, comparado con la OCDE</h2>
-    <p id="cuna-texto">La OCDE llama cuña fiscal a la parte del coste laboral que se llevan el IRPF y las cotizaciones, y la calcula para varios niveles de sueldo. En mi puesto es del <span data-cifra="cunaMia">43,0&nbsp;%</span>. Mi sueldo es un <span data-cifra="cunaRatio">24&nbsp;%</span> mayor que el salario medio que usa la OCDE para España, y la cuña de España a ese nivel ronda el <span data-cifra="cunaEspana">43,1&nbsp;%</span>. La media de la OCDE es más baja en todos los niveles.</p>
-  </div>
-  <figure class="figura" id="fig-cuna">
-    <figcaption>
-      <h3>IRPF y cotizaciones, en porcentaje del coste laboral</h3>
-      <p class="sub">Persona soltera sin hijos, 2025. En horizontal, su sueldo en porcentaje del salario medio de su país</p>
-    </figcaption>
-    <ul class="leyenda" aria-hidden="true">
-      <li><i class="sw-linea tinta"></i>España</li>
-      <li><i class="sw-linea g1"></i>Media de la OCDE</li>
-      <li><i class="sw redondo s1"></i>Mi puesto, 2026</li>
-    </ul>
-    <div class="grafico"><div class="lineas" id="cuna-graf"></div></div>
-    <div class="tabla-alt" hidden></div>
-    <div class="pie-figura">
-      <p class="nota">Fuente: <a href="https://www.oecd.org/en/publications/taxing-wages-2026_3a5169ef-en/full-report/effective-tax-rates-on-labour-income-in-2025_b7bb1854.html">OCDE, Taxing Wages 2026</a>, tabla 3.1. Salario medio de España en 2025: <span data-cifra="salarioMedioOcde">32.678&nbsp;€</span>.</p>
-      <button class="ver-tabla" type="button" aria-pressed="false">Ver los datos</button>
-    </div>
-  </figure>
-  <aside class="ojo">
-    <p><strong>Para comparar bien.</strong> La cuña sube con el sueldo, porque el IRPF es progresivo. Por eso hay que comparar al mismo nivel de sueldo: la mía no es más alta que la de España por ser docente, sino porque cobro más que el salario medio. Mi cifra es de 2026, con el IRPF de Madrid, y las de la OCDE, de 2025.</p>
-  </aside>
-</section>
-
-<section class="seccion" id="calculo" aria-labelledby="t-calculo">
-  <h2 id="t-calculo">Cómo se calcula</h2>
-  <details class="mas">
-    <summary>La retención de la nómina</summary>
-    <div class="dentro">
-      <p>Sigue el algoritmo de la Agencia Tributaria para 2026. Al sueldo bruto del año se le restan las cotizaciones del trabajador y 2.000&nbsp;€ de gastos, se aplica la escala de retenciones, que va del 19 al 47&nbsp;%, y se descuenta la cuota del mínimo personal de 5.550&nbsp;€. El resultado se divide entre el sueldo, <span data-cifra="tipoRetExacto">19,586&nbsp;%</span>, y se trunca a dos decimales, como manda el algoritmo: <span data-cifra="tipoRet">19,58&nbsp;%</span>.</p>
-      <p>Esa escala es la misma en las quince comunidades de régimen común, así que la escala de cada comunidad solo se nota en la declaración. La excepción es la isla de La Palma, cuyos residentes tienen desde el 10 de septiembre de 2026 una rebaja en la retención como la de Ceuta y Melilla.</p>
-    </div>
-  </details>
-  <details class="mas">
-    <summary>El IRPF del año en cada comunidad</summary>
-    <div class="dentro">
-      <p>Al sueldo bruto se le restan las cotizaciones del trabajador, un 6,5&nbsp;% como en el informe del Consejo General de Economistas, y 2.000&nbsp;€ de gastos; se aplican la escala estatal y la de la comunidad y se descuenta el mínimo personal de cada una. No incluye deducciones autonómicas, que dependen de cada persona.</p>
-      <p>En el País Vasco no hay mínimo personal ni gastos de 2.000&nbsp;€: se resta del sueldo una bonificación del trabajo, de 3.000&nbsp;€ a partir de 23.000&nbsp;€, y de la cuota una minoración de 1.615&nbsp;€. Bizkaia, Gipuzkoa y Álava dan el mismo resultado en el caso tipo. Las cifras de Navarra son las del informe de los economistas; no las he recalculado.</p>
-    </div>
-  </details>
-</section>
+</div>
 </main>
+<nav aria-label="Página siguiente"><a class="siguiente" href="jornada.html"><span><small>Sigue en Jornada</small>¿Y cuánto trabajo por ese sueldo?</span></a></nav>
 <footer class="pie">
-  <div class="pie-in">
-    <nav class="pie-nav" aria-label="Página anterior y siguiente"><a class="ant" href="nomina.html"><small>Anterior</small>La nómina, línea a línea</a><a class="sig" href="jornada.html"><small>Siguiente</small>Mi jornada</a></nav>
-    <p>Datos comprobados el <span data-cifra="comprobadoTexto">19 de diciembre de 2026</span>. Si encuentras un error, puedes avisarme en el <a href="https://github.com/joseluis-m/nomina-docente-madrid/issues">repositorio</a>; los cambios quedan en <a href="fuentes.html#cambios">Qué ha cambiado</a>.</p>
-    <p>Textos, tablas, gráficos y código con licencia <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>: puedes reutilizarlos citando la fuente. La tipografía Atkinson Hyperlegible Next tiene licencia SIL Open Font. Esta web no usa cookies ni recoge datos de quien la visita.</p>
+  <div class="contenido">
+    <nav aria-label="Más"><a href="./">Inicio</a> <a href="impuestos.html#tu-recibo">Haz tu recibo</a> <a href="simulador.html">Calculadora para docentes</a> <a href="fuentes.html">Fuentes y método</a> <a href="https://github.com/joseluis-m/nomina-docente-madrid">Código</a></nav>
+    <p>Datos revisados el <span data-c="revisado">22 de diciembre de 2026</span>. ¿Has visto un error? <a href="https://github.com/joseluis-m/nomina-docente-madrid/issues/new">Dímelo y lo corrijo</a>.</p>
+    <p>Puedes reutilizar los textos, los gráficos y el código citando la fuente, con licencia <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Esta web no usa cookies ni recoge datos.</p>
   </div>
 </footer>
-<div id="tip" role="tooltip" hidden></div>
 </body>
 </html>

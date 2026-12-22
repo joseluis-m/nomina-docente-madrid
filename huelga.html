@@ -3,177 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La huelga, con las cifras de cada parte: Mi nómina de profesor, euro a euro</title>
-<meta name="description" content="Lo que plantean los convocantes de la huelga educativa de Madrid y la Consejería, en las mismas unidades, y las cifras de cada parte comprobadas.">
+<title>La huelga, con las cuentas hechas | Mi nómina de profesor, euro a euro</title>
+<meta name="description" content="Lo que piden los convocantes de la huelga educativa de Madrid y lo que ofrece la Consejería, en las mismas unidades y con las cifras comprobadas.">
 <link rel="canonical" href="https://joseluis-m.github.io/nomina-docente-madrid/huelga.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Mi nómina de profesor, euro a euro">
-<meta property="og:title" content="La huelga, con las cifras de cada parte: Mi nómina de profesor, euro a euro">
-<meta property="og:description" content="Lo que plantean los convocantes de la huelga educativa de Madrid y la Consejería, en las mismas unidades, y las cifras de cada parte comprobadas.">
+<meta property="og:title" content="La huelga, con las cuentas hechas">
+<meta property="og:description" content="Lo que piden los convocantes de la huelga educativa de Madrid y lo que ofrece la Consejería, en las mismas unidades y con las cifras comprobadas.">
 <meta property="og:url" content="https://joseluis-m.github.io/nomina-docente-madrid/huelga.html">
-<meta property="og:image" content="https://joseluis-m.github.io/nomina-docente-madrid/assets/og-image.png">
+<meta property="og:image" content="https://joseluis-m.github.io/nomina-docente-madrid/img/compartir.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cuadrícula de 100 casillas de colores: de cada 100 euros que cuesta mi puesto, 57 llegan a mi cuenta.">
+<meta property="og:image:alt" content="Un recibo de 53.566 €: de cada 100 €, 57 llegan a mi cuenta y 43 son impuestos y cotizaciones.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f4f7fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161e28" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fuentes/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/estilos.css">
+<meta name="theme-color" content="#ffd931" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#20264f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/web.css">
 <script>document.documentElement.className = "con-js";</script>
 <script src="js/datos.js" defer></script>
 <script src="js/calculo.js" defer></script>
-<script src="js/comun.js" defer></script>
-<script src="js/huelga.js" defer></script>
+<script src="js/web.js" defer></script>
 </head>
 <body data-pagina="huelga">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cabecera">
-  <div class="cabecera-in">
-    <a class="marca" href="./">Mi nómina de profesor</a>
-    <nav class="pestanas" aria-label="Páginas">
-      <a href="./">Resumen</a>
-      <a href="nomina.html">Nómina</a>
+<header class="cab">
+  <div class="cab-in">
+    <a class="marca" href="./"><span class="codigo" style="--n:20" aria-hidden="true"><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="i"></i><i class="i"></i><i class="i"></i><i class="t"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i></span> Mi nómina, euro a euro</a>
+    <nav aria-label="Secciones">
+      <a href="nomina.html">Sueldo</a>
       <a href="impuestos.html">Impuestos</a>
       <a href="jornada.html">Jornada</a>
-      <a href="comparaciones.html">Comparaciones</a>
+      <a href="comparaciones.html">Comparar</a>
       <a href="huelga.html" aria-current="page">Huelga</a>
-      <a href="simulador.html">Simulador</a>
-      <a href="fuentes.html">Fuentes</a>
     </nav>
   </div>
 </header>
-<main id="contenido" tabindex="-1">
-<noscript><p>Sin JavaScript se leen los textos y las cifras principales; los gráficos, los cálculos y el simulador necesitan JavaScript.</p></noscript>
-<header class="pagina-cab">
-  <h1>La huelga, con las cifras de cada parte</h1>
-  <p class="entrada">Desde el 14 de octubre de 2026 hay convocada una huelga indefinida en la enseñanza pública madrileña. La convocan CGT, CCOO, STEM, UGT, CNT y Solidaridad Obrera, con varias plataformas de docentes; ANPE y CSIF no forman parte de esa convocatoria, y CSIF ha convocado sus propios paros. A 19 de diciembre no hay acuerdo.</p>
-  <ul class="en-pagina">
-    <li><a href="#partes">Qué plantea cada parte</a></li>
-    <li><a href="#cifras">Las cifras, comprobadas</a></li>
-    <li><a href="#mi-nomina">En mi nómina</a></li>
-    <li><a href="#cronologia">Cronología</a></li>
-  </ul>
-</header>
+<main id="contenido">
+<div class="mesa"><div class="mesa-in">
+  <h1>La huelga, con las mismas cuentas para cada parte</h1>
+  <p class="entrada">Huelga indefinida en la enseñanza pública madrileña desde el 14 de octubre de 2026. A 22 de diciembre no hay acuerdo.</p>
+</div></div>
+<div class="sobre"><div class="talones" style="--filas:6;--lineas:4">
+  <div class="sombra"><section class="recibo" aria-labelledby="t-piden">
+    <h2 id="t-piden">Lo que piden los convocantes</h2>
+    <p>CGT, CCOO, STEM, UGT, CNT, Solidaridad Obrera y plataformas de docentes</p>
+    <dl>
+      <div><dt>Más sueldo</dt><dd>600&nbsp;€ al mes<small>8.400&nbsp;€ brutos al año en 14 pagas</small></dd></div>
+      <div><dt>Para quién</dt><dd>Todo el profesorado<small>En el complemento específico, el que fija la Comunidad</small></dd></div>
+      <div><dt>Clases a la semana en Secundaria y FP</dt><dd>17<small>Hoy son 19</small></dd></div>
+      <div><dt>Lo que costaría la subida</dt><dd><span data-c="hu12">655</span> a <span data-c="hu14">764</span> millones al año<small>Cálculo propio, en 12 o en 14 pagas</small></dd></div>
+    </dl>
+  </section></div>
+  <div class="sombra"><section class="recibo" aria-labelledby="t-ofrecen">
+    <h2 id="t-ofrecen">Lo que ofrece la Consejería</h2>
+    <p>Una carrera profesional de seis grados, propuesta el 25 de noviembre</p>
+    <dl>
+      <div><dt>Más sueldo</dt><dd>De 57 a 400&nbsp;€ al mes<small>684 a 4.800&nbsp;€ brutos al año en 12 pagas; en 2027, la mitad</small></dd></div>
+      <div><dt>Para quién</dt><dd>Desde los 6 años de servicio<small>Un grado cada seis años, con una evaluación</small></dd></div>
+      <div><dt>Clases a la semana en Secundaria y FP</dt><dd>18<small>Acordadas en 2025: tutores desde 2027 y el resto desde 2028</small></dd></div>
+      <div><dt>Lo que costaría la subida</dt><dd>60 millones al año<small>Desde 2028, según la consejera</small></dd></div>
+    </dl>
+  </section></div>
+</div></div>
 
-<section class="seccion" id="partes" aria-labelledby="t-partes">
-  <div class="cab-seccion">
-    <h2 id="t-partes">Qué plantea cada parte, en las mismas unidades</h2>
-    <p>Los convocantes hablan de euros al mes y la Consejería, de euros al año. Aquí van las dos cosas para cada propuesta.</p>
+<div class="contenido">
+<section class="bloque dos" id="mi-nomina" aria-labelledby="t-minomina">
+  <div>
+    <h2 id="t-minomina">Lo que cambiaría en mi nómina</h2>
+    <p class="dicho">Los 600&nbsp;€ serían <strong><span data-c="es3">5.034&nbsp;€</span> netos más al año</strong>. La carrera profesional hoy no me daría nada: hace falta llevar seis años.</p>
   </div>
-  <div class="frente">
-    <div>
-      <h3>Convocantes de la huelga</h3>
-      <dl>
-        <div><dt>Sueldo</dt><dd><span class="grande">600&nbsp;€ más al mes</span>En el complemento específico, para todo el profesorado. Son 8.400&nbsp;€ brutos al año si se cobran también en las pagas extra, como el resto de ese complemento, y 7.200&nbsp;€ si no.</dd></div>
-        <div><dt>Clases en Secundaria y FP</dt><dd><span class="grande">17 periodos</span>A la semana, con la tutoría, la jefatura de departamento y la convivencia como lectivas.</dd></div>
-        <div><dt>Alumnos por grupo</dt><dd><span class="grande">15 en FP</span>20 en ESO y 23 en Bachillerato.</dd></div>
-      </dl>
-    </div>
-    <div>
-      <h3>Consejería de Educación</h3>
-      <dl>
-        <div><dt>Sueldo</dt><dd><span class="grande">Hasta 400&nbsp;€ más al mes</span>Una carrera profesional de seis grados, de 684 a 4.800&nbsp;€ brutos al año en 12 pagas (57 a 400&nbsp;€ al mes). Cada grado son seis años de servicio y una evaluación; con menos de seis años, nada. En 2027, la mitad.</dd></div>
-        <div><dt>Clases en Secundaria y FP</dt><dd><span class="grande">18 periodos</span>Lo que fija el acuerdo de abril de 2025: desde 2027-2028 para los tutores y desde 2028-2029 para el resto.</dd></div>
-        <div><dt>Cómo negociar</dt><dd><span class="grande">En la Mesa Sectorial</span>El comité de huelga pide que la negociación sea con él.</dd></div>
-      </dl>
-    </div>
+  <div>
+    <p class="titulo-g">Neto más al año, con los impuestos de 2026</p>
+    <div class="barras" data-g="escenarios"><div class="barra tenue"><span class="n-b">Subidas estatales ya aprobadas<small>Para todos, haya o no acuerdo</small></span><span class="pista"><i style="width: calc(24.27% - 1.4562rem);"></i><b>+1.222&nbsp;€</b></span></div><div class="barra fuerte"><span class="n-b">Carrera profesional, primer grado<small>Consejería, con 6 años de servicio</small></span><span class="pista"><i style="width: calc(8.14% - 0.4884rem);"></i><b>+410&nbsp;€</b></span></div><div class="barra fuerte"><span class="n-b">Carrera profesional, último grado<small>Consejería, con 36 años de servicio</small></span><span class="pista"><i style="width: calc(57.14% - 3.4284rem);"></i><b>+2.877&nbsp;€</b></span></div><div class="barra fuerte"><span class="n-b">600&nbsp;€ más al mes<small>Convocantes, para todos</small></span><span class="pista"><i style="width: calc(100% - 6rem);"></i><b>+5.034&nbsp;€</b></span></div></div>
+    <p class="fuente">Cálculo propio para una persona soltera y sin hijos, con las cuantías completas de cada propuesta.</p>
+    <details class="ficha"><summary>Datos</summary><div><div class="tabla" data-t="escenarios"><table><thead><tr><th scope="col">Propuesta</th><th class="num" scope="col">Bruto al año</th><th class="num" scope="col">Neto al año</th><th class="num" scope="col">Coste para la Administración</th></tr></thead><tbody><tr><th scope="row">Subidas estatales ya aprobadas</th><td class="num">+2.039&nbsp;€</td><td class="num">+1.222&nbsp;€</td><td class="num">+2.691&nbsp;€</td></tr><tr><th scope="row">Carrera profesional, primer grado</th><td class="num">+684&nbsp;€</td><td class="num">+410&nbsp;€</td><td class="num">+903&nbsp;€</td></tr><tr><th scope="row">Carrera profesional, último grado</th><td class="num">+4.800&nbsp;€</td><td class="num">+2.877&nbsp;€</td><td class="num">+6.334&nbsp;€</td></tr><tr><th scope="row">600&nbsp;€ más al mes</th><td class="num">+8.400&nbsp;€</td><td class="num">+5.034&nbsp;€</td><td class="num">+11.084&nbsp;€</td></tr></tbody></table></div></div></details>
+    <details class="ficha"><summary>La carrera profesional, grado a grado</summary><div><div class="tabla" data-t="carrera"><table><thead><tr><th scope="col">Grado</th><th class="num" scope="col">Años de servicio</th><th class="num" scope="col">Profesores</th><th class="num" scope="col">Maestros</th></tr></thead><tbody><tr><th scope="row">1</th><td class="num">6</td><td class="num">684&nbsp;€</td><td class="num">600&nbsp;€</td></tr><tr><th scope="row">2</th><td class="num">12</td><td class="num">1.164&nbsp;€</td><td class="num">1.020&nbsp;€</td></tr><tr><th scope="row">3</th><td class="num">18</td><td class="num">1.644&nbsp;€</td><td class="num">1.440&nbsp;€</td></tr><tr><th scope="row">4</th><td class="num">24</td><td class="num">2.124&nbsp;€</td><td class="num">1.860&nbsp;€</td></tr><tr><th scope="row">5</th><td class="num">30</td><td class="num">3.432&nbsp;€</td><td class="num">3.000&nbsp;€</td></tr><tr><th scope="row">6</th><td class="num">36</td><td class="num">4.800&nbsp;€</td><td class="num">4.200&nbsp;€</td></tr></tbody></table></div><p>Importes al año, en doce pagas. La antigüedad ya acumulada se reconocería de forma automática. Para subir de grado harían falta 150 puntos en una evaluación.</p></div></details>
   </div>
-  <p class="nota">Tabla de reivindicaciones de los convocantes, publicada por <a href="https://cgtmadrid-ensenanza.org/wp-content/uploads/2026/08/TABLA-REIVINDICATIVA-HUELGA-INDEFINIDA-14-OCTUBRE-2026.pdf">CGT</a>, y <a href="https://cgtmadrid-ensenanza.org/wp-content/uploads/2026/08/2026-08-24-Carta-Consejera-de-Educacion-Tabla-reivindicativa-huelga-indefinida-14-octubre-1.pdf">carta a la consejera</a>. Carrera profesional: <a href="https://laadministracionaldia.inap.es/noticia.asp?id=1521108">La Administración al Día (INAP)</a>, 27 de noviembre de 2026.</p>
 </section>
 
-<section class="seccion" id="cifras" aria-labelledby="t-cifras">
-  <div class="cab-seccion">
-    <h2 id="t-cifras">Las cifras de cada parte, comprobadas</h2>
-    <p>Cada postura se apoya en unas cifras. Estas son las más repetidas, con las cuentas hechas con datos oficiales.</p>
+<section class="bloque" id="cifras" aria-labelledby="t-cifras">
+  <h2 id="t-cifras">Las cifras que da cada parte, comprobadas</h2>
+  <p class="dicho">Toca una para ver la cuenta.</p>
+  <div class="cuerpo dicen">
+    <details><summary><span><b>Se ha perdido un 21,9&nbsp;% de poder adquisitivo desde 2010</b><small>Convocantes</small></span><span>Es una resta: la pérdida es del 16&nbsp;%</span></summary>
+      <p>El sindicato STEs-i resta dos porcentajes: los precios subieron un 36,4&nbsp;% y los sueldos, un 14,5&nbsp;%, entre 2010 y 2024. Dividiendo, la pérdida es del 16,1&nbsp;%. En mi puesto, con datos hasta noviembre de 2026, es del <span data-c="poAnio">15&nbsp;%</span>. <a href="comparaciones.html#poder">Ver el cálculo</a>.</p></details>
+    <details><summary><span><b>En el País Vasco se cobran 507&nbsp;€ más al mes</b><small>Convocantes</small></span><span>Con diez años de servicio, <span data-c="pvMes">561&nbsp;€</span> brutos</span></summary>
+      <p>Los 507&nbsp;€ son la diferencia al empezar, con las cuantías de 2025. Con diez años de servicio y las de 2026 son <span data-c="pvMes">561&nbsp;€</span> brutos al mes. En neto calculo <span data-c="pvNeto">5.009&nbsp;€</span> al año. El País Vasco es la comunidad que más paga. Frente a la media, la diferencia neta es de <span data-c="ccNeto">773&nbsp;€</span> al año.</p></details>
+    <details><summary><span><b>Los docentes madrileños no son los peor pagados de España</b><small>Consejería</small></span><span>Cierto, pero cobran menos que la media</span></summary>
+      <p>Con diez años de servicio, Madrid es la <span data-c="ccPuestoBruto">14.ª</span> de <span data-c="ccDeBruto">18</span> en el sueldo bruto de Secundaria y la <span data-c="ccPuestoNeto">12.ª</span> de <span data-c="ccDeNeto">16</span> en neto estimado. <a href="comparaciones.html#comunidades">Ver todas las comunidades</a>.</p></details>
+    <details><summary><span><b>Subir 600&nbsp;€ a todos costaría 655 millones al año</b><small>Consejería</small></span><span>Cuadra con 12 pagas; con 14 serían <span data-c="hu14">764</span></span></summary>
+      <p>Con <span data-c="huDocentes">68.899</span> docentes, 600&nbsp;€ en doce pagas más las cotizaciones de la Administración salen <span data-c="hu12">655</span> millones. Es el <span data-c="huPresupuesto">8,5&nbsp;%</span> del presupuesto de Educación de 2027. En octubre la Consejería hablaba de 665.</p></details>
+    <details><summary><span><b>Bajar a 17 clases obligaría a contratar a 13.600 docentes</b><small>Consejería</small></span><span>No ha publicado el desglose</span></summary>
+      <p>Pasar de 19 a 17 clases es un <span data-c="huMenosClases">10,5&nbsp;%</span> menos por docente. Para dar las mismas clases haría falta un <span data-c="huMasProfes">11,8&nbsp;%</span> más de profesorado en Secundaria y FP. Sin el desglose no se puede saber qué más incluye esa cifra.</p></details>
   </div>
-  <ul class="comprobaciones">
-    <li>
-      <span class="quien">Convocantes, con el estudio de STEs-i</span>
-      <div>
-        <p class="dicen">Se ha perdido un 21,9&nbsp;% de poder adquisitivo desde 2010</p>
-        <p class="cuentas">Entre 2010 y 2024, precios +36,4&nbsp;% y sueldos +14,5&nbsp;%, de media en España. El 21,9 es la resta de los dos porcentajes; con esas mismas cifras, el sueldo compra un <span data-cifra="perdidaReal">16,1&nbsp;%</span> menos, y recuperarlo exigiría subirlo un <span data-cifra="subidaNecesaria">19,1&nbsp;%</span>. En Madrid, desde 2015, la pérdida ronda el 4&nbsp;%. <a href="comparaciones.html#poder-adquisitivo">Ver el cálculo</a>.</p>
-      </div>
-    </li>
-    <li>
-      <span class="quien">Convocantes</span>
-      <div>
-        <p class="dicen">Un profesor de Secundaria cobra en Madrid 507&nbsp;€ al mes menos que en el País Vasco</p>
-        <p class="cuentas">Es la diferencia del sueldo de entrada de Secundaria con las cuantías de 2025, según UGT. Con 10 años de servicio y las de 2026 son <span data-cifra="pvMes">560&nbsp;€</span> al mes. Descontados cotizaciones e IRPF de cada territorio, unos <span data-cifra="pvNeto">5.005&nbsp;€</span> netos al año, <span data-cifra="pvNetoMes">417&nbsp;€</span> al mes. El País Vasco es la comunidad que más paga; frente a la media, la diferencia neta es de <span data-cifra="mediaNeto">761&nbsp;€</span> al año.</p>
-      </div>
-    </li>
-    <li>
-      <span class="quien">Consejería de Educación</span>
-      <div>
-        <p class="dicen">Es falso que los docentes madrileños sean los peor pagados de España</p>
-        <p class="cuentas">No son los peor pagados: con 10 años de servicio, Madrid es la <span data-cifra="rankBruto">14.ª de 18</span> en sueldo bruto y la <span data-cifra="rankNeto">12.ª de 16</span> en neto estimado. Pero está por debajo de la media: <span data-cifra="mediaMes">139&nbsp;€</span> brutos al mes. <a href="comparaciones.html#comunidades">Ver la comparación</a>.</p>
-      </div>
-    </li>
-    <li>
-      <span class="quien">Consejería de Educación</span>
-      <div>
-        <p class="dicen">La subida de 600&nbsp;€ costaría 665 millones al año</p>
-        <p class="cuentas">No ha publicado el cálculo. Con <span data-cifra="docentes">68.899</span> docentes, 600&nbsp;€ en 12 pagas más las cotizaciones de la Administración salen <span data-cifra="coste12">655</span> millones al año; si se cobraran también en las pagas extra, <span data-cifra="coste14">764</span> millones. La cifra está dentro de ese margen. Sin cotizaciones, el bruto sería de <span data-cifra="bruto12">496</span> o <span data-cifra="bruto14">579</span> millones.</p>
-      </div>
-    </li>
-    <li>
-      <span class="quien">Consejería de Educación</span>
-      <div>
-        <p class="dicen">Bajar a 17 periodos obligaría a contratar a 13.600 docentes</p>
-        <p class="cuentas">No ha publicado el desglose. Pasar de 19 a 17 periodos es un <span data-cifra="menosClases">10,5&nbsp;%</span> menos de clases por docente: para dar las mismas clases haría falta un <span data-cifra="masProfes">11,8&nbsp;%</span> más de profesorado en Secundaria y FP. Desde los 18 ya acordados, un <span data-cifra="masProfes18">5,9&nbsp;%</span> más.</p>
-      </div>
-    </li>
-  </ul>
-  <p class="nota">Las frases resumen lo que dice cada parte; no son citas literales. Postura de la Consejería según <a href="https://www.vozpopuli.com/espana/madrid/las-irrealizables-exigencias-de-la-huelga-educativa-dejarian-a-282000-ninos-sin-plaza-escolar-y-quebrarian-madrid.html">Vozpópuli</a> y <a href="https://www.izquierdadiario.es/La-trampa-de-Ayuso-contra-la-huelga-educativa-negociar-migajas-con-la-Mesa-Sectorial-a-espaldas-del">La Izquierda Diario</a>. Diferencia con el País Vasco según <a href="https://www.elsaltodiario.com/comunidad-madrid/comunidad-educativa-madrilena-calienta-motores-huelga-indefinida-una-jornada-protesta">El Salto</a>. Número de docentes: <a href="https://www.comunidad.madrid/node/119083">Comunidad de Madrid</a>, 11 de septiembre de 2026. Cotizaciones de la Administración: un <span data-cifra="tipoEmpresa">31,95&nbsp;%</span>, como en mi nómina.</p>
+  <p class="fuente">Las frases resumen lo que dice cada parte; no son citas literales. <a href="fuentes.html#f-huelga">Fuentes de la huelga</a>.</p>
 </section>
-
-<section class="seccion" id="mi-nomina" aria-labelledby="t-mi-nomina">
-  <div class="cab-seccion">
-    <h2 id="t-mi-nomina">Qué supondría cada propuesta en mi nómina</h2>
-    <p>Lo que ganaría al año sobre lo que cobro hoy, con los impuestos y cotizaciones de 2026.</p>
-  </div>
-  <figure class="figura" id="fig-propuestas">
-    <figcaption class="vh">Neto más al año con cada propuesta</figcaption>
-    <div class="grafico"><div class="barras"></div></div>
-    <div class="bloque-tabla tabla" role="region" aria-label="Efecto de cada propuesta en mi nómina" tabindex="0">
-      <table id="tabla-propuestas">
-        <caption class="vh">Efecto de cada propuesta en mi nómina anual</caption>
-        <thead><tr><th scope="col">Propuesta</th><th scope="col" class="num">Bruto más al año</th><th scope="col" class="num">Neto más al año</th><th scope="col" class="num">Coste más para la Administración</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </figure>
-  <aside class="ojo">
-    <p><strong>Para comparar bien.</strong> La carrera profesional depende de la antigüedad: con menos de seis años de servicio no se cobraría nada, el primer grado llega a los seis y el sexto, a los treinta y seis. Doy los importes completos, que se cobrarían desde 2028. Los 600&nbsp;€ los cuento en 14 pagas; en 12 serían 7.200&nbsp;€ brutos al año. Las subidas estatales llegan a todos los empleados públicos, haya o no acuerdo en Madrid.</p>
-  </aside>
-</section>
-
-<section class="seccion" id="cronologia" aria-labelledby="t-cronologia">
-  <h2 id="t-cronologia">Cómo se ha llegado hasta aquí</h2>
-  <ol class="cronologia">
-    <li><time datetime="2025-04-23">23 de abril de 2025</time> Un acuerdo sectorial fija la bajada a 18 periodos lectivos: en 2027-2028 los tutores y en 2028-2029 el resto.</li>
-    <li><time datetime="2026-08-24">24 de agosto de 2026</time> Los convocantes envían a la consejera su tabla de reivindicaciones.</li>
-    <li><time datetime="2026-09-11">11 de septiembre de 2026</time> La Comunidad anuncia una carrera profesional docente de seis grados.</li>
-    <li><time datetime="2026-10-14">14 de octubre de 2026</time> Empieza la huelga indefinida.</li>
-    <li><time datetime="2026-11-17">17 de noviembre de 2026</time> El Gobierno aprueba la subida de hasta el 4,5&nbsp;% para todos los empleados públicos en 2027.</li>
-    <li><time datetime="2026-11-25">25 de noviembre de 2026</time> La Comunidad presenta los importes de la carrera profesional y la lleva a la Mesa Sectorial.</li>
-    <li><time datetime="2026-11-27">27 de noviembre de 2026</time> Ningún sindicato acude a la reunión de la Mesa convocada para ratificarla.</li>
-    <li><time datetime="2026-12-03">3 de diciembre de 2026</time> En las elecciones sindicales docentes, CGT, CCOO, STEM y UGT suman más del 70&nbsp;% de los delegados.</li>
-    <li><time datetime="2026-12-13">13 de diciembre de 2026</time> Manifestación en Madrid en defensa de la educación pública, a los dos meses de huelga.</li>
-    <li><time datetime="2026-12-19">19 de diciembre de 2026</time> La huelga sigue convocada y sin acuerdo.</li>
-  </ol>
-  <p class="nota">Fuentes: <a href="https://www.comunidad.madrid/node/119083">Comunidad de Madrid</a>, <a href="https://laadministracionaldia.inap.es/noticia.asp?id=1521108">La Administración al Día</a>, <a href="https://www.madridiario.es/sindicatos-mesa-sectorial-educacion-no-acuden-reunion-zarzalejo">Madridiario</a>, <a href="https://www.elsaltodiario.com/comunidad-madrid/cgt-stem-entran-mesa-sectorial-educacion-madrid-zarzalejo-debe-sentarse-negociar-manana">El Salto</a> y <a href="https://es.euronews.com/2026/12/13/manifestacion-madrid-educacion-publica-dos-meses-huelga-profesores">Euronews</a>. Las cifras de la huelga cambian casi a diario; estas son las publicadas hasta el 19 de diciembre de 2026.</p>
-</section>
+</div>
 </main>
+<nav aria-label="Página siguiente"><a class="siguiente" href="simulador.html"><span><small>Sigue en Calculadora</small>¿Y con más años o con un cargo?</span></a></nav>
 <footer class="pie">
-  <div class="pie-in">
-    <nav class="pie-nav" aria-label="Página anterior y siguiente"><a class="ant" href="comparaciones.html"><small>Anterior</small>¿Mucho o poco? Las comparaciones</a><a class="sig" href="simulador.html"><small>Siguiente</small>Calcula la nómina de cualquier docente</a></nav>
-    <p>Datos comprobados el <span data-cifra="comprobadoTexto">19 de diciembre de 2026</span>. Si encuentras un error, puedes avisarme en el <a href="https://github.com/joseluis-m/nomina-docente-madrid/issues">repositorio</a>; los cambios quedan en <a href="fuentes.html#cambios">Qué ha cambiado</a>.</p>
-    <p>Textos, tablas, gráficos y código con licencia <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>: puedes reutilizarlos citando la fuente. La tipografía Atkinson Hyperlegible Next tiene licencia SIL Open Font. Esta web no usa cookies ni recoge datos de quien la visita.</p>
+  <div class="contenido">
+    <nav aria-label="Más"><a href="./">Inicio</a> <a href="impuestos.html#tu-recibo">Haz tu recibo</a> <a href="simulador.html">Calculadora para docentes</a> <a href="fuentes.html">Fuentes y método</a> <a href="https://github.com/joseluis-m/nomina-docente-madrid">Código</a></nav>
+    <p>Datos revisados el <span data-c="revisado">22 de diciembre de 2026</span>. ¿Has visto un error? <a href="https://github.com/joseluis-m/nomina-docente-madrid/issues/new">Dímelo y lo corrijo</a>.</p>
+    <p>Puedes reutilizar los textos, los gráficos y el código citando la fuente, con licencia <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Esta web no usa cookies ni recoge datos.</p>
   </div>
 </footer>
-<div id="tip" role="tooltip" hidden></div>
 </body>
 </html>
