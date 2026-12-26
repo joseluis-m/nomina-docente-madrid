@@ -563,7 +563,7 @@
   var comparte = $('#compartir');
   if (comparte) comparte.addEventListener('click', function () {
     var u = 'https://joseluis-m.github.io/nomina-docente-madrid/';
-    if (navigator.share) navigator.share({ title: document.title, text: 'Mi sueldo lo pagas tú. Aquí tienes el recibo.', url: u }).catch(function () {});
+    if (navigator.share) navigator.share({ title: document.title, text: '¿Cobro mucho o poco? Aquí tienes el recibo.', url: u }).catch(function () {});
     else copiar(u, this, 'Enlace copiado');
   });
 
